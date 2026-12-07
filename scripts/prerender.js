@@ -258,69 +258,102 @@ function cleanBaseTemplate(rawHtml) {
     .replace(/<div\s+id=["']root["']>[\s\S]*?<\/div>/gi, '<div id="root"></div>')
 }
 
-function renderHeader() {
+function resolveLogoAssetPath() {
+  try {
+    const assetsDir = path.join(distDir, 'assets')
+    if (fs.existsSync(assetsDir)) {
+      const logoFile = fs.readdirSync(assetsDir).find((f) => /^logo-.*\.(jpg|jpeg|png|webp)$/i.test(f))
+      if (logoFile) return `/assets/${logoFile}`
+    }
+  } catch {
+    // Fallback to static icon
+  }
+  return '/ICST.png'
+}
+
+function renderHeader(activePath, logoUrl) {
+  const navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Courses', href: '/courses' },
+    { label: 'Scholarships', href: '/scholarships' },
+    { label: 'Notifications', href: '/notifications' },
+    { label: 'Gallery', href: '/gallery' },
+    { label: 'Online Test', href: '/online-test' },
+    { label: 'Typing', href: '/typing-practice' },
+    { label: 'Connect', href: '/connect' },
+    { label: 'About Us', href: '/about' }
+  ]
+
   return `
-  <header style="background: #0f172a; color: #f8fafc; padding: 18px 24px; border-bottom: 2px solid #3b82f6;">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
-      <div>
-        <a href="/" style="color: #ffffff; text-decoration: none; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-          <span>ICST Connect</span>
-        </a>
-        <p style="margin: 4px 0 0 0; font-size: 12px; color: #94a3b8;">Institute of Computer Science &amp; Technology, Chowberia</p>
-      </div>
-      <nav aria-label="Main Navigation" style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px;">
-        <a href="/" style="color: #e2e8f0; text-decoration: none;">Home</a>
-        <a href="/courses" style="color: #e2e8f0; text-decoration: none;">Courses</a>
-        <a href="/about" style="color: #e2e8f0; text-decoration: none;">About</a>
-        <a href="/scholarships" style="color: #e2e8f0; text-decoration: none;">Scholarships</a>
-        <a href="/notifications" style="color: #e2e8f0; text-decoration: none;">Notifications</a>
-        <a href="/gallery" style="color: #e2e8f0; text-decoration: none;">Gallery</a>
-        <a href="/online-test" style="color: #e2e8f0; text-decoration: none;">Online Test</a>
-        <a href="/typing-practice" style="color: #e2e8f0; text-decoration: none;">Typing Tutor</a>
-        <a href="/connect" style="color: #e2e8f0; text-decoration: none;">Contact &amp; Hub</a>
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1040; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(226, 232, 240, 0.85); color: #0F172A; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="/" style="text-decoration: none; display: inline-flex; align-items: center; gap: 12px; color: #0F172A;">
+        <img src="${logoUrl}" alt="ICST Chowberia Official Institute Logo" width="40" height="40" style="width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(226, 232, 240, 0.8);" />
+        <span style="display: flex; flex-direction: column;">
+          <span style="font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: -0.02em; color: #0F172A;">ICST</span>
+          <span style="font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B;">Chowberia</span>
+        </span>
+      </a>
+      <nav aria-label="Main Navigation" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; font-weight: 500;">
+        ${navItems
+          .map((item) => {
+            const isActive = item.href === activePath
+            const style = isActive
+              ? 'color: #2572AB; background: #EFF6FF; font-weight: 600;'
+              : 'color: #475569; background: transparent;'
+            return `<a href="${item.href}" style="text-decoration: none; padding: 6px 12px; border-radius: 8px; ${style}">${item.label}</a>`
+          })
+          .join('')}
+        <a href="/connect" style="margin-left: 8px; padding: 8px 18px; border-radius: 12px; background: #0F172A; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600;">Portal Login</a>
       </nav>
     </div>
   </header>`
 }
 
 function renderBreadcrumbs(route, parent) {
+  if (route.path === '/') return ''
   return `
-  <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 20px auto 0 auto; padding: 0 16px; font-size: 13px; color: #64748b;">
-    <a href="/" style="color: #2563eb; text-decoration: none;">Home</a>
-    ${parent ? ` &gt; <a href="${parent.url}" style="color: #2563eb; text-decoration: none;">${parent.name}</a>` : ''}
-    ${route.path !== '/' ? ` &gt; <span style="color: #0f172a; font-weight: 600;">${route.shortTitle || route.h1}</span>` : ''}
+  <nav aria-label="Breadcrumb" style="max-width: 1200px; margin: 24px auto 0 auto; padding: 0 16px; font-size: 13px; color: #64748B; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <a href="/" style="color: #2572AB; text-decoration: none;">Home</a>
+    ${parent ? ` / <a href="${parent.url}" style="color: #2572AB; text-decoration: none;">${parent.name}</a>` : ''}
+    / <span style="color: #0F172A; font-weight: 600;">${route.shortTitle || route.h1}</span>
   </nav>`
 }
 
-function renderFooter() {
+function renderFooter(logoUrl) {
   return `
-  <footer style="background: #0b1120; color: #94a3b8; padding: 48px 16px 24px 16px; margin-top: 60px; border-top: 1px solid #1e293b; font-size: 14px; font-family: system-ui, -apple-system, sans-serif;">
+  <footer style="background: #0A192F; color: #CBD5E1; padding: 56px 16px 28px 16px; margin-top: 60px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 14px; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
     <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
       <div>
-        <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 700;">ICST Chowberia</h3>
-        <p style="line-height: 1.6; margin: 0 0 12px 0;">Premier institute providing certified computer training, IT professional diplomas, coding programs, and scholarship initiatives in West Bengal.</p>
-        <p style="margin: 0; font-size: 13px; color: #cbd5e1;">Government Recognized Certifications | 100% Practical Lab Training</p>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+          <img src="${logoUrl}" alt="ICST Chowberia Official Institute Logo" width="44" height="44" style="width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: #FFFFFF;" />
+          <div>
+            <div style="color: #FFFFFF; font-size: 17px; font-weight: 600;">ICST Chowberia</div>
+            <div style="color: #7DD3FC; font-size: 12px;">Institute of Computer Science &amp; Technology</div>
+          </div>
+        </div>
+        <p style="line-height: 1.6; margin: 0 0 12px 0; color: #94A3B8;">Practical computer science education, recognized IT diplomas, and scholarship initiatives serving students across Chowberia and North 24 Parganas.</p>
       </div>
       <div>
-        <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 700;">Campus Contact</h3>
-        <p style="margin: 0 0 8px 0; line-height: 1.5;">Vill &amp; P.O - Chowberia, P.S - Bongaon<br />Dist - North 24 Parganas, West Bengal - 743273</p>
-        <p style="margin: 0 0 8px 0;">Phone: <a href="tel:+918158031706" style="color: #60a5fa; text-decoration: none;">+91 8158031706</a></p>
-        <p style="margin: 0;">Email: <a href="mailto:info@icstconnect.in" style="color: #60a5fa; text-decoration: none;">info@icstconnect.in</a></p>
+        <h3 style="color: #FFFFFF; font-size: 15px; margin: 0 0 14px 0; font-weight: 600;">Campus Contact</h3>
+        <p style="margin: 0 0 8px 0; line-height: 1.5;">Chowberia, West Bengal 743290, India</p>
+        <p style="margin: 0 0 8px 0;">Phone: <a href="tel:+918158031706" style="color: #7DD3FC; text-decoration: none;">+91 8158031706</a></p>
+        <p style="margin: 0;">Email: <a href="mailto:info@icstconnect.in" style="color: #7DD3FC; text-decoration: none;">info@icstconnect.in</a></p>
       </div>
       <div>
-        <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 700;">Quick Navigation</h3>
+        <h3 style="color: #FFFFFF; font-size: 15px; margin: 0 0 14px 0; font-weight: 600;">Quick Navigation</h3>
         <ul style="list-style: none; padding: 0; margin: 0; line-height: 2;">
-          <li><a href="/courses" style="color: #cbd5e1; text-decoration: none;">All Courses &amp; Diplomas</a></li>
-          <li><a href="/online-test" style="color: #cbd5e1; text-decoration: none;">Online Practice Tests</a></li>
-          <li><a href="/typing-practice" style="color: #cbd5e1; text-decoration: none;">Typing Speed Tutor</a></li>
-          <li><a href="/scholarships" style="color: #cbd5e1; text-decoration: none;">Scholarship Talent Search</a></li>
-          <li><a href="/notifications" style="color: #cbd5e1; text-decoration: none;">Academic Notice Board</a></li>
-          <li><a href="/gallery" style="color: #cbd5e1; text-decoration: none;">Campus Gallery</a></li>
-          <li><a href="/connect" style="color: #cbd5e1; text-decoration: none;">Connect &amp; Directions</a></li>
+          <li><a href="/courses" style="color: #CBD5E1; text-decoration: none;">All Courses &amp; Diplomas</a></li>
+          <li><a href="/online-test" style="color: #CBD5E1; text-decoration: none;">Online Practice Tests</a></li>
+          <li><a href="/typing-practice" style="color: #CBD5E1; text-decoration: none;">Typing Speed Tutor</a></li>
+          <li><a href="/scholarships" style="color: #CBD5E1; text-decoration: none;">Scholarship Talent Search</a></li>
+          <li><a href="/notifications" style="color: #CBD5E1; text-decoration: none;">Academic Notice Board</a></li>
+          <li><a href="/gallery" style="color: #CBD5E1; text-decoration: none;">Campus Gallery</a></li>
+          <li><a href="/privacy-policy" style="color: #CBD5E1; text-decoration: none;">Privacy &amp; Data Policy</a></li>
         </ul>
       </div>
     </div>
-    <div style="max-width: 1200px; margin: 36px auto 0 auto; padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; font-size: 12px; color: #64748b;">
+    <div style="max-width: 1200px; margin: 36px auto 0 auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; font-size: 12px; color: #94A3B8;">
       <p style="margin: 0;">&copy; ${new Date().getFullYear()} Institute of Computer Science and Technology (ICST) Chowberia. All rights reserved.</p>
     </div>
   </footer>`
@@ -331,42 +364,47 @@ function renderSemanticArticle(route, context) {
 
   if (path === '/') {
     return `
-    <article style="max-width: 1200px; margin: 24px auto; padding: 0 16px; font-family: system-ui, -apple-system, sans-serif;">
-      <header style="margin-bottom: 32px;">
-        <span style="display: inline-block; background: #eff6ff; color: #1d4ed8; padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 600; margin-bottom: 12px;">ISO 9001:2015 Certified Educational Institution</span>
-        <h1 style="font-size: 34px; font-weight: 800; color: #0f172a; line-height: 1.25; margin: 0 0 16px 0;">${route.h1}</h1>
-        <p style="font-size: 18px; color: #475569; line-height: 1.6; max-width: 900px; margin: 0;">Empowering learners with high-impact software engineering skills, recognized IT diplomas, hands-on computer lab training, and merit scholarship programs at Chowberia, North 24 Parganas.</p>
-      </header>
-
-      <section style="margin: 36px 0;">
-        <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Flagship Computer Courses &amp; Diplomas</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px;">
-            <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">Adv Diploma in Comp App (ADCA)</h3>
-            <p style="font-size: 14px; color: #64748b; line-height: 1.6;">12-Month advanced program covering software fundamentals, databases, programming, web design, and office productivity.</p>
-            <a href="/courses" style="color: #2563eb; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+    <article style="background: #FFFFFF; color: #0F172A; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <section style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 64px 24px;">
+        <header style="max-width: 720px;">
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: #F8FAFC; color: #475569; border: 1px solid rgba(226, 232, 240, 0.9); padding: 5px 14px; border-radius: 9999px; font-size: 12px; font-weight: 500; margin-bottom: 24px;">
+            <span style="width: 6px; height: 6px; border-radius: 9999px; background: #2572AB;"></span>
+            <span>ICST Chowberia · Career IT Institute</span>
           </div>
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px;">
-            <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">Diploma in IT Application (DITA)</h3>
-            <p style="font-size: 14px; color: #64748b; line-height: 1.6;">Comprehensive 12-month foundational IT diploma with intensive practical labs in office automation and database tools.</p>
-            <a href="/courses" style="color: #2563eb; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+          <h1 style="font-size: clamp(2.25rem, 4.5vw, 3.85rem); font-weight: 600; color: #0F172A; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 20px 0;">${route.h1}</h1>
+          <p style="font-size: 18px; color: #475569; line-height: 1.6; max-width: 600px; margin: 0 0 32px 0;">Join ICST Chowberia to master recognized IT diplomas, modern programming frameworks, and hands-on practical computing skills.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px;">
+            <a href="/courses" style="display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 12px; background: #0F172A; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none;">Explore Courses &rarr;</a>
           </div>
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px;">
-            <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 0;">Full Stack Web Development</h3>
-            <p style="font-size: 14px; color: #64748b; line-height: 1.6;">Build modern web apps from ground up using React, JavaScript ES6+, Node.js, and relational database systems.</p>
-            <a href="/courses" style="color: #2563eb; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+          <div style="padding-top: 20px; border-top: 1px solid rgba(226, 232, 240, 0.8); display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: #475569; font-weight: 500;">
+            <span>Certified Courses</span>
+            <span>Hands-on Training</span>
+            <span>Expert Mentors</span>
           </div>
-        </div>
+        </header>
       </section>
 
-      <section style="margin: 36px 0;">
-        <h2 style="font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">Why Study at ICST Chowberia?</h2>
-        <ul style="padding-left: 20px; line-height: 1.8; color: #334155; font-size: 15px;">
-          <li><strong>100% Practical Lab Training:</strong> Individual dedicated workstation for every student during every lab class.</li>
-          <li><strong>Government Recognized Certification:</strong> Valid across public sector competitive exams and corporate IT companies.</li>
-          <li><strong>Free Extra Practice Sessions:</strong> Daily lab practice available Monday to Friday from 10:00 AM to 1:00 PM.</li>
-          <li><strong>Free Spoken English Support:</strong> Comprehensive communication classes integrated with IT diploma curriculums.</li>
-        </ul>
+      <section style="background: #F4F8FD; border-top: 1px solid rgba(226, 232, 240, 0.8); padding: 48px 24px;">
+        <div style="max-width: 1280px; margin: 0 auto;">
+          <h2 style="font-size: 24px; font-weight: 600; color: #0F172A; margin: 0 0 20px 0;">Flagship Computer Courses &amp; Diplomas</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.9); border-radius: 16px; padding: 24px;">
+              <h3 style="font-size: 18px; font-weight: 600; color: #0F172A; margin: 0 0 8px 0;">Adv Diploma in Comp App (ADCA)</h3>
+              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 14px 0;">12-Month advanced program covering software fundamentals, databases, programming, web design, and office productivity.</p>
+              <a href="/courses/48" style="color: #2572AB; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.9); border-radius: 16px; padding: 24px;">
+              <h3 style="font-size: 18px; font-weight: 600; color: #0F172A; margin: 0 0 8px 0;">Diploma in IT Application (DITA)</h3>
+              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 14px 0;">Comprehensive 12-month foundational IT diploma with intensive practical labs in office automation and database tools.</p>
+              <a href="/courses/34" style="color: #2572AB; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid rgba(226, 232, 240, 0.9); border-radius: 16px; padding: 24px;">
+              <h3 style="font-size: 18px; font-weight: 600; color: #0F172A; margin: 0 0 8px 0;">Full Stack Web Development</h3>
+              <p style="font-size: 14px; color: #475569; line-height: 1.6; margin: 0 0 14px 0;">Build modern web apps from ground up using React, JavaScript ES6+, Node.js, and relational database systems.</p>
+              <a href="/courses/20" style="color: #2572AB; font-weight: 600; font-size: 14px; text-decoration: none;">View Course Details &rarr;</a>
+            </div>
+          </div>
+        </div>
       </section>
     </article>`
   }
@@ -756,7 +794,7 @@ export async function prerender() {
   const cleanTemplate = cleanBaseTemplate(rawTemplate)
   const { courses, notifications } = await fetchSupabaseData()
 
-  // Build route list strictly for public canonical URLs (excluding thin utility forms like /enroll/:id)
+  const logoUrl = resolveLogoAssetPath()
   const allRoutes = [...routeMetadata]
 
   for (const course of courses) {
@@ -919,13 +957,13 @@ ${schemasHtml}
     // This gives crawlers instant rich text and high content-to-code ratio.
     // React's createRoot cleanly takes over the root container upon JS execution.
     const richCrawlableBody = `
-  <div class="prerendered-content" style="min-height: 100vh; display: flex; flex-direction: column; background: #f8fafc; color: #0f172a;">
-    ${renderHeader()}
+  <div class="prerendered-content" style="min-height: 100vh; padding-top: 64px; display: flex; flex-direction: column; background: ${route.path === '/' ? '#FFFFFF' : '#F8FAFC'}; color: #0F172A; font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    ${renderHeader(route.path, logoUrl)}
     ${renderBreadcrumbs(route, route.parent)}
     <main style="flex: 1;">
       ${renderSemanticArticle(route, { courses, notifications, course: route.course })}
     </main>
-    ${renderFooter()}
+    ${renderFooter(logoUrl)}
   </div>`
 
     html = html.replace('<div id="root"></div>', `<div id="root">${richCrawlableBody}</div>`)

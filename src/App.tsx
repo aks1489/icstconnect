@@ -10,7 +10,7 @@ import PageSkeleton from './components/ui/PageSkeleton'
 import HomePageSkeleton from './components/ui/HomePageSkeleton'
 
 // Lazy load pages
-const Home = lazy(() => import('./pages/Home'))
+import Home from './pages/Home'
 const CoursesPage = lazy(() => import('./pages/Courses'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Gallery = lazy(() => import('./pages/Gallery'))
@@ -368,11 +368,7 @@ function App() {
                         <MainLayout><Outlet /></MainLayout>
                       </AppErrorBoundary>
                     }>
-                      <Route path="/" element={
-                        <Suspense fallback={<HomePageSkeleton />}>
-                          <Home />
-                        </Suspense>
-                      } />
+                      <Route path="/" element={<Home />} />
                       <Route path="/courses/:courseId?" element={<CoursesPage />} />
                       <Route path="/enroll/:courseId" element={
                         <Suspense fallback={<PageSkeleton />}>
