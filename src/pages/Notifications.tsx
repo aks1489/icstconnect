@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Skeleton from '../components/ui/Skeleton'
+import { ThinkingOrb } from 'thinking-orbs'
 import SEOHead from '../components/common/SEOHead'
 import { api, type Notification } from '../services/api'
 import { getIcon } from '../utils/iconMapper'
@@ -26,7 +26,7 @@ const Notifications = () => {
     }, [])
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-24 pb-12 text-slate-900 dark:text-slate-100 transition-colors">
+        <div className="min-h-screen bg-[#F8FAFC] pt-24 pb-16 text-[#0F172A]">
             <SEOHead
                 title="Notice Board, Circulars & Academic Updates | ICST Chowberia"
                 description="Stay updated with official notices, exam timetables, batch announcements, and institutional circulars from ICST Chowberia."
@@ -45,35 +45,31 @@ const Notifications = () => {
 
             <div className="container mx-auto px-4 max-w-4xl">
                 {/* Visual Breadcrumb Navigation */}
-                <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <Link to="/" className="hover:text-blue-600 dark:hover:text-sky-400 no-underline transition-colors">Home</Link>
+                <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#64748B]">
+                    <Link to="/" className="hover:text-[#2572AB] no-underline transition-colors">Home</Link>
                     <span>/</span>
-                    <span className="text-slate-800 dark:text-slate-200 font-medium">Notifications</span>
+                    <span className="text-[#0F172A] font-medium">Notifications</span>
                 </nav>
 
-                <div className="text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-500">
-                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 font-outfit flex items-center justify-center gap-3">
-                        <Bell className="text-blue-600 dark:text-blue-400 animate-bounce" />
-                        Notifications & Updates
+                <div className="text-center mb-12">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 text-xs font-medium mb-4">
+                        <Bell size={14} aria-hidden="true" />
+                        <span>Official Notice Board</span>
+                    </div>
+                    <h1 className="text-3xl md:text-4xl font-semibold text-[#0F172A] mb-3 tracking-[-0.025em]">
+                        Notifications &amp; Updates
                     </h1>
-                    <p className="text-slate-500 dark:text-slate-400 text-lg">Stay informed about the latest news, announcements, and events.</p>
+                    <p className="text-[#475569] text-base md:text-lg">
+                        Stay informed about the latest news, announcements, and events.
+                    </p>
                 </div>
 
                 <div className="space-y-4">
                     {loading ? (
-                        [1, 2, 3, 4, 5].map((i) => (
-                            <div key={i} className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-6">
-                                <Skeleton className="w-12 h-12 rounded-full flex-shrink-0" />
-                                <div className="flex-grow">
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                        <Skeleton className="h-6 w-48" />
-                                        <Skeleton className="h-5 w-24 rounded-full" />
-                                    </div>
-                                    <Skeleton className="h-4 w-full mb-2" />
-                                    <Skeleton className="h-4 w-3/4" />
-                                </div>
-                            </div>
-                        ))
+                        <div className="bg-[#FFFFFF] rounded-3xl p-14 border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] flex flex-col items-center justify-center gap-3">
+                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading notifications" />
+                            <p className="text-sm font-medium text-[#64748B]">Loading announcements...</p>
+                        </div>
                     ) : (
                         <div className="space-y-4">
                             {notifications.map((notification) => {
@@ -81,32 +77,30 @@ const Notifications = () => {
                                 return (
                                     <div
                                         key={notification.id}
-                                        className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 transition-all duration-300 relative overflow-hidden group cursor-pointer hover:scale-[1.01] hover:border-blue-500/30 hover:shadow-xl hover:shadow-blue-500/5 active:scale-[0.99]"
+                                        className="bg-[#FFFFFF] rounded-2xl p-6 border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:border-[#2572AB]/40 hover:-translate-y-0.5 transition-[border-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] relative overflow-hidden group cursor-pointer"
                                     >
-                                        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-slate-50 dark:from-slate-800/40 to-transparent rounded-bl-full -mr-16 -mt-16 transition-opacity group-hover:opacity-50 opacity-0 pointer-events-none"></div>
-
-                                        <div className="flex flex-col sm:flex-row gap-6 relative z-10">
-                                            <div className={`w-14 h-14 rounded-2xl flex-shrink-0 flex items-center justify-center ${notification.bgColor} ${notification.color} transform transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110 shadow-sm`}>
-                                                <Icon size={24} />
+                                        <div className="flex flex-col sm:flex-row gap-5 relative z-10">
+                                            <div className="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80">
+                                                <Icon size={22} aria-hidden="true" />
                                             </div>
 
                                             <div className="flex-grow">
                                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                                                    <h3 className="text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                                    <h2 className="text-lg md:text-xl font-semibold text-[#0F172A] group-hover:text-[#2572AB] transition-colors">
                                                         {notification.title}
-                                                    </h3>
-                                                    <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full whitespace-nowrap w-fit">
-                                                        <Calendar size={12} />
+                                                    </h2>
+                                                    <div className="flex items-center gap-1.5 text-xs font-medium text-[#475569] bg-[#F8FAFC] border border-slate-200/90 px-3 py-1 rounded-full whitespace-nowrap w-fit tabular-nums">
+                                                        <Calendar size={12} aria-hidden="true" className="text-[#2572AB]" />
                                                         {notification.date}
                                                     </div>
                                                 </div>
-                                                <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+                                                <p className="text-[#475569] leading-relaxed text-sm md:text-base">
                                                     {notification.message}
                                                 </p>
 
-                                                <div className="mt-4 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity transform translate-x-2 group-hover:translate-x-0">
-                                                    <span className="text-blue-600 dark:text-blue-400 text-sm font-semibold flex items-center gap-1">
-                                                        Read more <ChevronRight size={16} />
+                                                <div className="mt-3 flex justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                                    <span className="text-[#2572AB] text-sm font-semibold inline-flex items-center gap-1">
+                                                        Read more <ChevronRight size={16} aria-hidden="true" />
                                                     </span>
                                                 </div>
                                             </div>
@@ -118,8 +112,8 @@ const Notifications = () => {
                     )}
                 </div>
 
-                <div className="mt-12 text-center">
-                    <p className="text-slate-400 dark:text-slate-500 text-sm">
+                <div className="mt-10 text-center">
+                    <p className="text-[#64748B] text-sm tabular-nums">
                         Showing {notifications.length} recent notifications
                     </p>
                 </div>

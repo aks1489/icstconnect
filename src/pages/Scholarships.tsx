@@ -4,7 +4,6 @@ import {
     IconTrophy as Trophy,
     IconAward as Award,
     IconExternalLink as ExternalLink,
-    IconSparkles as Sparkles,
     IconCamera as Camera,
     IconX as X,
     IconClock as Clock,
@@ -15,6 +14,8 @@ import {
     IconHistory as History,
     IconArrowLeft as ArrowLeft
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
+import PageSkeleton from '../components/ui/PageSkeleton'
 import SEOHead from '../components/common/SEOHead'
 import { scholarshipService } from '../services/scholarshipService'
 import type {
@@ -152,14 +153,7 @@ export default function ScholarshipsPage() {
     }
 
     if (loading) {
-        return (
-            <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center pt-24 font-inter">
-                <div className="flex flex-col items-center gap-3">
-                    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Loading Scholarship Portal...</p>
-                </div>
-            </div>
-        )
+        return <PageSkeleton />
     }
 
     const latestCampaign = campaigns[0]
@@ -215,7 +209,7 @@ export default function ScholarshipsPage() {
     })
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-20 pb-20 font-inter text-slate-900 dark:text-slate-100 transition-colors">
+        <div className="min-h-screen bg-[#F8FAFC] pt-20 pb-20 text-[#0F172A]">
             <SEOHead
                 title="Merit Scholarships & Talent Search Results | ICST Chowberia"
                 description="Discover ICST Chowberia Talent Search scholarships, participating schools, scheduled winner releases, and academic awards."
@@ -249,30 +243,27 @@ export default function ScholarshipsPage() {
             />
 
             {/* Visual Breadcrumb Navigation */}
-            <div className="max-w-7xl mx-auto px-4 md:px-6 mb-4">
-                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <Link to="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 no-underline transition-colors">Home</Link>
+            <div className="max-w-7xl mx-auto px-4 md:px-6 mb-4 pt-2">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#64748B]">
+                    <Link to="/" className="hover:text-[#2572AB] no-underline transition-colors">Home</Link>
                     <span>/</span>
-                    <span className="text-slate-800 dark:text-slate-200 font-medium">Scholarships</span>
+                    <span className="text-[#0F172A] font-medium">Scholarships</span>
                 </nav>
             </div>
 
             {/* HERO BANNER SECTION */}
-            <div className="bg-gradient-to-b from-indigo-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-indigo-950 dark:to-slate-900 py-14 px-4 md:px-6 relative overflow-hidden border-b border-slate-200/80 dark:border-white/5 transition-colors duration-300">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
-                <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 dark:bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div className="max-w-5xl mx-auto text-center space-y-5 relative z-10">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 dark:bg-amber-400/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-400/30 text-xs font-black uppercase tracking-wider shadow-xs">
-                        <Sparkles size={14} className="text-amber-500 dark:text-amber-400" />
+            <div className="bg-[#FFFFFF] py-14 px-4 md:px-6 border-y border-slate-200/90">
+                <div className="max-w-5xl mx-auto text-center space-y-5">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 text-xs font-medium">
+                        <Award size={14} aria-hidden="true" />
                         <span>ICST Talent Search &amp; Merit Scholarships</span>
                     </div>
 
-                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-                        Honoring Academic Excellence &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">Future Leaders</span>
+                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-[#0F172A] leading-tight">
+                        Honoring Academic Excellence &amp; <span className="text-[#2572AB]">Future Leaders</span>
                     </h1>
 
-                    <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-[#475569] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
                         Official scholarship announcements and position holders from participating secondary schools across Nadia and North 24 Parganas.
                     </p>
 
@@ -282,27 +273,27 @@ export default function ScholarshipsPage() {
                                 href={settings.resultUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-7 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-indigo-600/25 transition-all transform hover:-translate-y-0.5 no-underline"
+                                className="inline-flex items-center gap-2 px-7 py-3 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-sm rounded-xl shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 no-underline"
                             >
                                 <span>{settings?.resultButtonText || 'View Scholarship Result'}</span>
-                                <ExternalLink size={16} />
+                                <ExternalLink size={16} aria-hidden="true" />
                             </a>
                         </div>
                     )}
 
                     {/* Quick Stats Metrics Bar */}
                     <div className="grid grid-cols-3 gap-3 max-w-xl mx-auto pt-4">
-                        <div className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/90 dark:border-white/10 text-center shadow-xs hover:shadow-sm transition-all">
-                            <span className="block text-2xl font-black text-amber-600 dark:text-amber-300">{activeSchools.length}</span>
-                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Schools</span>
+                        <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-slate-200/90 text-center shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)]">
+                            <span className="block text-2xl font-semibold tabular-nums text-[#0F172A]">{activeSchools.length}</span>
+                            <span className="text-xs font-medium text-[#64748B]">Schools</span>
                         </div>
-                        <div className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/90 dark:border-white/10 text-center shadow-xs hover:shadow-sm transition-all">
-                            <span className="block text-2xl font-black text-emerald-600 dark:text-emerald-400">{liveCount}</span>
-                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Results Live</span>
+                        <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-slate-200/90 text-center shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)]">
+                            <span className="block text-2xl font-semibold tabular-nums text-emerald-700">{liveCount}</span>
+                            <span className="text-xs font-medium text-[#64748B]">Results Live</span>
                         </div>
-                        <div className="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/90 dark:border-white/10 text-center shadow-xs hover:shadow-sm transition-all">
-                            <span className="block text-2xl font-black text-indigo-600 dark:text-indigo-300">{upcomingCount}</span>
-                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">Releasing Soon</span>
+                        <div className="bg-[#F8FAFC] p-3.5 rounded-2xl border border-slate-200/90 text-center shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)]">
+                            <span className="block text-2xl font-semibold tabular-nums text-[#2572AB]">{upcomingCount}</span>
+                            <span className="text-xs font-medium text-[#64748B]">Releasing Soon</span>
                         </div>
                     </div>
                 </div>
@@ -313,16 +304,16 @@ export default function ScholarshipsPage() {
 
                 {/* ACADEMIC CAMPAIGN / YEAR SELECTOR (Always Latest by default + Lazy loaded previous editions) */}
                 {campaigns.length > 0 && (
-                    <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-center">
-                                <History size={16} />
+                            <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 flex items-center justify-center">
+                                <History size={16} aria-hidden="true" />
                             </div>
                             <div>
-                                <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                                <span className="text-xs font-semibold text-[#0F172A] block">
                                     Scholarship Academic Edition
                                 </span>
-                                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                <span className="text-xs text-[#64748B]">
                                     {isViewingPrevious ? 'Viewing previous archive edition' : 'Showing latest active scholarship campaign'}
                                 </span>
                             </div>
@@ -339,22 +330,21 @@ export default function ScholarshipsPage() {
                                         type="button"
                                         onClick={() => handleSelectCampaign(camp.id)}
                                         disabled={isSwitchingCampaign && isSelected}
-                                        className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
+                                        className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-[color,background-color,border-color] duration-150 flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${
                                             isSelected
-                                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25 ring-2 ring-indigo-600/30'
-                                                : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80'
+                                                ? 'bg-[#0F172A] text-white shadow-xs'
+                                                : 'bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#475569] hover:text-[#2572AB] border border-slate-200/90 hover:border-[#BFDBFE]/80'
                                         }`}
                                     >
-                                        {isLatest && <Sparkles size={13} className={isSelected ? 'text-amber-300' : 'text-amber-500'} />}
-                                        <span>{camp.session || camp.year}</span>
+                                        <span className="tabular-nums">{camp.session || camp.year}</span>
                                         {isLatest ? (
-                                            <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black uppercase ${
-                                                isSelected ? 'bg-indigo-700 text-indigo-100' : 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
+                                            <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                                                isSelected ? 'bg-white/15 text-white' : 'bg-[#EFF6FF] text-[#2572AB]'
                                             }`}>
                                                 Latest
                                             </span>
                                         ) : (
-                                            <span className="text-[10px] opacity-70">
+                                            <span className="text-[10px] opacity-75">
                                                 Archive
                                             </span>
                                         )}
@@ -367,11 +357,11 @@ export default function ScholarshipsPage() {
 
                 {/* ARCHIVE NOTICE BANNER (WHEN VIEWING PREVIOUS CAMPAIGN) */}
                 {isViewingPrevious && (
-                    <div className="p-4 bg-amber-500/10 dark:bg-amber-950/30 border border-amber-300/70 dark:border-amber-800/60 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs animate-in fade-in duration-200">
-                        <div className="flex items-center gap-2.5 text-amber-900 dark:text-amber-200">
-                            <History size={18} className="text-amber-600 dark:text-amber-400 flex-shrink-0" />
+                    <div className="p-4 bg-amber-50 border border-amber-200/90 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                        <div className="flex items-center gap-2.5 text-amber-900">
+                            <History size={18} className="text-amber-700 flex-shrink-0" aria-hidden="true" />
                             <div>
-                                <span className="font-bold">Archival Edition Active: </span>
+                                <span className="font-semibold">Archival Edition Active: </span>
                                 <span>You are viewing historical results and participating schools from <strong>{activeCampaign.title}</strong> ({activeCampaign.session}).</span>
                             </div>
                         </div>
@@ -379,9 +369,9 @@ export default function ScholarshipsPage() {
                             <button
                                 type="button"
                                 onClick={() => handleSelectCampaign(latestCampaign.id)}
-                                className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold flex items-center gap-1.5 shadow-sm transition-all text-xs whitespace-nowrap cursor-pointer flex-shrink-0"
+                                className="px-3.5 py-1.5 bg-[#0F172A] hover:bg-[#2572AB] text-white rounded-xl font-semibold flex items-center gap-1.5 transition-[background-color] duration-200 text-xs whitespace-nowrap cursor-pointer flex-shrink-0"
                             >
-                                <ArrowLeft size={14} />
+                                <ArrowLeft size={14} aria-hidden="true" />
                                 Return to Latest ({latestCampaign.session || latestCampaign.year})
                             </button>
                         )}
@@ -389,22 +379,22 @@ export default function ScholarshipsPage() {
                 )}
 
                 {/* CAMPAIGN SWITCHER & SEARCH CONTROLS */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="bg-[#FFFFFF] p-5 rounded-2xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     {/* Active Campaign Info / Pills */}
                     <div className="flex items-center gap-3">
-                        <div className="p-3 bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 rounded-xl border border-indigo-100 dark:border-indigo-900">
-                            <Trophy size={22} />
+                        <div className="p-3 bg-[#EFF6FF] text-[#2572AB] rounded-xl border border-[#BFDBFE]/80">
+                            <Trophy size={22} aria-hidden="true" />
                         </div>
                         <div>
-                            <div className="flex items-center gap-2">
-                                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h2 className="text-base sm:text-lg font-semibold text-[#0F172A]">
                                     {activeCampaign.title}
                                 </h2>
-                                <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                                <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 tabular-nums">
                                     {activeCampaign.session}
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            <p className="text-xs text-[#64748B] mt-0.5">
                                 Select or search participating schools below to view official scores and releases.
                             </p>
                         </div>
@@ -414,44 +404,44 @@ export default function ScholarshipsPage() {
                     <div className="flex flex-wrap items-center gap-3">
                         {/* Search Input */}
                         <div className="relative flex-1 sm:w-64">
-                            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search school or district..."
-                                className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-indigo-500"
+                                className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8FAFC] text-[#0F172A] placeholder-slate-400 border border-slate-200/90 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB]"
                             />
                         </div>
 
                         {/* Status Filter Buttons */}
-                        <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
+                        <div className="flex items-center gap-1 p-1 bg-[#F8FAFC] rounded-xl border border-slate-200/90 text-xs">
                             <button
                                 onClick={() => setStatusFilter('all')}
-                                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                                className={`px-3 py-1.5 rounded-lg font-semibold transition-[color,background-color,box-shadow] duration-150 cursor-pointer tabular-nums ${
                                     statusFilter === 'all'
-                                        ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                                        ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
+                                        : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                             >
                                 All ({activeSchools.length})
                             </button>
                             <button
                                 onClick={() => setStatusFilter('live')}
-                                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                                className={`px-3 py-1.5 rounded-lg font-semibold transition-[color,background-color,box-shadow] duration-150 cursor-pointer tabular-nums ${
                                     statusFilter === 'live'
-                                        ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                                        ? 'bg-[#FFFFFF] text-emerald-700 shadow-xs'
+                                        : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                             >
                                 Live ({liveCount})
                             </button>
                             <button
                                 onClick={() => setStatusFilter('upcoming')}
-                                className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+                                className={`px-3 py-1.5 rounded-lg font-semibold transition-[color,background-color,box-shadow] duration-150 cursor-pointer tabular-nums ${
                                     statusFilter === 'upcoming'
-                                        ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                                        ? 'bg-[#FFFFFF] text-amber-700 shadow-xs'
+                                        : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                             >
                                 Upcoming ({upcomingCount})
@@ -462,26 +452,26 @@ export default function ScholarshipsPage() {
 
                 {/* SCHOOLS SHOWCASE GRID (BALANCED 2-COLUMN MODERN CARDS) */}
                 {isSwitchingCampaign ? (
-                    <div className="bg-white dark:bg-slate-900 p-16 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-4 shadow-sm animate-pulse">
-                        <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto text-indigo-600" />
+                    <div className="bg-[#FFFFFF] p-16 rounded-3xl border border-slate-200/90 text-center space-y-4 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] flex flex-col items-center justify-center">
+                        <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label={`Loading ${activeCampaign.title}`} />
                         <div className="space-y-1">
-                            <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">
+                            <h3 className="text-base font-semibold text-[#0F172A]">
                                 Loading {activeCampaign.title}...
                             </h3>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
-                                Retrieving participating schools and verified results for {activeCampaign.session} from Supabase.
+                            <p className="text-xs text-[#64748B]">
+                                Retrieving participating schools and verified results for {activeCampaign.session}.
                             </p>
                         </div>
                     </div>
                 ) : activeSchools.length > 0 ? (
                     filteredSchools.length === 0 ? (
-                        <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-3">
-                            <SchoolIcon size={40} className="mx-auto text-slate-400" />
-                            <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Schools Matching Search</h3>
-                            <p className="text-xs text-slate-500">Try adjusting your school name or district search filter.</p>
+                        <div className="bg-[#FFFFFF] p-12 rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] text-center space-y-3">
+                            <SchoolIcon size={40} className="mx-auto text-slate-400" aria-hidden="true" />
+                            <h3 className="text-base font-semibold text-[#0F172A]">No Schools Matching Search</h3>
+                            <p className="text-xs text-[#64748B]">Try adjusting your school name or district search filter.</p>
                             <button
                                 onClick={() => { setSearchQuery(''); setStatusFilter('all') }}
-                                className="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl shadow"
+                                className="px-4 py-2 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-xs rounded-xl transition-[background-color] duration-200 cursor-pointer"
                             >
                                 Clear Filters
                             </button>
@@ -505,25 +495,25 @@ export default function ScholarshipsPage() {
                                 return (
                                     <div
                                         key={school.id}
-                                        className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
+                                        className="bg-[#FFFFFF] rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:border-[#2572AB]/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between overflow-hidden"
                                     >
                                         {/* Card Header */}
-                                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-start justify-between gap-3">
+                                        <div className="p-6 border-b border-slate-200/80 bg-[#F8FAFC] flex items-start justify-between gap-3">
                                             <div className="flex items-start gap-3.5">
-                                                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 text-white font-black flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0 mt-0.5">
-                                                    <SchoolIcon size={22} />
+                                                <div className="w-11 h-11 rounded-2xl bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <SchoolIcon size={22} aria-hidden="true" />
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                                                    <h3 className="font-semibold text-base sm:text-lg text-[#0F172A] leading-snug">
                                                         {school.name}
                                                     </h3>
-                                                    <div className="flex items-center gap-2 mt-1">
-                                                        <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200">
+                                                    <div className="flex flex-wrap items-center gap-2 mt-1">
+                                                        <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-200/80 text-[#0F172A]">
                                                             {school.district}
                                                         </span>
                                                         {school.address && (
-                                                            <span className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1 line-clamp-1">
-                                                                <MapPin size={12} className="shrink-0 text-slate-400" />
+                                                            <span className="text-xs text-[#475569] flex items-center gap-1 line-clamp-1">
+                                                                <MapPin size={12} className="shrink-0 text-slate-400" aria-hidden="true" />
                                                                 <span>{school.address}</span>
                                                             </span>
                                                         )}
@@ -533,19 +523,19 @@ export default function ScholarshipsPage() {
 
                                             {/* Status Badge */}
                                             {status.isAnnounced ? (
-                                                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 shrink-0 flex items-center gap-1">
-                                                    <CheckCircle2 size={13} />
-                                                    <span>RESULTS LIVE</span>
+                                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/90 shrink-0 flex items-center gap-1">
+                                                    <CheckCircle2 size={13} aria-hidden="true" />
+                                                    <span>Results Live</span>
                                                 </span>
                                             ) : status.badgeType === 'scheduled' ? (
-                                                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 shrink-0 flex items-center gap-1">
-                                                    <Clock size={13} className="animate-spin" />
-                                                    <span>SCHEDULED</span>
+                                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/90 shrink-0 flex items-center gap-1">
+                                                    <Clock size={13} aria-hidden="true" />
+                                                    <span>Scheduled</span>
                                                 </span>
                                             ) : (
-                                                <span className="px-3 py-1 rounded-full text-[11px] font-black bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 flex items-center gap-1">
-                                                    <Clock size={13} />
-                                                    <span>COMING SOON</span>
+                                                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-[#475569] border border-slate-200/90 shrink-0 flex items-center gap-1">
+                                                    <Clock size={13} aria-hidden="true" />
+                                                    <span>Coming Soon</span>
                                                 </span>
                                             )}
                                         </div>
@@ -555,44 +545,43 @@ export default function ScholarshipsPage() {
                                             {!status.isAnnounced ? (
                                                 /* Notice & Countdown */
                                                 <div className="space-y-5 text-center my-auto py-2">
-                                                    <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 space-y-2">
-                                                        <div className="w-10 h-10 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center mx-auto">
-                                                            <Clock size={20} />
+                                                    <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 space-y-2">
+                                                        <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/80 text-[#2572AB] flex items-center justify-center mx-auto">
+                                                            <Clock size={20} aria-hidden="true" />
                                                         </div>
 
-                                                        {/* POLISHED VISITOR NOTICE */}
-                                                        <h4 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                                                        <p className="font-semibold text-sm sm:text-base text-[#0F172A] leading-snug">
                                                             {status.badgeType === 'scheduled'
-                                                                ? `🏆 ${activeCampaign.title} — Official results for ${school.name} will be announced on ${status.dateText}.`
-                                                                : `🏆 ${activeCampaign.title} — Official results for ${school.name} will be announced soon. Stay tuned!`
+                                                                ? `${activeCampaign.title} — Official results for ${school.name} will be announced on ${status.dateText}.`
+                                                                : `${activeCampaign.title} — Official results for ${school.name} will be announced soon.`
                                                             }
-                                                        </h4>
-                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                                                        </p>
+                                                        <p className="text-xs text-[#64748B]">
                                                             The academic evaluation committee is completing rank verifications. Scores will unlock automatically.
                                                         </p>
                                                     </div>
 
                                                     {/* Digital Countdown Timer */}
                                                     {countdown && (
-                                                        <div className="inline-flex items-center gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
-                                                            <div className="text-center px-2.5 py-1.5 bg-white dark:bg-slate-900 rounded-xl min-w-[50px]">
-                                                                <span className="block text-xl font-black text-indigo-600 dark:text-indigo-400">{countdown.days}</span>
-                                                                <span className="text-[9px] font-bold text-slate-400 uppercase">Days</span>
+                                                        <div className="inline-flex items-center gap-2 p-3 rounded-2xl bg-[#F8FAFC] border border-slate-200/90">
+                                                            <div className="text-center px-2.5 py-1.5 bg-[#FFFFFF] border border-slate-200/80 rounded-xl min-w-[52px]">
+                                                                <span className="block text-xl font-semibold tabular-nums text-[#2572AB]">{countdown.days}</span>
+                                                                <span className="text-[10px] font-medium text-[#64748B]">Days</span>
                                                             </div>
-                                                            <span className="font-black text-slate-300">:</span>
-                                                            <div className="text-center px-2.5 py-1.5 bg-white dark:bg-slate-900 rounded-xl min-w-[50px]">
-                                                                <span className="block text-xl font-black text-indigo-600 dark:text-indigo-400">{countdown.hours}</span>
-                                                                <span className="text-[9px] font-bold text-slate-400 uppercase">Hours</span>
+                                                            <span className="font-semibold text-slate-300">:</span>
+                                                            <div className="text-center px-2.5 py-1.5 bg-[#FFFFFF] border border-slate-200/80 rounded-xl min-w-[52px]">
+                                                                <span className="block text-xl font-semibold tabular-nums text-[#2572AB]">{countdown.hours}</span>
+                                                                <span className="text-[10px] font-medium text-[#64748B]">Hours</span>
                                                             </div>
-                                                            <span className="font-black text-slate-300">:</span>
-                                                            <div className="text-center px-2.5 py-1.5 bg-white dark:bg-slate-900 rounded-xl min-w-[50px]">
-                                                                <span className="block text-xl font-black text-indigo-600 dark:text-indigo-400">{countdown.minutes}</span>
-                                                                <span className="text-[9px] font-bold text-slate-400 uppercase">Mins</span>
+                                                            <span className="font-semibold text-slate-300">:</span>
+                                                            <div className="text-center px-2.5 py-1.5 bg-[#FFFFFF] border border-slate-200/80 rounded-xl min-w-[52px]">
+                                                                <span className="block text-xl font-semibold tabular-nums text-[#2572AB]">{countdown.minutes}</span>
+                                                                <span className="text-[10px] font-medium text-[#64748B]">Mins</span>
                                                             </div>
-                                                            <span className="font-black text-slate-300">:</span>
-                                                            <div className="text-center px-2.5 py-1.5 bg-white dark:bg-slate-900 rounded-xl min-w-[50px]">
-                                                                <span className="block text-xl font-black text-amber-500">{countdown.seconds}</span>
-                                                                <span className="text-[9px] font-bold text-slate-400 uppercase">Secs</span>
+                                                            <span className="font-semibold text-slate-300">:</span>
+                                                            <div className="text-center px-2.5 py-1.5 bg-[#FFFFFF] border border-slate-200/80 rounded-xl min-w-[52px]">
+                                                                <span className="block text-xl font-semibold tabular-nums text-[#0F172A]">{countdown.seconds}</span>
+                                                                <span className="text-[10px] font-medium text-[#64748B]">Secs</span>
                                                             </div>
                                                         </div>
                                                     )}
@@ -601,28 +590,29 @@ export default function ScholarshipsPage() {
                                                 /* Results LIVE: Position Holders List */
                                                 <div className="space-y-4">
                                                     {schoolWinners.length === 0 ? (
-                                                        <div className="p-6 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed text-slate-500 text-xs">
+                                                        <div className="p-6 text-center bg-[#F8FAFC] rounded-2xl border border-dashed border-slate-200/90 text-[#64748B] text-xs">
                                                             Position holders for {school.name} will be published shortly.
                                                         </div>
                                                     ) : (
                                                         <>
                                                             {/* First Rank Card */}
                                                             {firstRank && (
-                                                                <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-white shadow-md flex items-center gap-4 relative overflow-hidden">
+                                                                <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#0F172A] flex items-center gap-4">
                                                                     <img
                                                                         src={firstRank.photo}
                                                                         alt={firstRank.studentName}
                                                                         width={64}
                                                                         height={64}
-                                                                        className="w-16 h-16 rounded-xl object-cover border-2 border-white/50 shrink-0 shadow-md"
+                                                                        className="w-16 h-16 rounded-xl object-cover border border-[#BFDBFE] shrink-0"
                                                                         loading="lazy"
                                                                     />
-                                                                    <div className="space-y-0.5 flex-1 min-w-0">
-                                                                        <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/20 inline-block">
-                                                                            🥇 1st Rank Champion
+                                                                    <div className="space-y-1 flex-1 min-w-0">
+                                                                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#2572AB] text-white inline-flex items-center gap-1">
+                                                                            <Award size={12} aria-hidden="true" />
+                                                                            1st Rank Champion
                                                                         </span>
-                                                                        <h4 className="font-black text-base text-white truncate">{firstRank.studentName}</h4>
-                                                                        <p className="text-xs text-amber-100 font-semibold">Score: {firstRank.marks}</p>
+                                                                        <p className="font-semibold text-base text-[#0F172A] truncate">{firstRank.studentName}</p>
+                                                                        <p className="text-xs text-[#2572AB] font-semibold tabular-nums">Score: {firstRank.marks}</p>
                                                                     </div>
                                                                 </div>
                                                             )}
@@ -633,22 +623,22 @@ export default function ScholarshipsPage() {
                                                                     {otherRanks.map(w => (
                                                                         <div
                                                                             key={w.id}
-                                                                            className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center gap-2.5"
+                                                                            className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-center gap-2.5"
                                                                         >
                                                                             <img
                                                                                 src={w.photo}
                                                                                 alt={w.studentName}
                                                                                 width={40}
                                                                                 height={40}
-                                                                                className="w-10 h-10 rounded-lg object-cover border shrink-0"
+                                                                                className="w-10 h-10 rounded-lg object-cover border border-slate-200/90 shrink-0"
                                                                                 loading="lazy"
                                                                             />
                                                                             <div className="min-w-0">
-                                                                                <span className="text-[10px] font-black px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                                                                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#FFFFFF] border border-slate-200/90 text-[#0F172A] tabular-nums">
                                                                                     Rank #{w.rank}
                                                                                 </span>
-                                                                                <h5 className="font-bold text-xs text-slate-900 dark:text-white truncate mt-0.5">{w.studentName}</h5>
-                                                                                <p className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">{w.marks}</p>
+                                                                                <p className="font-semibold text-xs text-[#0F172A] truncate mt-1">{w.studentName}</p>
+                                                                                <p className="text-[11px] font-semibold text-[#2572AB] tabular-nums">{w.marks}</p>
                                                                             </div>
                                                                         </div>
                                                                     ))}
@@ -666,12 +656,12 @@ export default function ScholarshipsPage() {
                     )
                 ) : (
                     /* Fallback when no participating schools configured */
-                    <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200 dark:border-slate-800 text-center space-y-4">
-                        <Award size={48} className="mx-auto text-slate-400" />
-                        <h3 className="text-lg font-bold text-slate-800 dark:text-white">
+                    <div className="bg-[#FFFFFF] p-12 rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] text-center space-y-4">
+                        <Award size={44} className="mx-auto text-[#2572AB]" aria-hidden="true" />
+                        <h3 className="text-lg font-semibold text-[#0F172A]">
                             Participating Schools &amp; Announcements Coming Soon
                         </h3>
-                        <p className="text-slate-500 dark:text-slate-400 text-xs max-w-md mx-auto">
+                        <p className="text-[#64748B] text-xs max-w-md mx-auto">
                             The list of participating schools and scholarship publication dates for {activeCampaign.year} will be announced shortly.
                         </p>
                     </div>
@@ -679,14 +669,14 @@ export default function ScholarshipsPage() {
 
                 {/* EXAMINATION HALL MOMENTS GALLERY */}
                 {examImages.length > 0 && (
-                    <div className="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+                    <div className="space-y-6 pt-6 border-t border-slate-200/90">
                         <div className="flex items-center gap-3">
-                            <div className="p-3 bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 rounded-2xl border border-purple-100 dark:border-purple-800">
-                                <Camera size={24} />
+                            <div className="p-3 bg-[#EFF6FF] text-[#2572AB] rounded-2xl border border-[#BFDBFE]/80">
+                                <Camera size={22} aria-hidden="true" />
                             </div>
                             <div>
-                                <h2 className="text-xl font-bold text-slate-900 dark:text-white">Examination Moments &amp; Gallery</h2>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Glimpses of students appearing in the scholarship talent search examination.</p>
+                                <h2 className="text-xl font-semibold text-[#0F172A]">Examination Moments &amp; Gallery</h2>
+                                <p className="text-xs text-[#64748B]">Glimpses of students appearing in the scholarship talent search examination.</p>
                             </div>
                         </div>
 
@@ -695,19 +685,21 @@ export default function ScholarshipsPage() {
                                 <div
                                     key={img.id}
                                     onClick={() => setSelectedExamImage(img)}
-                                    className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition-all cursor-pointer group"
+                                    className="bg-[#FFFFFF] rounded-3xl border border-slate-200/90 overflow-hidden shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:border-[#2572AB]/40 transition-[border-color,box-shadow] duration-200 cursor-pointer group"
                                 >
-                                    <div className="aspect-video relative overflow-hidden bg-slate-100 dark:bg-slate-800">
+                                    <div className="aspect-video relative overflow-hidden bg-[#F8FAFC]">
                                         <img
                                             src={img.image}
                                             alt={img.title}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            width={640}
+                                            height={360}
+                                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                                             loading="lazy"
                                         />
                                     </div>
                                     <div className="p-4 space-y-1">
-                                        <h4 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">{img.title}</h4>
-                                        <p className="text-xs text-slate-500">{img.schoolName} • Year {img.year}</p>
+                                        <h3 className="font-semibold text-sm text-[#0F172A] line-clamp-1">{img.title}</h3>
+                                        <p className="text-xs text-[#64748B] tabular-nums">{img.schoolName} · Year {img.year}</p>
                                     </div>
                                 </div>
                             ))}
@@ -720,26 +712,27 @@ export default function ScholarshipsPage() {
             {selectedExamImage && (
                 <div
                     onClick={() => setSelectedExamImage(null)}
-                    className="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[1200] flex items-center justify-center p-4 animate-in fade-in"
+                    className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[1200] flex items-center justify-center p-4"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
-                        className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800"
+                        className="bg-[#FFFFFF] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200/90"
                     >
-                        <div className="relative aspect-video bg-black">
+                        <div className="relative aspect-video bg-[#F8FAFC]">
                             <img src={selectedExamImage.image} alt={selectedExamImage.title} className="w-full h-full object-contain" />
                             <button
                                 onClick={() => setSelectedExamImage(null)}
-                                className="absolute top-4 right-4 p-2 bg-slate-900/80 hover:bg-slate-900 text-white rounded-full transition-colors"
+                                aria-label="Close image preview"
+                                className="absolute top-4 right-4 p-2 bg-[#FFFFFF]/95 hover:bg-[#FFFFFF] text-[#0F172A] border border-slate-200/90 shadow-sm rounded-full transition-colors cursor-pointer"
                             >
-                                <X size={20} />
+                                <X size={20} aria-hidden="true" />
                             </button>
                         </div>
                         <div className="p-6 space-y-2">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{selectedExamImage.title}</h3>
-                            <p className="text-xs text-slate-500">{selectedExamImage.schoolName} • Session {selectedExamImage.session}</p>
+                            <h3 className="text-lg font-semibold text-[#0F172A]">{selectedExamImage.title}</h3>
+                            <p className="text-xs text-[#64748B] tabular-nums">{selectedExamImage.schoolName} · Session {selectedExamImage.session}</p>
                             {selectedExamImage.description && (
-                                <p className="text-sm text-slate-600 dark:text-slate-300 pt-2">{selectedExamImage.description}</p>
+                                <p className="text-sm text-[#475569] pt-2">{selectedExamImage.description}</p>
                             )}
                         </div>
                     </div>

@@ -77,128 +77,129 @@ export default function LabDashboard() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <Laptop className="text-blue-500" size={28} />
-                        Lab Infrastructure & Hardware Portal
+                    <h1 className="text-2xl font-semibold text-[#0F172A] flex items-center gap-2">
+                        <Laptop className="text-[#2572AB]" size={28} />
+                        Lab Infrastructure &amp; Hardware Portal
                     </h1>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Welcome, {profile?.full_name || 'Lab Assistant'} • Computer Lab Workstation Status & Maintenance
+                    <p className="text-xs text-slate-500 mt-0.5">
+                        Welcome, {profile?.full_name || 'Lab Assistant'} • Computer Lab Workstation Status &amp; Maintenance
                     </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setActiveTab('infrastructure')}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'infrastructure'
-                            ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'infrastructure'
+                            ? 'bg-[#2572AB] text-white'
+                            : 'bg-[#FFFFFF] border border-slate-200/90 text-slate-700 hover:bg-slate-100/80'
                             }`}
                     >
                         Lab Workstations
                     </button>
                     <button
                         onClick={() => setActiveTab('payslips')}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'payslips'
-                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
-                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'payslips'
+                            ? 'bg-[#2572AB] text-white'
+                            : 'bg-[#FFFFFF] border border-slate-200/90 text-slate-700 hover:bg-slate-100/80'
                             }`}
                     >
-                        My Payslips & Salary
+                        My Payslips &amp; Salary
                     </button>
                 </div>
             </div>
 
             {/* TAB CONTENT */}
             {activeTab === 'payslips' ? (
-                <MyPayslips />
+                <MyPayslips embedded />
             ) : (
                 <div className="space-y-6">
                     {/* Operational KPIs */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                                 <span>Operational Workstations</span>
-                                <Check size={18} className="text-emerald-500" />
+                                <Check size={18} className="text-emerald-600" />
                             </div>
-                            <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                            <p className="text-2xl font-semibold text-emerald-600">
                                 {onlineCount} / {workstations.length}
                             </p>
-                            <p className="text-[11px] text-slate-400">Ready for batch sessions</p>
+                            <p className="text-[11px] text-slate-500">Ready for batch sessions</p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                                 <span>Active Maintenance</span>
-                                <Tools size={18} className="text-amber-500" />
+                                <Tools size={18} className="text-amber-600" />
                             </div>
-                            <p className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                            <p className="text-2xl font-semibold text-amber-600">
                                 {maintCount}
                             </p>
-                            <p className="text-[11px] text-slate-400">Hardware checks in progress</p>
+                            <p className="text-[11px] text-slate-500">Hardware checks in progress</p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                                 <span>Open Tickets</span>
-                                <AlertTriangle size={18} className="text-red-500" />
+                                <AlertTriangle size={18} className="text-rose-600" />
                             </div>
-                            <p className="text-2xl font-black text-red-600 dark:text-red-400">
+                            <p className="text-2xl font-semibold text-rose-600">
                                 {tickets.length}
                             </p>
-                            <p className="text-[11px] text-slate-400">Requires technical repair</p>
+                            <p className="text-[11px] text-slate-500">Requires technical repair</p>
                         </div>
                     </div>
 
                     {/* Workstations Grid & Maintenance Tickets */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         {/* Workstations Status */}
-                        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+                        <div className="lg:col-span-2 bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h2 className="text-base font-semibold text-[#0F172A]">
                                         Workstation Roster
-                                    </h3>
-                                    <p className="text-xs text-slate-400">Lab PC hardware inventory</p>
+                                    </h2>
+                                    <p className="text-xs text-slate-500">Lab PC hardware inventory</p>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {workstations.map(ws => (
-                                    <div key={ws.id} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-2">
+                                    <div key={ws.id} className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 space-y-2">
                                         <div className="flex justify-between items-start">
-                                            <div className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                                                <Laptop size={16} className="text-blue-500" />
+                                            <div className="font-semibold text-xs text-[#0F172A] flex items-center gap-1.5">
+                                                <Laptop size={16} className="text-[#2572AB]" />
                                                 <span>{ws.name}</span>
                                             </div>
-                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${ws.status === 'online'
-                                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${ws.status === 'online'
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                 : ws.status === 'maintenance'
-                                                    ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-                                                    : 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+                                                    ? 'bg-amber-50 text-amber-700 border-amber-200'
+                                                    : 'bg-rose-50 text-rose-700 border-rose-200'
                                                 }`}>
                                                 {ws.status}
                                             </span>
                                         </div>
-                                        <p className="text-[11px] text-slate-500">{ws.lab}</p>
-                                        <p className="text-[10px] font-mono text-slate-400">{ws.os}</p>
+                                        <p className="text-[11px] text-slate-600">{ws.lab}</p>
+                                        <p className="text-[10px] font-mono text-slate-500">{ws.os}</p>
                                     </div>
                                 ))}
                             </div>
                         </div>
 
                         {/* Fault Tickets */}
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+                        <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h2 className="text-base font-semibold text-[#0F172A]">
                                         Fault Tickets
-                                    </h3>
-                                    <p className="text-xs text-slate-400">Incident reporting</p>
+                                    </h2>
+                                    <p className="text-xs text-slate-500">Incident reporting</p>
                                 </div>
                                 <button
                                     onClick={() => setIsAddTicketOpen(!isAddTicketOpen)}
-                                    className="p-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all cursor-pointer"
+                                    className="p-1.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                     title="Add Ticket"
+                                    aria-label="Add Ticket"
                                 >
                                     <Plus size={16} />
                                 </button>
@@ -206,14 +207,14 @@ export default function LabDashboard() {
 
                             {/* Ticket Form */}
                             {isAddTicketOpen && (
-                                <form onSubmit={handleAddTicket} className="p-3 bg-blue-50/50 dark:bg-blue-950/20 rounded-xl border border-blue-200 dark:border-blue-900/40 space-y-2.5">
+                                <form onSubmit={handleAddTicket} className="p-3 bg-[#EFF6FF]/60 rounded-xl border border-[#BFDBFE]/80 space-y-2.5">
                                     <input
                                         type="text"
                                         placeholder="Workstation / Component *"
                                         required
                                         value={ticketForm.workstation}
                                         onChange={e => setTicketForm({ ...ticketForm, workstation: e.target.value })}
-                                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
+                                        className="w-full text-xs p-2 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:ring-2 focus:ring-[#2572AB]"
                                     />
                                     <textarea
                                         rows={2}
@@ -221,19 +222,19 @@ export default function LabDashboard() {
                                         required
                                         value={ticketForm.issue}
                                         onChange={e => setTicketForm({ ...ticketForm, issue: e.target.value })}
-                                        className="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none resize-none"
+                                        className="w-full text-xs p-2 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:ring-2 focus:ring-[#2572AB] resize-none"
                                     />
                                     <div className="flex justify-end gap-2">
                                         <button
                                             type="button"
                                             onClick={() => setIsAddTicketOpen(false)}
-                                            className="px-2.5 py-1 text-xs text-slate-500"
+                                            className="px-2.5 py-1 text-xs text-slate-600 hover:text-[#0F172A] cursor-pointer"
                                         >
                                             Cancel
                                         </button>
                                         <button
                                             type="submit"
-                                            className="px-3 py-1 bg-blue-600 text-white rounded-lg text-xs font-bold"
+                                            className="px-3 py-1 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                         >
                                             Submit Ticket
                                         </button>
@@ -243,14 +244,14 @@ export default function LabDashboard() {
 
                             <div className="space-y-2.5">
                                 {tickets.map(tk => (
-                                    <div key={tk.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-xs space-y-1">
+                                    <div key={tk.id} className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 text-xs space-y-1">
                                         <div className="flex justify-between items-center">
-                                            <span className="font-bold text-slate-800 dark:text-slate-200">{tk.workstation}</span>
-                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${tk.status === 'open' ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'}`}>
+                                            <span className="font-semibold text-[#0F172A]">{tk.workstation}</span>
+                                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${tk.status === 'open' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
                                                 {tk.status}
                                             </span>
                                         </div>
-                                        <p className="text-[11px] text-slate-600 dark:text-slate-400">{tk.issue}</p>
+                                        <p className="text-[11px] text-slate-600">{tk.issue}</p>
                                         <p className="text-[10px] text-slate-400 font-mono">{tk.reportedAt}</p>
                                     </div>
                                 ))}

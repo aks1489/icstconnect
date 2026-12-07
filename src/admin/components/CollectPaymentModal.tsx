@@ -8,6 +8,7 @@ import {
     IconCalendar as Calendar,
     IconUser as User
 } from '@tabler/icons-react';
+import { ThinkingOrb } from 'thinking-orbs';
 import { feesService } from '../../services/feesService';
 import { useToast } from '../../contexts/ToastContext';
 
@@ -104,22 +105,22 @@ export default function CollectPaymentModal({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
                 {/* Header */}
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/80">
+                <div className="p-6 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200/50 dark:border-indigo-800/50">
+                        <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] text-[#2572AB] flex items-center justify-center border border-[#BFDBFE]">
                             <Receipt size={22} />
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Collect Student Fee</h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Record payment & generate receipt voucher</p>
+                            <h2 className="text-lg font-semibold text-[#0F172A]">Collect Student Fee</h2>
+                            <p className="text-xs text-[#64748B]">Record payment & generate receipt voucher</p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2 rounded-xl text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                         <X size={18} />
                     </button>
@@ -128,32 +129,32 @@ export default function CollectPaymentModal({
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="p-6 space-y-5">
                     {/* Student Info Card */}
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-2">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
-                                <User size={16} className="text-indigo-500" />
+                            <div className="flex items-center gap-2 text-[#0F172A] font-semibold text-sm">
+                                <User size={16} className="text-[#2572AB]" />
                                 <span>{student.name}</span>
                             </div>
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]">
                                 {student.courseName || 'Course Enrolled'}
                             </span>
                         </div>
-                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-700/60 text-center">
+                        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/80 text-center">
                             <div>
-                                <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase font-semibold">Total Fee</p>
-                                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                <p className="text-[11px] text-[#64748B] uppercase font-semibold">Total Fee</p>
+                                <p className="text-xs font-bold tabular-nums text-[#0F172A]">
                                     ₹{(student.totalFee ?? 0).toLocaleString()}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase font-semibold">Paid To Date</p>
-                                <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                <p className="text-[11px] text-[#64748B] uppercase font-semibold">Paid To Date</p>
+                                <p className="text-xs font-bold tabular-nums text-emerald-600">
                                     ₹{(student.paidAmount ?? 0).toLocaleString()}
                                 </p>
                             </div>
                             <div>
-                                <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase font-semibold">Due Balance</p>
-                                <p className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                                <p className="text-[11px] text-[#64748B] uppercase font-semibold">Due Balance</p>
+                                <p className="text-xs font-bold tabular-nums text-amber-600">
                                     ₹{(student.dueAmount ?? 0).toLocaleString()}
                                 </p>
                             </div>
@@ -163,8 +164,8 @@ export default function CollectPaymentModal({
                     {/* Amount & Date */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
-                                <CurrencyRupee size={14} className="text-indigo-500" />
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                                <CurrencyRupee size={14} className="text-[#2572AB]" />
                                 Payment Amount (₹) <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -174,13 +175,13 @@ export default function CollectPaymentModal({
                                 step="1"
                                 value={amount || ''}
                                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
-                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-bold tabular-nums text-base focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 placeholder="500"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
-                                <Calendar size={14} className="text-indigo-500" />
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                                <Calendar size={14} className="text-[#2572AB]" />
                                 Payment Date <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -188,7 +189,7 @@ export default function CollectPaymentModal({
                                 required
                                 value={paymentDate}
                                 onChange={(e) => setPaymentDate(e.target.value)}
-                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-medium text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                             />
                         </div>
                     </div>
@@ -196,14 +197,14 @@ export default function CollectPaymentModal({
                     {/* Mode & Allocation */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
-                                <CreditCard size={14} className="text-indigo-500" />
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                                <CreditCard size={14} className="text-[#2572AB]" />
                                 Payment Mode <span className="text-red-500">*</span>
                             </label>
                             <select
                                 value={paymentMode}
                                 onChange={(e) => setPaymentMode(e.target.value as any)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             >
                                 <option value="cash">Cash In Hand</option>
                                 <option value="online">Online / UPI / QR</option>
@@ -213,7 +214,7 @@ export default function CollectPaymentModal({
                             </select>
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Allocated Month / Purpose
                             </label>
                             <input
@@ -221,7 +222,7 @@ export default function CollectPaymentModal({
                                 value={monthAllocated}
                                 onChange={(e) => setMonthAllocated(e.target.value)}
                                 placeholder="e.g. Oct-2026, Admission"
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             />
                         </div>
                     </div>
@@ -229,7 +230,7 @@ export default function CollectPaymentModal({
                     {/* Receipt No & Remarks */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Receipt / Voucher Ref
                             </label>
                             <input
@@ -237,11 +238,11 @@ export default function CollectPaymentModal({
                                 value={receiptNo}
                                 onChange={(e) => setReceiptNo(e.target.value)}
                                 placeholder="REC-2026-001"
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-mono focus:border-[#2572AB] outline-none"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Internal Remarks (Optional)
                             </label>
                             <input
@@ -249,16 +250,16 @@ export default function CollectPaymentModal({
                                 value={remarks}
                                 onChange={(e) => setRemarks(e.target.value)}
                                 placeholder="Note / bank tx ID..."
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] outline-none"
                             />
                         </div>
                     </div>
 
                     {/* Due calculation preview */}
                     {student.dueAmount !== undefined && (
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs">
-                            <span className="text-slate-500 dark:text-slate-400">Balance remaining after this payment:</span>
-                            <span className="font-bold text-slate-900 dark:text-white">
+                        <div className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex items-center justify-between text-xs">
+                            <span className="text-[#64748B]">Balance remaining after this payment:</span>
+                            <span className="font-bold tabular-nums text-[#0F172A]">
                                 ₹{remainingAfter.toLocaleString()}
                             </span>
                         </div>
@@ -269,21 +270,21 @@ export default function CollectPaymentModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading || amount <= 0}
-                            className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                            className="flex-1 py-3 px-4 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                             {loading ? (
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                <ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Recording" />
                             ) : (
                                 <>
                                     <Check size={18} />
-                                    <span>Collect ₹{amount.toLocaleString()}</span>
+                                    <span className="tabular-nums">Collect ₹{amount.toLocaleString()}</span>
                                 </>
                             )}
                         </button>

@@ -16,10 +16,9 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(({
         <div
             ref={ref}
             className={`
-                rounded-2xl border border-slate-200/80 bg-white p-6 text-slate-900 transition-all duration-200
-                dark:border-slate-800 dark:bg-[#0F2440] dark:text-slate-100
-                ${elevated ? 'shadow-md dark:shadow-black/40' : 'shadow-xs'}
-                ${interactive ? 'hover:border-slate-300 hover:shadow-md cursor-pointer dark:hover:border-cyan-500/40 dark:hover:shadow-[0_0_20px_-5px_rgba(6,182,212,0.15)]' : ''}
+                rounded-2xl border border-slate-200/90 bg-[#FFFFFF] p-6 text-[#0F172A] transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]
+                ${elevated ? 'shadow-[0_14px_32px_-16px_rgba(15,23,42,0.14)]' : 'shadow-xs'}
+                ${interactive ? 'hover:border-[#2572AB]/45 hover:shadow-[0_18px_36px_-16px_rgba(15,23,42,0.14)] cursor-pointer' : ''}
                 ${className}
             `}
             {...props}
@@ -36,11 +35,11 @@ export const CardHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ cla
 )
 
 export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({ className = '', ...props }) => (
-    <h3 className={`text-lg font-bold leading-none tracking-tight text-slate-900 dark:text-white ${className}`} {...props} />
+    <h3 className={`text-lg font-semibold leading-none tracking-tight text-[#0F172A] ${className}`} {...props} />
 )
 
 export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement>> = ({ className = '', ...props }) => (
-    <p className={`text-sm text-slate-500 dark:text-slate-400 ${className}`} {...props} />
+    <p className={`text-sm text-[#475569] ${className}`} {...props} />
 )
 
 export const CardContent: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className = '', ...props }) => (

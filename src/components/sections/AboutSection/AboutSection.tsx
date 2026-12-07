@@ -1,12 +1,43 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { IconRosetteDiscountCheck as BadgeCheck, IconUsers as Users } from '@tabler/icons-react'
+import {
+    IconRosetteDiscountCheck as BadgeCheck,
+    IconUsers as Users,
+    IconArrowRight as ArrowRight,
+    IconMapPin as MapPin
+} from '@tabler/icons-react'
 import { mediaService, type SiteMediaItem } from '../../../services/mediaService'
+import { revealOnScroll } from '../../../lib/motion'
+import { OrbSectionLoader } from '../../ui/HomePageSkeleton'
+
+const HIGHLIGHTS = [
+    {
+        title: 'Certified Courses',
+        description: 'Industry recognized certifications upon completion.',
+        icon: BadgeCheck
+    },
+    {
+        title: 'Expert Mentors',
+        description: 'Learn directly from experienced industry professionals.',
+        icon: Users
+    }
+] as const
 
 const AboutSection = () => {
     const [mediaItem, setMediaItem] = useState<SiteMediaItem>(() =>
         mediaService.getCachedMediaByKey('home.about.feature')
     )
+    const [isImageLoaded, setIsImageLoaded] = useState(false)
+    const sectionRef = useRef<HTMLDivElement>(null)
+    const imgRef = useRef<HTMLImageElement | null>(null)
+
+    useEffect(() => {
+        if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+            setIsImageLoaded(true)
+        } else {
+            setIsImageLoaded(false)
+        }
+    }, [mediaItem.cloudinary_url])
 
     useEffect(() => {
         let isMounted = true
@@ -28,70 +59,120 @@ const AboutSection = () => {
         }
     }, [])
 
+    useEffect(() => {
+        if (!sectionRef.current) return
+        return revealOnScroll(sectionRef.current, { translateY: 16, duration: 550 })
+    }, [])
+
     return (
-        <section className="py-20 lg:py-28 bg-white dark:bg-slate-950 transition-colors duration-300 relative overflow-hidden" id="about">
-            <div className="container mx-auto px-4 relative z-10">
-                <div className="flex flex-col lg:flex-row items-center gap-16">
-                    <div className="w-full lg:w-1/2 relative">
-                        <div className="absolute -top-4 -left-4 w-24 h-24 bg-blue-100 dark:bg-blue-900/20 rounded-full -z-10"></div>
-                        <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-purple-100 dark:bg-purple-900/20 rounded-full -z-10"></div>
-                        <div className="w-full aspect-[3/2] overflow-hidden rounded-3xl shadow-2xl bg-slate-900">
-                            <img
-                                src={mediaItem.cloudinary_url}
-                                width={mediaItem.recommended_width || 870}
-                                height={mediaItem.recommended_height || 580}
-                                loading="lazy"
-                                className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-500 block"
-                                alt={mediaItem.alt_text}
-                                onError={(e) => {
-                                    const fallback = mediaService.getCachedMediaByKey('home.about.feature')
-                                    if (e.currentTarget.src !== fallback.cloudinary_url) {
-                                        e.currentTarget.src = fallback.cloudinary_url
-                                    }
-                                }}
-                            />
+        <section
+            id="about"
+            className="py-22 lg:py-28 bg-[#F7FAFE] relative overflow-hidden"
+        >
+            <div ref={sectionRef} className="container mx-auto px-4 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
+                    {/* Left Photo Showcase (6 Cols) in Framed Showcase */}
+                    <div className="lg:col-span-6 relative">
+                        <div className="relative rounded-3xl bg-[#FFFFFF] border border-slate-200/90 p-2.5 sm:p-3 shadow-[0_24px_54px_-22px_rgba(15,23,42,0.14)]">
+                            <div className="relative w-full aspect-[3/2] overflow-hidden rounded-2xl bg-[#F8FAFC]">
+                                {!isImageLoaded && (
+                                    <div className="absolute inset-0 flex items-center justify-center bg-[#F8FAFC] z-0">
+                                        <OrbSectionLoader
+                                            state="working"
+                                            size={32}
+                                            label="Loading campus photo"
+                                        />
+                                    </div>
+                                )}
+                                <img
+                                    ref={imgRef}
+                                    src={mediaItem.cloudinary_url}
+                                    width={mediaItem.recommended_width || 870}
+                                    height={mediaItem.recommended_height || 580}
+                                    loading="lazy"
+                                    decoding="async"
+                                    onLoad={() => setIsImageLoaded(true)}
+                                    className={`w-full h-full object-cover block transition-opacity duration-300 ${
+                                        isImageLoaded ? 'opacity-100' : 'opacity-0'
+                                    }`}
+                                    alt={mediaItem.alt_text}
+                                    onError={(e) => {
+                                        const fallback = mediaService.getCachedMediaByKey('home.about.feature')
+                                        if (e.currentTarget.src !== fallback.cloudinary_url) {
+                                            e.currentTarget.src = fallback.cloudinary_url
+                                        } else {
+                                            setIsImageLoaded(true)
+                                        }
+                                    }}
+                                />
+
+                                {/* Campus Tag Top-Right */}
+                                <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFFFFF]/92 backdrop-blur-md border border-slate-200/90 shadow-xs absolute top-3.5 right-3.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#2572AB]" aria-hidden="true" />
+                                    <span className="text-[11px] font-medium text-[#0F172A]">Practical Labs</span>
+                                </div>
+
+                                {/* Overlaid Campus Card */}
+                                <div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-xs p-3 rounded-2xl bg-[#FFFFFF]/92 backdrop-blur-md border border-slate-200/90 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.2)] flex items-center gap-3">
+                                    <div className="w-9 h-9 rounded-xl bg-[#2572AB] text-white flex items-center justify-center shrink-0">
+                                        <MapPin size={18} aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0">
+                                        <div className="text-xs font-semibold text-[#0F172A] truncate">ICST - Chowberia</div>
+                                        <div className="text-[11px] text-slate-600 truncate">Practical Computer Science Campus</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div className="w-full lg:w-1/2">
-                        <div className="inline-block px-3 py-1 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-blue-100 dark:border-blue-900/50">
-                            About Us
+
+                    {/* Right Editorial Copy (6 Cols) */}
+                    <div className="lg:col-span-6">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF] border border-slate-200/90 mb-5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2572AB]" aria-hidden="true" />
+                            <span className="text-xs font-medium text-[#2572AB]">
+                                About Us
+                            </span>
                         </div>
-                        <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900 dark:text-white leading-tight transition-colors">
-                            Empowering the <span className="text-blue-600 dark:text-blue-400">Next Generation</span> of Tech Leaders
+
+                        <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-semibold mb-6 text-[#0F172A] leading-[1.1] tracking-[-0.025em]">
+                            Empowering the <span className="text-[#2572AB]">Next Generation</span> of Tech Leaders
                         </h2>
-                        <p className="text-lg text-slate-500 dark:text-slate-400 mb-6 leading-relaxed transition-colors">
+
+                        <p className="text-base sm:text-lg text-[#475569] mb-4 leading-relaxed">
                             Institute of Computer Science and Technology (ICST) - Chowberia is a premier institution dedicated to providing high-quality computer education and training.
                         </p>
-                        <p className="text-slate-500 dark:text-slate-400 mb-10 leading-relaxed transition-colors">
+                        <p className="text-[#64748B] mb-8 leading-relaxed">
                             Our mission is to bridge the gap between academic learning and industry requirements. We offer a wide range of courses designed to equip students with the skills needed to succeed in the ever-evolving tech landscape.
                         </p>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-10">
-                            <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-xl shadow-sm">
-                                    <BadgeCheck className="text-xl" size={24} />
-                                </div>
-                                <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 transition-colors">Certified Courses</h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 transition-colors">Industry recognized certifications upon completion.</p>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 rounded-xl shadow-sm">
-                                    <Users className="text-xl" size={24} />
-                                </div>
-                                <div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1 transition-colors">Expert Mentors</h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 transition-colors">Learn directly from experienced industry professionals.</p>
-                                </div>
-                            </div>
+                        {/* Institutional Highlights */}
+                        <div className="space-y-3 mb-9">
+                            {HIGHLIGHTS.map((item) => {
+                                const Icon = item.icon
+                                return (
+                                    <div
+                                        key={item.title}
+                                        className="flex items-center gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 hover:border-[#2572AB]/40 shadow-[0_2px_8px_rgba(15,23,42,0.03)] hover:shadow-[0_12px_24px_-12px_rgba(15,23,42,0.12)] transition-[border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                                    >
+                                        <div className="w-11 h-11 flex-shrink-0 flex items-center justify-center rounded-xl bg-[#2572AB]/10 text-[#2572AB]">
+                                            <Icon size={22} aria-hidden="true" />
+                                        </div>
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] mb-0.5">{item.title}</h3>
+                                            <p className="text-xs sm:text-sm text-[#64748B] leading-snug mb-0">{item.description}</p>
+                                        </div>
+                                    </div>
+                                )
+                            })}
                         </div>
 
                         <Link
                             to="/about"
-                            className="inline-block px-8 py-3 rounded-full bg-slate-900 dark:bg-sky-600 text-white font-semibold shadow-lg hover:bg-slate-800 dark:hover:bg-sky-500 hover:-translate-y-1 transition-all no-underline"
+                            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] hover:-translate-y-0.5 transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] no-underline group"
                         >
-                            Read More About Us
+                            <span>Read More About Us</span>
+                            <ArrowRight size={17} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-150" />
                         </Link>
                     </div>
                 </div>

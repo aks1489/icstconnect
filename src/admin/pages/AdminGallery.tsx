@@ -15,6 +15,7 @@ import {
     IconAlertTriangle as AlertTriangle
 } from '@tabler/icons-react'
 import ImageTagger, { type ImageTag } from '../../components/admin/ImageTagger'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 
@@ -321,13 +322,13 @@ export default function AdminGallery() {
         <div className="space-y-4">
             {/* Categories */}
             <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">Sections / Categories (Required)</label>
+                <label className="block text-xs font-medium text-[#0F172A] mb-2">Sections / Categories (Required)</label>
                 <div className="flex flex-wrap gap-2">
                     {categories.map(c => (
                         <button
                             key={c.id} type="button"
                             onClick={() => toggleUploadCategory(c.id)}
-                            className={`text-xs px-3 py-1.5 rounded-full border transition-colors flex items-center gap-1 ${uploadCategories.includes(c.id) ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-750'}`}
+                            className={`text-xs px-3 py-1.5 rounded-full border transition-colors flex items-center gap-1 cursor-pointer ${uploadCategories.includes(c.id) ? 'bg-[#EFF6FF] border-[#BFDBFE]/90 text-[#2572AB] font-medium' : 'bg-[#FFFFFF] border-slate-200/90 text-[#475569] hover:bg-[#F8FAFC]'}`}
                         >
                             {uploadCategories.includes(c.id) && <CheckCircle2 size={12} />}
                             {c.name}
@@ -339,17 +340,17 @@ export default function AdminGallery() {
             <div className="grid grid-cols-1 gap-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Title (Optional)</label>
-                        <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" placeholder="Image Title" />
+                        <label className="block text-xs font-medium text-[#0F172A] mb-1">Title (Optional)</label>
+                        <input type="text" value={title} onChange={e => setTitle(e.target.value)} className="w-full text-sm rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] px-3 py-2 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none" placeholder="Image Title" />
                     </div>
                     <div>
-                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Image Date (Optional)</label>
-                        <input type="date" value={eventDate} onChange={e => setEventDate(e.target.value)} className="w-full text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+                        <label className="block text-xs font-medium text-[#0F172A] mb-1">Image Date (Optional)</label>
+                        <input type="date" value={eventDate} onChange={e => setEventDate(e.target.value)} className="w-full text-sm rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] px-3 py-2 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none" />
                     </div>
                 </div>
                 <div>
-                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Description (Optional)</label>
-                    <textarea value={description} onChange={e => setDescription(e.target.value)} className="w-full text-sm rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white h-16 resize-none" placeholder="Brief description..." />
+                    <label className="block text-xs font-medium text-[#0F172A] mb-1">Description (Optional)</label>
+                    <textarea value={description} onChange={e => setDescription(e.target.value)} className="w-full text-sm rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] px-3 py-2 h-16 resize-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none" placeholder="Brief description..." />
                 </div>
             </div>
 
@@ -373,33 +374,33 @@ export default function AdminGallery() {
                             setIsGroupCover(false);
                         }
                     }}
-                    className="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer w-4 h-4" 
+                    className="rounded text-[#2572AB] focus:ring-[#2572AB] cursor-pointer w-4 h-4" 
                 />
-                <label htmlFor="isEventToggle" className="text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <label htmlFor="isEventToggle" className="text-sm font-semibold text-[#0F172A] cursor-pointer">
                     Link image to an Event
                 </label>
             </div>
 
             {/* Event Grouping */}
             {(!!eventName || isNewEvent) && (
-                <div className="p-4 bg-pink-50 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-900/50 rounded-xl space-y-4 animate-in fade-in slide-in-from-top-2">
+                <div className="p-4 bg-[#EFF6FF] border border-[#BFDBFE]/90 rounded-xl space-y-4">
                     <div>
                         <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-pink-800 dark:text-pink-300 uppercase tracking-wider">Event Grouping</h4>
-                            <button type="button" onClick={() => setIsNewEvent(!isNewEvent)} className="text-[10px] bg-pink-100 dark:bg-pink-900/50 text-pink-700 dark:text-pink-300 px-2 py-1 rounded hover:bg-pink-200 dark:hover:bg-pink-900 transition-colors shadow-sm">
+                            <h4 className="text-xs font-semibold text-[#2572AB] uppercase tracking-wider">Event Grouping</h4>
+                            <button type="button" onClick={() => setIsNewEvent(!isNewEvent)} className="text-[10px] bg-[#FFFFFF] border border-[#BFDBFE]/90 text-[#2572AB] px-2.5 py-1 rounded-lg hover:bg-[#2572AB] hover:text-white transition-colors font-semibold cursor-pointer">
                                 {isNewEvent ? 'Select Existing Event' : '+ Create New Event'}
                             </button>
                         </div>
-                        <p className="text-[10px] text-pink-600/80 dark:text-pink-400/80 leading-tight">If part of an event, images sharing the same Event Name will be grouped together.</p>
+                        <p className="text-[10px] text-[#475569] leading-tight">If part of an event, images sharing the same Event Name will be grouped together.</p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-3">
                         <div>
-                            <label className="block text-xs text-pink-700 dark:text-pink-400 font-medium mb-1">Event Name (Required)</label>
+                            <label className="block text-xs text-[#0F172A] font-medium mb-1">Event Name (Required)</label>
                             {isNewEvent || existingEvents.length === 0 ? (
-                                <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} className="w-full text-sm rounded-md border-pink-200 dark:border-pink-900/50 focus:ring-pink-500 focus:border-pink-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" placeholder="e.g. Annual Fest" />
+                                <input type="text" value={eventName} onChange={e => setEventName(e.target.value)} className="w-full text-sm rounded-lg border border-[#BFDBFE]/90 px-3 py-1.5 focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] bg-[#FFFFFF] text-[#0F172A] outline-none" placeholder="e.g. Annual Fest" />
                             ) : (
-                                <select value={eventName} onChange={e => setEventName(e.target.value)} className="w-full text-sm rounded-md border-pink-200 dark:border-pink-900/50 focus:ring-pink-500 focus:border-pink-500 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">
+                                <select value={eventName} onChange={e => setEventName(e.target.value)} className="w-full text-sm rounded-lg border border-[#BFDBFE]/90 px-3 py-1.5 focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] bg-[#FFFFFF] text-[#0F172A] outline-none">
                                     <option value="">-- Select Event --</option>
                                     {existingEvents.map(evt => (
                                         <option key={evt} value={evt}>{evt}</option>
@@ -409,8 +410,8 @@ export default function AdminGallery() {
                         </div>
                     </div>
                     <label className="flex items-center gap-2 mt-2 cursor-pointer group w-max">
-                        <input type="checkbox" checked={isGroupCover} onChange={e => setIsGroupCover(e.target.checked)} className="rounded text-pink-600 border-pink-300 dark:border-pink-800 focus:ring-pink-500" />
-                        <span className="text-xs text-pink-800 dark:text-pink-300 font-medium group-hover:text-pink-900 dark:group-hover:text-pink-200 transition-colors">Set as Event Cover</span>
+                        <input type="checkbox" checked={isGroupCover} onChange={e => setIsGroupCover(e.target.checked)} className="rounded text-[#2572AB] border-[#BFDBFE] focus:ring-[#2572AB]" />
+                        <span className="text-xs text-[#0F172A] font-medium group-hover:text-[#2572AB] transition-colors">Set as Event Cover</span>
                     </label>
                 </div>
             )}
@@ -421,8 +422,8 @@ export default function AdminGallery() {
         <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-800 dark:text-white">Gallery Management</h2>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm">Upload images, manage categories, and edit gallery contents.</p>
+                    <h2 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Gallery Management</h2>
+                    <p className="text-[#475569] text-sm">Upload images, manage categories, and edit gallery contents.</p>
                 </div>
             </div>
 
@@ -432,34 +433,34 @@ export default function AdminGallery() {
                 <div className="space-y-6">
                     
                     {/* Categories Manager */}
-                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <div className="bg-[#FFFFFF] p-5 rounded-2xl shadow-sm border border-slate-200/90">
                         <div className="flex items-center justify-between mb-4">
-                            <h3 className="font-semibold text-slate-800 dark:text-white flex items-center gap-2">
-                                <FolderPlus size={18} className="text-indigo-600 dark:text-indigo-400" />
+                            <h3 className="font-semibold text-[#0F172A] flex items-center gap-2">
+                                <FolderPlus size={18} className="text-[#2572AB]" />
                                 Categories & Styles
                             </h3>
                             <button 
                                 onClick={() => setIsCreatingCategory(!isCreatingCategory)}
-                                className="text-xs text-indigo-600 dark:text-indigo-400 font-medium hover:underline"
+                                className="text-xs text-[#2572AB] font-medium hover:underline cursor-pointer"
                             >
                                 {isCreatingCategory ? 'Cancel' : '+ New Category'}
                             </button>
                         </div>
 
                         {isCreatingCategory && (
-                            <form onSubmit={handleCreateCategory} className="mb-4 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm space-y-3">
+                            <form onSubmit={handleCreateCategory} className="mb-4 bg-[#F8FAFC] p-3 rounded-xl border border-slate-200/90 text-sm space-y-3">
                                 <div>
-                                    <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">Category Name</label>
+                                    <label className="block text-xs text-[#475569] mb-1">Category Name</label>
                                     <input 
                                         type="text" required value={newCatName} onChange={e => setNewCatName(e.target.value)}
-                                        className="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white" placeholder="e.g. Graduation 2026"
+                                        className="w-full rounded-lg border border-slate-200/90 px-3 py-1.5 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none" placeholder="e.g. Graduation 2026"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs text-slate-500 dark:text-slate-400 mb-1">Creative Layout Rule</label>
+                                    <label className="block text-xs text-[#475569] mb-1">Creative Layout Rule</label>
                                     <select 
                                         value={newCatStyle} onChange={e => setNewCatStyle(e.target.value)}
-                                        className="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                                        className="w-full rounded-lg border border-slate-200/90 px-3 py-1.5 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                     >
                                         <option value="collage">Masonry Collage (Dynamic Grid)</option>
                                         <option value="curve_road">Curve Road (Timeline)</option>
@@ -467,24 +468,24 @@ export default function AdminGallery() {
                                         <option value="bento_flow">Bento Flow (Asymmetrical Box Mix)</option>
                                     </select>
                                 </div>
-                                <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg py-2 text-xs font-semibold transition-colors">Save Category</button>
+                                <button type="submit" className="w-full bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer">Save Category</button>
                             </form>
                         )}
 
                         <div className="flex flex-wrap gap-2">
                             {categories.map(c => (
-                                <div key={c.id} className="text-xs px-2.5 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md shadow-sm text-slate-600 dark:text-slate-300 flex flex-col">
+                                <div key={c.id} className="text-xs px-2.5 py-1 bg-[#F8FAFC] border border-slate-200/90 rounded-md text-[#0F172A] flex flex-col">
                                     <span className="font-semibold">{c.name}</span>
-                                    <span className="text-[10px] text-slate-400 dark:text-slate-500 capitalize">{c.layout_style.replace('_', ' ')}</span>
+                                    <span className="text-[10px] text-slate-500 capitalize">{c.layout_style.replace('_', ' ')}</span>
                                 </div>
                             ))}
                         </div>
                     </div>
 
                     {/* Image Upload Form */}
-                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-                        <h3 className="font-semibold text-slate-800 dark:text-white flex items-center gap-2 mb-4">
-                            <ImageIcon size={18} className="text-pink-600 dark:text-pink-400" />
+                    <div className="bg-[#FFFFFF] p-5 rounded-2xl shadow-sm border border-slate-200/90">
+                        <h3 className="font-semibold text-[#0F172A] flex items-center gap-2 mb-4">
+                            <ImageIcon size={18} className="text-[#2572AB]" />
                             Upload New Image
                         </h3>
 
@@ -494,17 +495,17 @@ export default function AdminGallery() {
                             {!previewUrl ? (
                                 <div 
                                     onClick={() => fileInputRef.current?.click()}
-                                    className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-8 text-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
+                                    className="border-2 border-dashed border-slate-200/90 bg-[#F8FAFC] rounded-xl p-8 text-center cursor-pointer hover:border-[#2572AB]/50 hover:bg-[#EFF6FF]/40 transition-colors"
                                 >
-                                    <Plus className="mx-auto text-slate-400 dark:text-slate-500 mb-2" size={24} />
-                                    <p className="text-sm font-medium text-slate-600 dark:text-slate-300">Click to select image</p>
-                                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">High-res supported (Cloudinary optimized)</p>
+                                    <Plus className="mx-auto text-[#2572AB] mb-2" size={24} />
+                                    <p className="text-sm font-medium text-[#0F172A]">Click to select image</p>
+                                    <p className="text-xs text-[#475569] mt-1">High-res supported (Cloudinary optimized)</p>
                                 </div>
                             ) : (
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-xs font-medium text-slate-500">Image Selected</span>
-                                        <button type="button" onClick={() => { setPreviewUrl(null); resetFormFields(); }} className="text-xs text-red-500 hover:underline">Remove</button>
+                                        <span className="text-xs font-medium text-[#475569]">Image Selected</span>
+                                        <button type="button" onClick={() => { setPreviewUrl(null); resetFormFields(); }} className="text-xs text-red-600 hover:underline cursor-pointer">Remove</button>
                                     </div>
                                     <ImageTagger 
                                         imageUrl={previewUrl}
@@ -517,22 +518,22 @@ export default function AdminGallery() {
                             <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleFileSelect} />
 
                             {previewUrl && (
-                                <div className="space-y-4 animate-in fade-in slide-in-from-top-4 duration-300">
+                                <div className="space-y-4">
                                     {renderFormFields()}
 
                                     <button 
                                         type="submit" 
                                         disabled={isUploading || uploadCategories.length === 0}
-                                        className="w-full bg-slate-900 text-white rounded-xl py-3 text-sm font-semibold hover:bg-slate-800 disabled:opacity-50 transition-all flex justify-center items-center gap-2 shadow-lg shadow-slate-900/20"
+                                        className="w-full bg-[#0F172A] text-white rounded-xl py-3 text-sm font-semibold hover:bg-[#2572AB] disabled:opacity-50 transition-colors flex justify-center items-center gap-2 cursor-pointer"
                                     >
                                         {isUploading ? (
                                             <>
-                                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                                <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" />
                                                 Uploading to Cloud...
                                             </>
                                         ) : 'Upload & Publish Image'}
                                     </button>
-                                    {uploadCategories.length === 0 && <p className="text-center text-red-500 text-[10px]">Please select at least one category.</p>}
+                                    {uploadCategories.length === 0 && <p className="text-center text-red-600 text-[10px]">Please select at least one category.</p>}
                                 </div>
                             )}
 
@@ -543,18 +544,19 @@ export default function AdminGallery() {
 
                 {/* Right Column: Image Grid */}
                 <div className="lg:col-span-2">
-                    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 h-[calc(100vh-140px)] overflow-y-auto w-full">
-                        <div className="flex items-center justify-between mb-4 sticky top-0 bg-white dark:bg-slate-900 z-10 pb-2">
-                            <h3 className="font-semibold text-slate-800 dark:text-white">Uploaded Images</h3>
-                            <span className="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-2 py-1 rounded-md">{images.length} Total</span>
+                    <div className="bg-[#FFFFFF] p-5 rounded-2xl shadow-sm border border-slate-200/90 h-[calc(100vh-140px)] overflow-y-auto w-full">
+                        <div className="flex items-center justify-between mb-4 sticky top-0 bg-[#FFFFFF] z-10 pb-2 border-b border-slate-100">
+                            <h3 className="font-semibold text-[#0F172A]">Uploaded Images</h3>
+                            <span className="text-xs bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] font-semibold px-2.5 py-1 rounded-full tabular-nums">{images.length} Total</span>
                         </div>
 
                         {loading ? (
-                            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                                {[1,2,3,4,5,6].map(i => <div key={i} className="aspect-square bg-slate-100 dark:bg-slate-800 animate-pulse rounded-xl"></div>)}
+                            <div className="py-16 flex flex-col items-center justify-center gap-3">
+                                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                                <p className="text-sm font-medium text-[#475569]">Loading gallery images...</p>
                             </div>
                         ) : images.length === 0 ? (
-                            <div className="text-center py-20 text-slate-400 dark:text-slate-500 flex flex-col items-center">
+                            <div className="text-center py-20 text-[#475569] flex flex-col items-center">
                                 <ImageIcon size={48} className="opacity-20 mb-3" />
                                 <p>No images uploaded yet.</p>
                             </div>
@@ -563,22 +565,22 @@ export default function AdminGallery() {
                                 {images.map(img => (
                                     <div 
                                         key={img.id} 
-                                        className="group relative rounded-xl overflow-hidden aspect-square border border-slate-200 dark:border-slate-700/80 shadow-sm bg-slate-50 dark:bg-slate-800 cursor-pointer"
+                                        className="group relative rounded-xl overflow-hidden aspect-square border border-slate-200/90 shadow-sm bg-[#F8FAFC] cursor-pointer"
                                         onClick={() => openEditModal(img)}
                                     >
                                         <img 
                                             src={getOptimizedImageUrl(img.cloudinary_url, 400)} 
                                             alt={img.title || 'Gallery image'}
-                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            className="w-full h-full object-cover"
                                             loading="lazy"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-3">
+                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent flex flex-col justify-end p-3">
                                             {img.event_name && (
                                                 <div className="absolute top-2 left-2 right-2 flex justify-between">
-                                                    <span className="text-[9px] bg-pink-500/90 text-white px-1.5 py-0.5 rounded shadow shadow-pink-500/20 truncate max-w-[70%]">
+                                                    <span className="text-[9px] bg-[#2572AB] text-white px-1.5 py-0.5 rounded shadow-sm truncate max-w-[70%]">
                                                         Event: {img.event_name}
                                                     </span>
-                                                    {img.group_cover && <span className="text-[9px] bg-amber-500 text-white px-1.5 py-0.5 rounded shadow">Cover</span>}
+                                                    {img.group_cover && <span className="text-[9px] bg-amber-500 text-white px-1.5 py-0.5 rounded shadow-sm">Cover</span>}
                                                 </div>
                                             )}
                                             
@@ -586,7 +588,7 @@ export default function AdminGallery() {
                                             <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                 <button 
                                                     onClick={(e) => handleDelete(img.id, e)}
-                                                    className="w-8 h-8 bg-red-500/90 hover:bg-red-600 rounded flex items-center justify-center text-white backdrop-blur-md transition-colors"
+                                                    className="w-8 h-8 bg-red-600 hover:bg-red-700 rounded flex items-center justify-center text-white transition-colors cursor-pointer"
                                                 >
                                                     <Trash2 size={14} />
                                                 </button>
@@ -598,7 +600,7 @@ export default function AdminGallery() {
                                                 {img.categories.map(catId => {
                                                     const catName = categories.find(c => c.id === catId)?.name || 'Unknown';
                                                     return (
-                                                        <span key={catId} className="text-[9px] bg-indigo-500/80 border border-indigo-400 text-white px-1.5 py-0.5 rounded backdrop-blur-sm">
+                                                        <span key={catId} className="text-[9px] bg-[#FFFFFF]/90 border border-white text-[#0F172A] font-medium px-1.5 py-0.5 rounded">
                                                             {catName}
                                                         </span>
                                                     )
@@ -617,23 +619,23 @@ export default function AdminGallery() {
             {/* Edit Image Modal */}
             {editingImage && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-slate-900/60 dark:bg-black/70 backdrop-blur-sm" onClick={() => setEditingImage(null)}></div>
-                    <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-                        <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center sticky top-0 bg-white dark:bg-slate-900 z-20">
-                            <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                                <Edit2 size={18} className="text-indigo-600 dark:text-indigo-400" />
+                    <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setEditingImage(null)}></div>
+                    <div className="relative bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                        <div className="p-4 border-b border-slate-200/90 flex justify-between items-center sticky top-0 bg-[#FFFFFF] z-20">
+                            <h3 className="font-semibold text-[#0F172A] flex items-center gap-2">
+                                <Edit2 size={18} className="text-[#2572AB]" />
                                 Edit Image Details
                             </h3>
-                            <button onClick={() => setEditingImage(null)} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
-                                <X size={20} className="text-slate-500 dark:text-slate-400" />
+                            <button onClick={() => setEditingImage(null)} className="p-1 hover:bg-[#F8FAFC] rounded-lg transition-colors cursor-pointer">
+                                <X size={20} className="text-[#475569]" />
                             </button>
                         </div>
                         
                         <div className="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
                             {/* Left: Tagger / Preview */}
                             <div className="space-y-4">
-                                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Image Content & Tags</h4>
-                                <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden p-2">
+                                <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest">Image Content & Tags</h4>
+                                <div className="bg-[#F8FAFC] border border-slate-200/90 rounded-xl overflow-hidden p-2">
                                     <ImageTagger 
                                         imageUrl={getOptimizedImageUrl(editingImage.cloudinary_url, 800)}
                                         initialTags={imageTags}
@@ -644,22 +646,22 @@ export default function AdminGallery() {
 
                             {/* Right: Metadata Form */}
                             <div className="space-y-6">
-                                <h4 className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Metadata</h4>
+                                <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-widest">Metadata</h4>
                                 {renderFormFields()}
                             </div>
                         </div>
 
-                        <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex justify-end gap-3 sticky bottom-0 z-20">
+                        <div className="p-4 border-t border-slate-200/90 bg-[#F8FAFC] flex justify-end gap-3 sticky bottom-0 z-20">
                             <button 
                                 onClick={() => setEditingImage(null)}
-                                className="px-5 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors"
+                                className="px-5 py-2.5 text-sm font-semibold text-[#475569] bg-[#FFFFFF] border border-slate-200/90 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
                             >
                                 Cancel
                             </button>
                             <button 
                                 onClick={handleSaveEdit}
                                 disabled={isSavingEdit || uploadCategories.length === 0}
-                                className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-indigo-600/20 transition-colors"
+                                className="px-6 py-2.5 bg-[#2572AB] text-white rounded-xl text-sm font-semibold hover:bg-[#1E5E91] disabled:opacity-50 flex items-center gap-2 transition-colors cursor-pointer"
                             >
                                 {isSavingEdit ? 'Saving...' : (
                                     <>
@@ -688,33 +690,33 @@ export default function AdminGallery() {
 
             {/* RLS Policy Help Modal */}
             {showRlsModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-xl w-full shadow-2xl relative space-y-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-6 max-w-xl w-full shadow-2xl relative space-y-4">
                         <div className="flex items-start justify-between gap-3">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/90 flex items-center justify-center text-amber-700 shrink-0">
                                     <AlertTriangle size={22} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h3 className="text-base font-semibold text-[#0F172A]">
                                         Supabase Row-Level Security (RLS) Policy Fix
                                     </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                                    <p className="text-xs text-[#475569]">
                                         Action required in Supabase SQL Editor
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setShowRlsModal(false)}
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
+                                className="text-slate-400 hover:text-[#0F172A] p-1 cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
                         </div>
 
-                        <div className="text-xs text-slate-600 dark:text-slate-300 space-y-2">
+                        <div className="text-xs text-[#475569] space-y-2">
                             <p>
-                                The current database security policy on <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 font-mono">gallery_images</code> only permits users with <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">role = 'admin'</code>. Because your user account has role <code className="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">super_admin</code>, Postgres rejected the row insert.
+                                The current database security policy on <code className="px-1 py-0.5 rounded bg-[#EFF6FF] text-[#2572AB] font-mono">gallery_images</code> only permits users with <code className="px-1 py-0.5 rounded bg-[#F8FAFC] border border-slate-200/90 font-mono">role = 'admin'</code>. Because your user account has role <code className="px-1 py-0.5 rounded bg-[#F8FAFC] border border-slate-200/90 font-mono">super_admin</code>, Postgres rejected the row insert.
                             </p>
                             <p>
                                 Execute the query below in your <strong>Supabase SQL Editor</strong> to enable write permissions for both <code className="font-mono">admin</code> and <code className="font-mono">super_admin</code> roles:
@@ -722,7 +724,7 @@ export default function AdminGallery() {
                         </div>
 
                         <div className="relative">
-                            <pre className="p-3 rounded-xl bg-slate-950 text-emerald-400 text-[11px] font-mono overflow-x-auto max-h-48 border border-slate-800">
+                            <pre className="p-3 rounded-xl bg-[#F8FAFC] text-[#0F172A] text-[11px] font-mono overflow-x-auto max-h-48 border border-slate-200/90">
                                 {GALLERY_RLS_FIX_SQL}
                             </pre>
                         </div>
@@ -732,7 +734,7 @@ export default function AdminGallery() {
                                 href="https://supabase.com/dashboard/project/kuqzarcfinpejnjicudr/sql/new"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center gap-1.5 text-xs text-indigo-600 dark:text-indigo-400 hover:underline font-semibold"
+                                className="flex items-center gap-1.5 text-xs text-[#2572AB] hover:underline font-semibold"
                             >
                                 <span>Open Supabase SQL Editor</span>
                                 <ExternalLink size={14} />
@@ -741,7 +743,7 @@ export default function AdminGallery() {
                             <div className="flex items-center gap-2 w-full sm:w-auto">
                                 <button
                                     onClick={() => setShowRlsModal(false)}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex-1 sm:flex-none cursor-pointer"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#F8FAFC] border border-slate-200/90 text-[#0F172A] hover:bg-slate-100 transition-colors flex-1 sm:flex-none cursor-pointer"
                                 >
                                     Dismiss
                                 </button>
@@ -752,7 +754,7 @@ export default function AdminGallery() {
                                         showToast('SQL fix copied to clipboard!', 'success');
                                         setTimeout(() => setCopiedSql(false), 2500);
                                     }}
-                                    className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-sm flex items-center justify-center gap-1.5 flex-1 sm:flex-none cursor-pointer"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2572AB] text-white hover:bg-[#1E5E91] transition-colors flex items-center justify-center gap-1.5 flex-1 sm:flex-none cursor-pointer"
                                 >
                                     <Copy size={14} />
                                     <span>{copiedSql ? 'Copied!' : 'Copy SQL Fix'}</span>

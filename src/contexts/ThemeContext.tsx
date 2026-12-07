@@ -3,6 +3,12 @@ import React, { createContext, useContext, useEffect, useState, useMemo } from '
 export type Theme = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
 
+/**
+ * Global Light Mode lock aligned with Home Editorial Architecture.
+ * Flip to `false` when ready to experiment with Dark/System themes across routes.
+ */
+export const SITE_THEME_LOCKED_LIGHT = true
+
 interface ThemeContextType {
     theme: Theme
     setTheme: (theme: Theme) => void
@@ -19,7 +25,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (saved === 'light' || saved === 'dark' || saved === 'system') {
             return saved
         }
-        return 'system'
+        return 'light'
     })
 
     const [systemPreference, setSystemPreference] = useState<ResolvedTheme>(() => {
@@ -43,19 +49,25 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }, [])
 
     const resolvedTheme: ResolvedTheme = useMemo(() => {
+        if (SITE_THEME_LOCKED_LIGHT) {
+            return 'light'
+        }
         if (theme === 'system') {
             return systemPreference
         }
         return theme
     }, [theme, systemPreference])
 
-    // Apply .dark class to root element with smooth transition class
+    // Apply .dark/.light class to root element with smooth transition class
     useEffect(() => {
         const root = document.documentElement
-        
-        // Add smooth transition class temporarily
-        root.classList.add('theme-transitioning')
-        
+        const currentThemeAttr = root.getAttribute('data-theme')
+
+        // Skip transition flash when already aligned (e.g. initial load on home page)
+        if (currentThemeAttr !== resolvedTheme) {
+            root.classList.add('theme-transitioning')
+        }
+
         if (resolvedTheme === 'dark') {
             root.classList.add('dark')
             root.classList.remove('light')

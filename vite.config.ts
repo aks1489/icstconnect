@@ -6,6 +6,12 @@ import { apiDevPlugin } from './vite-api-plugin'
 export default defineConfig({
   plugins: [react(), apiDevPlugin()],
   server: { host: true, port: 5173 },
+  resolve: {
+    dedupe: ['react', 'react-dom']
+  },
+  optimizeDeps: {
+    include: ['thinking-orbs']
+  },
   build: {
     rollupOptions: {
       output: {
@@ -19,8 +25,12 @@ export default defineConfig({
           if (id.includes('node_modules/@supabase/supabase-js')) {
             return 'vendor-supabase';
           }
+          if (id.includes('src/data/techIcons') || id.includes('src\\data\\techIcons')) {
+            return 'tech-icons';
+          }
         }
       }
+
     }
   }
 })

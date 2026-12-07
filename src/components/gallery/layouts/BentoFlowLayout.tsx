@@ -62,16 +62,16 @@ export default function BentoFlowLayout({ images }: { images: any[] }) {
                         key={img.id}
                         data-index={index}
                         style={{ opacity: 0, transform: 'scale(0.95)' }}
-                        className={`bento-item relative w-full h-full rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 group border border-slate-200/60 dark:border-slate-800/80 ${getBentoClass(index)}`}
+                        className={`bento-item relative w-full h-full rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs hover:shadow-xl transition-[box-shadow,border-color] duration-300 group border border-slate-200/90 hover:border-[#BFDBFE] ${getBentoClass(index)}`}
                     >
                         <InteractiveImageMarker 
                             src={getOptimizedImageUrl(img.cloudinary_url, 1000)} 
                             alt={img.title || ''} 
                             tags={img.tags || []} 
-                            className="bg-slate-100 dark:bg-slate-900"
+                            className="bg-[#F8FAFC]"
                         />
                         
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-5 md:p-8">
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-[#0F172A]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-5 md:p-8">
                             <div>
                                 {img.title && (
                                     <h4 className="text-white font-bold text-xl md:text-2xl tracking-tight mb-2 origin-left scale-90 group-hover:scale-100 transition-transform duration-300">

@@ -43,7 +43,7 @@ const defaultOrgSchema = {
     '@type': 'ContactPoint',
     telephone: '+91-8158031706',
     contactType: 'admissions',
-    email: 'icstconnect@gmail.com',
+    email: 'info@icstconnect.in',
     availableLanguage: ['English', 'Bengali', 'Hindi']
   },
   sameAs: ['https://www.facebook.com/icstconnect', 'https://www.instagram.com/icstconnect/']
@@ -190,6 +190,20 @@ const routeMetadata = [
     h1: 'ICST Connect - Ecosystem & Community Social Hub',
     shortTitle: 'Connect',
     schema: defaultOrgSchema
+  },
+  {
+    path: '/privacy-policy',
+    title: 'Privacy Policy, Cookies & Data Preferences | ICST Chowberia',
+    description:
+      'Read ICST Chowberia privacy, cookies, and browser data policy. Review session cookies, local learning storage, campus map embeds, and consent controls.',
+    h1: 'Privacy, Cookies & Browser Data Policy',
+    shortTitle: 'Privacy & Data Policy',
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'Privacy, Cookies & Browser Data Policy - ICST Chowberia',
+      description: 'Cookie categories, browser storage inventory, student privacy practices, and interactive consent controls for ICST Connect.'
+    }
   }
 ]
 
@@ -291,7 +305,7 @@ function renderFooter() {
         <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 700;">Campus Contact</h3>
         <p style="margin: 0 0 8px 0; line-height: 1.5;">Vill &amp; P.O - Chowberia, P.S - Bongaon<br />Dist - North 24 Parganas, West Bengal - 743273</p>
         <p style="margin: 0 0 8px 0;">Phone: <a href="tel:+918158031706" style="color: #60a5fa; text-decoration: none;">+91 8158031706</a></p>
-        <p style="margin: 0;">Email: <a href="mailto:icstconnect@gmail.com" style="color: #60a5fa; text-decoration: none;">icstconnect@gmail.com</a></p>
+        <p style="margin: 0;">Email: <a href="mailto:info@icstconnect.in" style="color: #60a5fa; text-decoration: none;">info@icstconnect.in</a></p>
       </div>
       <div>
         <h3 style="color: #ffffff; font-size: 16px; margin-bottom: 12px; font-weight: 700;">Quick Navigation</h3>
@@ -619,7 +633,7 @@ function renderSemanticArticle(route, context) {
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px;">
             <p style="margin: 0;"><strong>Direct Helpline:</strong> <a href="tel:+918158031706" style="color: #2563eb; text-decoration: none;">+91 8158031706</a></p>
-            <p style="margin: 0;"><strong>Email Inquiries:</strong> <a href="mailto:icstconnect@gmail.com" style="color: #2563eb; text-decoration: none;">icstconnect@gmail.com</a></p>
+            <p style="margin: 0;"><strong>Email Inquiries:</strong> <a href="mailto:info@icstconnect.in" style="color: #2563eb; text-decoration: none;">info@icstconnect.in</a></p>
             <p style="margin: 0;"><strong>Office Hours:</strong> Mon – Sat: 9:00 AM – 6:00 PM</p>
           </div>
         </div>

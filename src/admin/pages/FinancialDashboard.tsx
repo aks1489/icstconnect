@@ -166,11 +166,11 @@ export default function FinancialDashboard() {
             {/* Top Bar */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-2.5">
-                        <BuildingBank className="text-indigo-600 dark:text-indigo-400" size={28} />
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight flex items-center gap-2.5">
+                        <BuildingBank className="text-[#2572AB]" size={28} />
                         Financial Overview & Balance Sheet
                     </h1>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-0.5">
+                    <p className="text-[#475569] text-sm mt-0.5">
                         Complete institute financial manager: student fee ledger, spending, profit, monthly YoY & tax filing
                     </p>
                 </div>
@@ -178,7 +178,7 @@ export default function FinancialDashboard() {
                 <div className="flex items-center gap-2.5 flex-wrap">
                     <button
                         onClick={fetchData}
-                        className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="p-2.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB] hover:border-[#BFDBFE]/90 transition-colors cursor-pointer"
                         title="Refresh data"
                     >
                         <Refresh size={18} />
@@ -186,16 +186,16 @@ export default function FinancialDashboard() {
 
                     <Link
                         to={resolveAdminPath('/admin/discount-claims')}
-                        className="flex items-center gap-2 px-3.5 py-2.5 border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/50 text-xs font-semibold transition-colors shadow-sm"
+                        className="flex items-center gap-2 px-3.5 py-2.5 border border-amber-200/90 bg-amber-50 text-amber-800 rounded-xl hover:bg-amber-100 text-xs font-semibold transition-colors shadow-sm"
                         title="Review student discount inquiries"
                     >
-                        <Discount size={16} className="text-amber-500" />
+                        <Discount size={16} className="text-amber-600" />
                         <span>Discount Claims</span>
                     </Link>
 
                     <button
                         onClick={handleExportCSV}
-                        className="flex items-center gap-2 px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors"
+                        className="flex items-center gap-2 px-3.5 py-2.5 border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] rounded-xl hover:bg-[#F8FAFC] text-xs font-semibold transition-colors cursor-pointer"
                     >
                         <Download size={16} />
                         <span>Export Ledger CSV</span>
@@ -206,7 +206,7 @@ export default function FinancialDashboard() {
                             setDefaultTxType('expense');
                             setIsAddModalOpen(true);
                         }}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 text-xs font-bold transition-all shadow-md shadow-indigo-600/25 cursor-pointer"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] text-white rounded-xl hover:bg-[#2572AB] text-xs font-semibold transition-colors cursor-pointer"
                     >
                         <Plus size={16} />
                         <span>Add Transaction</span>
@@ -217,88 +217,88 @@ export default function FinancialDashboard() {
             {/* Core Financial Health KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 {/* Total Collections */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Total Income</span>
-                        <TrendingUp size={16} className="text-emerald-500" />
+                        <TrendingUp size={16} className="text-emerald-600" />
                     </div>
-                    <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                    <p className="text-xl font-bold tabular-nums text-emerald-700">
                         ₹{stats.totalIncome.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Gross inflows</p>
+                    <p className="text-[10px] text-slate-500">Gross inflows</p>
                 </div>
 
                 {/* Total Operating Costs */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Total Expenses</span>
-                        <TrendingDown size={16} className="text-red-500" />
+                        <TrendingDown size={16} className="text-red-600" />
                     </div>
-                    <p className="text-xl font-black text-red-600 dark:text-red-400">
+                    <p className="text-xl font-bold tabular-nums text-red-600">
                         ₹{stats.totalExpense.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Operating costs</p>
+                    <p className="text-[10px] text-slate-500">Operating costs</p>
                 </div>
 
                 {/* Net Operating Surplus / Profit */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Net Profit</span>
-                        <span className={`text-[11px] font-bold ${netSurplus >= 0 ? 'text-emerald-500' : 'text-red-500'}`}>
+                        <span className={`text-[11px] font-bold tabular-nums ${netSurplus >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                             {profitMargin}%
                         </span>
                     </div>
-                    <p className={`text-xl font-black ${netSurplus >= 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-red-600 dark:text-red-400'}`}>
+                    <p className={`text-xl font-bold tabular-nums ${netSurplus >= 0 ? 'text-[#2572AB]' : 'text-red-600'}`}>
                         ₹{netSurplus.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Surplus / Deficit</p>
+                    <p className="text-[10px] text-slate-500">Surplus / Deficit</p>
                 </div>
 
                 {/* Outstanding Student Dues */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Pending Dues</span>
-                        <Receipt size={16} className="text-amber-500" />
+                        <Receipt size={16} className="text-amber-600" />
                     </div>
-                    <p className="text-xl font-black text-amber-600 dark:text-amber-400">
+                    <p className="text-xl font-bold tabular-nums text-amber-700">
                         ₹{totalOutstandingDues.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Receivables</p>
+                    <p className="text-[10px] text-slate-500">Receivables</p>
                 </div>
 
                 {/* Capital Assets */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Fixed Assets</span>
-                        <Scale size={16} className="text-blue-500" />
+                        <Scale size={16} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-xl font-black text-blue-600 dark:text-blue-400">
+                    <p className="text-xl font-bold tabular-nums text-[#2572AB]">
                         ₹{stats.totalAssets.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Lab & Furniture</p>
+                    <p className="text-[10px] text-slate-500">Lab & Furniture</p>
                 </div>
 
                 {/* Liabilities */}
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Liabilities</span>
-                        <Activity size={16} className="text-purple-500" />
+                        <Activity size={16} className="text-[#475569]" />
                     </div>
-                    <p className="text-xl font-black text-purple-600 dark:text-purple-400">
+                    <p className="text-xl font-bold tabular-nums text-[#0F172A]">
                         ₹{stats.totalLiabilities.toLocaleString()}
                     </p>
-                    <p className="text-[10px] text-slate-400">Payables</p>
+                    <p className="text-[10px] text-slate-500">Payables</p>
                 </div>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="border-b border-slate-200 dark:border-slate-800">
+            <div className="border-b border-slate-200/90">
                 <nav className="-mb-px flex gap-6 overflow-x-auto">
                     <button
                         onClick={() => setActiveTab('overview')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'overview'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'overview'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Overview & Balance Sheet
@@ -306,9 +306,9 @@ export default function FinancialDashboard() {
 
                     <button
                         onClick={() => setActiveTab('payments')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'payments'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'payments'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Student Fee Ledger
@@ -316,9 +316,9 @@ export default function FinancialDashboard() {
 
                     <button
                         onClick={() => setActiveTab('expenses')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'expenses'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'expenses'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Detailed Expenditures
@@ -326,9 +326,9 @@ export default function FinancialDashboard() {
 
                     <button
                         onClick={() => setActiveTab('monthly')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'monthly'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'monthly'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Monthly & YoY Reports
@@ -336,9 +336,9 @@ export default function FinancialDashboard() {
 
                     <button
                         onClick={() => setActiveTab('tax')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'tax'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'tax'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Income Tax & Audit Export
@@ -346,9 +346,9 @@ export default function FinancialDashboard() {
 
                     <button
                         onClick={() => setActiveTab('payroll')}
-                        className={`py-3.5 px-1 border-b-2 font-bold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'payroll'
-                            ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
-                            : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        className={`py-3.5 px-1 border-b-2 font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer ${activeTab === 'payroll'
+                            ? 'border-[#2572AB] text-[#2572AB]'
+                            : 'border-transparent text-[#475569] hover:text-[#0F172A]'
                             }`}
                     >
                         Payroll & Payslips
@@ -364,67 +364,67 @@ export default function FinancialDashboard() {
                     {/* Institutional Balance Sheet Snapshot */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Liabilities & Capital Fund */}
-                        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
-                            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-3">
+                            <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                                     Liabilities & Capital Reserves
                                 </h3>
-                                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                                <span className="text-xs font-bold tabular-nums text-[#0F172A]">
                                     ₹{(Math.max(0, netSurplus) + stats.totalLiabilities).toLocaleString()}
                                 </span>
                             </div>
                             <div className="space-y-2 text-xs">
-                                <div className="flex justify-between py-1 border-b border-slate-50 dark:border-slate-800/60">
-                                    <span className="text-slate-600 dark:text-slate-400">Accumulated Institutional Surplus</span>
-                                    <span className="font-semibold text-slate-800 dark:text-white">₹{Math.max(0, netSurplus).toLocaleString()}</span>
+                                <div className="flex justify-between py-1 border-b border-slate-100">
+                                    <span className="text-[#475569]">Accumulated Institutional Surplus</span>
+                                    <span className="font-bold tabular-nums text-[#0F172A]">₹{Math.max(0, netSurplus).toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-slate-50 dark:border-slate-800/60">
-                                    <span className="text-slate-600 dark:text-slate-400">Current Outstanding Liabilities / Payables</span>
-                                    <span className="font-semibold text-slate-800 dark:text-white">₹{stats.totalLiabilities.toLocaleString()}</span>
+                                <div className="flex justify-between py-1 border-b border-slate-100">
+                                    <span className="text-[#475569]">Current Outstanding Liabilities / Payables</span>
+                                    <span className="font-bold tabular-nums text-[#0F172A]">₹{stats.totalLiabilities.toLocaleString()}</span>
                                 </div>
                                 <div className="flex justify-between py-1">
-                                    <span className="text-slate-600 dark:text-slate-400">Institutional Reserves & Provisions</span>
-                                    <span className="font-semibold text-slate-800 dark:text-white">₹0</span>
+                                    <span className="text-[#475569]">Institutional Reserves & Provisions</span>
+                                    <span className="font-bold tabular-nums text-[#0F172A]">₹0</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Assets & Receivables */}
-                        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
-                            <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-3">
+                            <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                                     Assets & Current Receivables
                                 </h3>
-                                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                                <span className="text-xs font-bold tabular-nums text-[#0F172A]">
                                     ₹{(stats.totalAssets + Math.max(0, netSurplus) + totalOutstandingDues).toLocaleString()}
                                 </span>
                             </div>
                             <div className="space-y-2 text-xs">
-                                <div className="flex justify-between py-1 border-b border-slate-50 dark:border-slate-800/60">
-                                    <span className="text-slate-600 dark:text-slate-400">Fixed Assets (Lab Computers, Machinery & Furniture)</span>
-                                    <span className="font-semibold text-slate-800 dark:text-white">₹{stats.totalAssets.toLocaleString()}</span>
+                                <div className="flex justify-between py-1 border-b border-slate-100">
+                                    <span className="text-[#475569]">Fixed Assets (Lab Computers, Machinery & Furniture)</span>
+                                    <span className="font-bold tabular-nums text-[#0F172A]">₹{stats.totalAssets.toLocaleString()}</span>
                                 </div>
-                                <div className="flex justify-between py-1 border-b border-slate-50 dark:border-slate-800/60">
-                                    <span className="text-slate-600 dark:text-slate-400">Cash In Hand & Bank Working Capital</span>
-                                    <span className="font-semibold text-slate-800 dark:text-white">₹{Math.max(0, netSurplus).toLocaleString()}</span>
+                                <div className="flex justify-between py-1 border-b border-slate-100">
+                                    <span className="text-[#475569]">Cash In Hand & Bank Working Capital</span>
+                                    <span className="font-bold tabular-nums text-[#0F172A]">₹{Math.max(0, netSurplus).toLocaleString()}</span>
                                 </div>
                                 <div className="flex justify-between py-1">
-                                    <span className="text-slate-600 dark:text-slate-400">Current Student Fee Receivables (Pending Dues)</span>
-                                    <span className="font-semibold text-amber-600 dark:text-amber-400">₹{totalOutstandingDues.toLocaleString()}</span>
+                                    <span className="text-[#475569]">Current Student Fee Receivables (Pending Dues)</span>
+                                    <span className="font-bold tabular-nums text-amber-700">₹{totalOutstandingDues.toLocaleString()}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Recent Transactions Journal */}
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
-                        <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-slate-50/50 dark:bg-slate-800/80">
+                    <div className="bg-[#FFFFFF] rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+                        <div className="p-4 border-b border-slate-200/90 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-[#F8FAFC]">
                             <div>
-                                <h2 className="font-bold text-slate-800 dark:text-white text-sm flex items-center gap-2">
-                                    <FileText size={18} className="text-indigo-500" />
+                                <h2 className="font-semibold text-[#0F172A] text-sm flex items-center gap-2">
+                                    <FileText size={18} className="text-[#2572AB]" />
                                     General Journal & Ledger Transactions
                                 </h2>
-                                <p className="text-xs text-slate-400">{filteredOverviewTx.length} of {transactions.length} records</p>
+                                <p className="text-xs text-slate-500 tabular-nums">{filteredOverviewTx.length} of {transactions.length} records</p>
                             </div>
 
                             <div className="flex items-center gap-2 flex-wrap">
@@ -435,14 +435,14 @@ export default function FinancialDashboard() {
                                         placeholder="Search journal..."
                                         value={overviewSearch}
                                         onChange={(e) => setOverviewSearch(e.target.value)}
-                                        className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white text-xs outline-none focus:border-indigo-500"
+                                        className="pl-8 pr-3 py-1.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] text-xs outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     />
                                 </div>
 
                                 <select
                                     value={overviewTypeFilter}
                                     onChange={(e) => setOverviewTypeFilter(e.target.value)}
-                                    className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold outline-none"
+                                    className="px-2.5 py-1.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] text-xs font-semibold outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                 >
                                     <option value="all">All Types</option>
                                     <option value="income">Income</option>
@@ -455,7 +455,7 @@ export default function FinancialDashboard() {
 
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm text-left">
-                                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-semibold text-xs border-b border-slate-100 dark:border-slate-800">
+                                <thead className="bg-[#F8FAFC] text-slate-500 font-semibold text-xs border-b border-slate-200/90">
                                     <tr>
                                         <th className="px-4 py-3">Date</th>
                                         <th className="px-4 py-3">Type</th>
@@ -467,39 +467,39 @@ export default function FinancialDashboard() {
                                         <th className="px-4 py-3 w-10"></th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                                <tbody className="divide-y divide-slate-100 font-medium">
                                     {filteredOverviewTx.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                                            <td colSpan={8} className="px-4 py-8 text-center text-[#475569]">
                                                 No transactions found matching your search.
                                             </td>
                                         </tr>
                                     ) : (
                                         filteredOverviewTx.map((tx) => (
-                                            <tr key={tx.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors group">
-                                                <td className="px-4 py-3 text-slate-600 dark:text-slate-300 text-xs">
+                                            <tr key={tx.id} className="hover:bg-[#F8FAFC] transition-colors group">
+                                                <td className="px-4 py-3 text-[#475569] text-xs tabular-nums">
                                                     {new Date(tx.transaction_date).toLocaleDateString()}
                                                 </td>
                                                 <td className="px-4 py-3">
-                                                    <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold capitalize
-                                                        ${tx.type === 'income' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' :
-                                                            tx.type === 'expense' ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400' :
-                                                                tx.type === 'asset' ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-400' :
-                                                                    'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400'}`}>
+                                                    <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize border
+                                                        ${tx.type === 'income' ? 'bg-emerald-50 text-emerald-700 border-emerald-200/90' :
+                                                            tx.type === 'expense' ? 'bg-red-50 text-red-700 border-red-200/90' :
+                                                                tx.type === 'asset' ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90' :
+                                                                    'bg-amber-50 text-amber-800 border-amber-200/90'}`}>
                                                         {tx.type}
                                                     </span>
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-800 dark:text-white font-bold text-xs">{tx.category || '-'}</td>
-                                                <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs">{tx.sub_category || '-'}</td>
-                                                <td className="px-4 py-3 text-slate-700 dark:text-slate-300 text-xs max-w-xs truncate">{tx.description || '-'}</td>
-                                                <td className="px-4 py-3 text-slate-500 dark:text-slate-400 text-xs capitalize">{tx.payment_mode?.replace('_', ' ')}</td>
-                                                <td className={`px-4 py-3 text-right font-black text-sm ${tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : tx.type === 'expense' ? 'text-red-600 dark:text-red-400' : 'text-slate-700 dark:text-slate-200'}`}>
+                                                <td className="px-4 py-3 text-[#0F172A] font-semibold text-xs">{tx.category || '-'}</td>
+                                                <td className="px-4 py-3 text-[#475569] text-xs">{tx.sub_category || '-'}</td>
+                                                <td className="px-4 py-3 text-[#475569] text-xs max-w-xs truncate">{tx.description || '-'}</td>
+                                                <td className="px-4 py-3 text-[#475569] text-xs capitalize">{tx.payment_mode?.replace('_', ' ')}</td>
+                                                <td className={`px-4 py-3 text-right font-bold tabular-nums text-sm ${tx.type === 'income' ? 'text-emerald-700' : tx.type === 'expense' ? 'text-red-600' : 'text-[#0F172A]'}`}>
                                                     ₹{tx.amount.toLocaleString()}
                                                 </td>
                                                 <td className="px-4 py-3 text-right">
                                                     <button
                                                         onClick={() => handleDeleteTransaction(tx.id)}
-                                                        className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
+                                                        className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                                                         title="Delete transaction"
                                                     >
                                                         <Trash2 size={16} />

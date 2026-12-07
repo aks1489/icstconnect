@@ -69,12 +69,12 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
     const getVariantClasses = () => {
         if (variant === 'danger') {
-            return 'bg-red-600 hover:bg-red-700 text-white shadow-red-500/20'
+            return 'bg-red-600 hover:bg-red-700 text-white shadow-sm'
         }
         if (variant === 'warning') {
-            return 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-500/20'
+            return 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
         }
-        return 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20'
+        return 'bg-[#2572AB] hover:bg-[#1E5E91] text-white shadow-sm'
     }
 
     return (
@@ -87,7 +87,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         >
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+                className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
                 onClick={!isLoading ? handleCancel : undefined}
                 aria-hidden="true"
             />
@@ -95,22 +95,22 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             {/* Dialog Panel */}
             <div
                 ref={dialogRef}
-                className="relative w-full max-w-md p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-10 animate-in zoom-in-95 duration-200 focus:outline-none"
+                className="relative w-full max-w-md p-6 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] z-10 animate-in zoom-in-95 duration-200 focus:outline-none"
             >
                 <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl shrink-0 ${variant === 'danger' ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400'}`}>
+                    <div className={`p-3 rounded-xl shrink-0 ${variant === 'danger' ? 'bg-red-50 text-red-600 border border-red-200/70' : variant === 'warning' ? 'bg-amber-50 text-amber-600 border border-amber-200/70' : 'bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80'}`}>
                         <IconAlertTriangle size={24} />
                     </div>
                     <div className="flex-1">
                         <h3
                             id="confirm-dialog-title"
-                            className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1"
+                            className="text-lg font-semibold text-[#0F172A] mb-1"
                         >
                             {title}
                         </h3>
                         <p
                             id="confirm-dialog-description"
-                            className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed"
+                            className="text-sm text-[#475569] leading-relaxed"
                         >
                             {description}
                         </p>
@@ -119,7 +119,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                         type="button"
                         onClick={handleCancel}
                         disabled={isLoading}
-                        className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors disabled:opacity-50"
+                        className="p-1 rounded-lg text-slate-400 hover:text-[#0F172A] transition-colors disabled:opacity-50 cursor-pointer"
                         aria-label="Close dialog"
                     >
                         <IconX size={18} />
@@ -131,7 +131,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                         type="button"
                         onClick={handleCancel}
                         disabled={isLoading}
-                        className="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50"
+                        className="px-4 py-2 rounded-xl text-sm font-medium border border-slate-200 bg-[#FFFFFF] text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors disabled:opacity-50 cursor-pointer"
                     >
                         {cancelLabel}
                     </button>
@@ -139,7 +139,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                         type="button"
                         onClick={handleConfirm}
                         disabled={isLoading}
-                        className={`px-4 py-2 rounded-xl text-sm font-medium shadow-md transition-all disabled:opacity-50 inline-flex items-center gap-2 ${getVariantClasses()}`}
+                        className={`px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition-[background-color,box-shadow] duration-150 disabled:opacity-50 inline-flex items-center gap-2 cursor-pointer ${getVariantClasses()}`}
                     >
                         {isLoading && <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
                         <span>{confirmLabel}</span>

@@ -45,12 +45,9 @@ export default function Scatter3DLayout({ images }: { images: any[] }) {
     if (images.length === 0) return null;
 
     return (
-        <div className="relative w-full h-[80vh] min-h-[600px] overflow-hidden bg-slate-900 dark:bg-slate-950 rounded-3xl perspective-1000 my-8 shadow-2xl flex items-center justify-center border border-slate-800">
+        <div className="relative w-full h-[80vh] min-h-[600px] overflow-hidden bg-[#F8FAFC] rounded-3xl perspective-1000 my-8 shadow-sm flex items-center justify-center border border-slate-200/90">
             
-            {/* Ambient Background Glow */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-900/50 via-slate-900 dark:via-slate-950 to-emerald-900/40 opacity-50 blur-3xl"></div>
-            
-            <p className="absolute bottom-8 left-8 text-white/40 dark:text-slate-500 text-sm font-medium uppercase tracking-[0.2em] z-0">
+            <p className="absolute bottom-8 left-8 text-[#475569] text-sm font-medium uppercase tracking-[0.2em] z-0">
                 Interactive Scatter View
             </p>
 
@@ -79,11 +76,11 @@ export default function Scatter3DLayout({ images }: { images: any[] }) {
                                         ? 'scale(1.2) translateY(-20px) rotate(0deg)' 
                                         : `scale(1) translateY(0) rotate(${transform.rotation}deg)`,
                                     boxShadow: isHovered 
-                                        ? '0 25px 50px -12px rgba(0, 0, 0, 0.5)' 
-                                        : '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+                                        ? '0 24px 48px -12px rgba(15, 23, 42, 0.25)' 
+                                        : '0 10px 20px -6px rgba(15, 23, 42, 0.12)',
                                     transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease'
                                 }}
-                                className="w-48 md:w-64 aspect-[3/4] rounded-2xl overflow-hidden bg-slate-800 border-4 border-white dark:border-slate-700 cursor-pointer"
+                                className="w-48 md:w-64 aspect-[3/4] rounded-2xl overflow-hidden bg-[#FFFFFF] border-4 border-[#FFFFFF] ring-1 ring-slate-200/90 cursor-pointer"
                             >
                                 <InteractiveImageMarker 
                                     src={getOptimizedImageUrl(img.cloudinary_url, 400)} 
@@ -91,8 +88,8 @@ export default function Scatter3DLayout({ images }: { images: any[] }) {
                                     tags={img.tags || []} 
                                 />
                                 {img.title && (
-                                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity">
-                                        <p className="text-white text-xs font-bold">{img.title}</p>
+                                    <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0F172A]/80 to-transparent opacity-0 hover:opacity-100 transition-opacity">
+                                        <p className="text-white text-xs font-semibold">{img.title}</p>
                                     </div>
                                 )}
                             </div>

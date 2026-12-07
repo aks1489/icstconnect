@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { IconArrowLeft as ArrowLeft, IconUsers as Users, IconX as X, IconCalendar as Calendar, IconClock as Clock, IconPlus as Plus, IconTrash as Trash2, IconUserPlus as UserPlus } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import AddStudentToClassModal from '../../components/admin/AddStudentToClassModal'
 import { useToast } from '../../contexts/ToastContext'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -204,15 +205,20 @@ export default function AdminClassDetails() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center text-slate-500">Loading details...</div>
-    if (!classDetails) return <div className="p-8 text-center text-red-500">Class not found</div>
+    if (loading) return (
+        <div className="max-w-5xl mx-auto p-12 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl">
+            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+            <p className="text-sm font-medium text-[#475569]">Loading class details...</p>
+        </div>
+    )
+    if (!classDetails) return <div className="p-8 text-center text-red-600 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-5xl mx-auto">Class not found</div>
 
     const isFull = students.length >= classDetails.capacity
     const percentage = Math.round((students.length / classDetails.capacity) * 100)
 
     return (
         <div className="max-w-5xl mx-auto pb-12">
-            <Link to="/admin/classes" className="text-slate-500 hover:text-slate-800 flex items-center gap-2 mb-6 transition-colors">
+            <Link to="/admin/classes" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-6 transition-colors">
                 <ArrowLeft size={16} />
                 Back to All Classes
             </Link>
@@ -230,27 +236,27 @@ export default function AdminClassDetails() {
             )}
 
             {/* Header Card */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-8 mb-8">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-8 mb-8">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                     <div>
                         <div className="flex items-center gap-3 mb-2">
-                            <span className="bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                            <span className="bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/90 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">
                                 {classDetails.course.short_code || 'COURSE'}
                             </span>
-                            <h1 className="text-3xl font-bold text-slate-800 dark:text-white">{classDetails.batch_name}</h1>
+                            <h1 className="text-3xl font-semibold text-[#0F172A] tracking-tight">{classDetails.batch_name}</h1>
                         </div>
-                        <p className="text-slate-500 dark:text-slate-400 text-lg">{classDetails.course.course_name}</p>
+                        <p className="text-[#475569] text-lg">{classDetails.course.course_name}</p>
                     </div>
 
-                    <div className="flex items-center gap-8 bg-slate-50 dark:bg-slate-800 px-6 py-4 rounded-xl border border-slate-100 dark:border-slate-700">
+                    <div className="flex items-center gap-8 bg-[#F8FAFC] px-6 py-4 rounded-xl border border-slate-200/90">
                         <div className="text-center">
-                            <p className="text-xs font-bold text-slate-400 uppercase">Capacity</p>
-                            <p className="text-2xl font-bold text-slate-800 dark:text-white">{students.length} <span className="text-slate-400 text-lg">/ {classDetails.capacity}</span></p>
+                            <p className="text-xs font-semibold text-slate-500 uppercase">Capacity</p>
+                            <p className="text-2xl font-bold tabular-nums text-[#0F172A]">{students.length} <span className="text-slate-400 text-lg">/ {classDetails.capacity}</span></p>
                         </div>
-                        <div className="h-10 w-px bg-slate-200 dark:bg-slate-700"></div>
+                        <div className="h-10 w-px bg-slate-200"></div>
                         <div className="text-center">
-                            <p className="text-xs font-bold text-slate-400 uppercase">Status</p>
-                            <p className={`text-lg font-bold ${isFull ? 'text-red-500' : 'text-emerald-500'}`}>
+                            <p className="text-xs font-semibold text-slate-500 uppercase">Status</p>
+                            <p className={`text-lg font-bold ${isFull ? 'text-red-600' : 'text-emerald-600'}`}>
                                 {isFull ? 'FULL' : 'OPEN'}
                             </p>
                         </div>
@@ -258,13 +264,13 @@ export default function AdminClassDetails() {
                 </div>
 
                 <div className="mt-8">
-                    <div className="flex justify-between text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">
+                    <div className="flex justify-between text-sm font-medium text-[#475569] mb-2 tabular-nums">
                         <span>Enrollment Progress</span>
                         <span>{percentage}%</span>
                     </div>
-                    <div className="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
                         <div
-                            className={`h-full rounded-full ${isFull ? 'bg-red-500' : 'bg-indigo-500'}`}
+                            className={`h-full rounded-full ${isFull ? 'bg-red-500' : 'bg-[#2572AB]'}`}
                             style={{ width: `${percentage}%` }}
                         ></div>
                     </div>
@@ -272,10 +278,10 @@ export default function AdminClassDetails() {
             </div>
 
             {/* Weekly Schedule Section */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6 mb-8">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-6 mb-8">
                 <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                        <Calendar className="text-indigo-600 dark:text-indigo-400" />
+                    <h2 className="text-xl font-semibold text-[#0F172A] flex items-center gap-2">
+                        <Calendar className="text-[#2572AB]" />
                         Weekly Class Schedule
                     </h2>
                 </div>
@@ -284,17 +290,17 @@ export default function AdminClassDetails() {
                     {/* List Existing Schedules */}
                     <div className="flex-1 space-y-3">
                         {schedules.length === 0 ? (
-                            <p className="text-slate-400 italic text-sm">No regular classes scheduled.</p>
+                            <p className="text-slate-500 text-sm">No regular classes scheduled.</p>
                         ) : (
                             schedules.map(sched => (
-                                <div key={sched.id} className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                                <div key={sched.id} className="flex items-center justify-between p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/90">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold shrink-0">
+                                        <div className="w-10 h-10 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB] font-semibold shrink-0">
                                             {sched.day_of_week.substring(0, 3)}
                                         </div>
                                         <div>
-                                            <p className="font-bold text-slate-700 dark:text-slate-200">{sched.day_of_week}</p>
-                                            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                            <p className="font-semibold text-[#0F172A]">{sched.day_of_week}</p>
+                                            <div className="flex items-center gap-2 text-xs text-[#475569] tabular-nums">
                                                 <Clock size={12} />
                                                 <span>{sched.start_time.slice(0, 5)}</span>
                                                 <span>•</span>
@@ -304,7 +310,7 @@ export default function AdminClassDetails() {
                                     </div>
                                     <button
                                         onClick={() => handleDeleteSchedule(sched.id)}
-                                        className="p-2 text-slate-400 hover:text-red-500 transition-colors"
+                                        className="p-2 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
                                     >
                                         <Trash2 size={16} />
                                     </button>
@@ -314,36 +320,36 @@ export default function AdminClassDetails() {
                     </div>
 
                     {/* Add New Schedule Form */}
-                    <div className="w-full lg:w-80 bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800 h-fit">
-                        <h3 className="font-bold text-slate-800 dark:text-white mb-4 text-sm uppercase tracking-wide">Add New Class Time</h3>
+                    <div className="w-full lg:w-80 bg-[#F8FAFC] p-5 rounded-xl border border-slate-200/90 h-fit">
+                        <h3 className="font-semibold text-[#0F172A] mb-4 text-sm uppercase tracking-wide">Add New Class Time</h3>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Day</label>
+                                <label className="block text-xs font-semibold text-[#475569] mb-1">Day</label>
                                 <select
-                                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                                    className="w-full px-3 py-2 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] text-sm focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] outline-none"
                                     value={newSchedule.day_of_week}
                                     onChange={e => setNewSchedule({ ...newSchedule, day_of_week: e.target.value })}
                                 >
                                     {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(d => (
-                                        <option key={d} value={d} className="dark:bg-slate-800">{d}</option>
+                                        <option key={d} value={d}>{d}</option>
                                     ))}
                                 </select>
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Start Time</label>
+                                    <label className="block text-xs font-semibold text-[#475569] mb-1">Start Time</label>
                                     <input
                                         type="time"
-                                        className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                                        className="w-full px-3 py-2 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] text-sm focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] outline-none"
                                         value={newSchedule.start_time}
                                         onChange={e => setNewSchedule({ ...newSchedule, start_time: e.target.value })}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Duration (min)</label>
+                                    <label className="block text-xs font-semibold text-[#475569] mb-1">Duration (min)</label>
                                     <input
                                         type="number"
-                                        className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                                        className="w-full px-3 py-2 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] text-sm focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] outline-none"
                                         value={newSchedule.duration_minutes}
                                         onChange={e => setNewSchedule({ ...newSchedule, duration_minutes: Number(e.target.value) })}
                                     />
@@ -351,7 +357,7 @@ export default function AdminClassDetails() {
                             </div>
                             <button
                                 onClick={handleAddSchedule}
-                                className="w-full py-2.5 bg-indigo-600 text-white rounded-lg font-bold text-sm hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 dark:shadow-none flex items-center justify-center gap-2"
+                                className="w-full py-2.5 bg-[#2572AB] text-white rounded-lg font-semibold text-sm hover:bg-[#1E5E91] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <Plus size={16} /> Add Schedule
                             </button>
@@ -362,10 +368,10 @@ export default function AdminClassDetails() {
 
             {/* Students List Link */}
             <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">Enrolled Students</h2>
+                <h2 className="text-xl font-semibold text-[#0F172A]">Enrolled Students</h2>
                 <button
                     onClick={() => setIsAddStudentOpen(true)}
-                    className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200 dark:shadow-none font-medium text-sm"
+                    className="flex items-center gap-2 px-4 py-2 bg-[#0F172A] text-white rounded-xl hover:bg-[#2572AB] transition-colors font-medium text-sm cursor-pointer"
                 >
                     <UserPlus size={18} />
                     Add Student
@@ -373,14 +379,14 @@ export default function AdminClassDetails() {
             </div>
 
             {students.length === 0 ? (
-                <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-slate-400">
+                <div className="text-center py-12 bg-[#FFFFFF] rounded-2xl border border-dashed border-slate-200/90 text-[#475569]">
                     <Users className="text-4xl mb-3 block opacity-50 mx-auto" size={48} />
                     <p>No students enrolled in this batch yet.</p>
                 </div>
             ) : (
-                <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                     <table className="w-full text-left">
-                        <thead className="bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase border-b border-slate-100 dark:border-slate-800">
+                        <thead className="bg-[#F8FAFC] text-xs font-semibold text-slate-500 uppercase border-b border-slate-200/90">
                             <tr>
                                 <th className="px-6 py-4">Student</th>
                                 <th className="px-6 py-4">Email</th>
@@ -389,39 +395,39 @@ export default function AdminClassDetails() {
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-100">
                             {students.map((student) => (
-                                <tr key={student.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                                <tr key={student.id} className="hover:bg-[#F8FAFC] transition-colors">
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold overflow-hidden">
+                                            <div className="w-10 h-10 rounded-full bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB] font-semibold overflow-hidden">
                                                 {student.avatar_url ? (
                                                     <img src={student.avatar_url} alt="" className="w-full h-full object-cover" />
                                                 ) : (
                                                     student.full_name.charAt(0)
                                                 )}
                                             </div>
-                                            <Link to={`/admin/students/${student.id}`} className="font-semibold text-slate-800 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                            <Link to={`/admin/students/${student.id}`} className="font-semibold text-[#0F172A] hover:text-[#2572AB] transition-colors">
                                                 {student.full_name}
                                             </Link>
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4 text-slate-600 dark:text-slate-300 text-sm">{student.email}</td>
-                                    <td className="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-medium">
+                                    <td className="px-6 py-4 text-[#475569] text-sm">{student.email}</td>
+                                    <td className="px-6 py-4 text-slate-500 text-sm font-medium tabular-nums">
                                         {new Date(student.enrolled_at).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4">
                                         <div className="flex items-center gap-2">
-                                            <div className="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden w-20">
+                                            <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden w-20">
                                                 <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${student.progress}%` }}></div>
                                             </div>
-                                            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{student.progress}%</span>
+                                            <span className="text-xs font-bold tabular-nums text-[#0F172A]">{student.progress}%</span>
                                         </div>
                                     </td>
                                     <td className="px-6 py-4 text-right">
                                         <button
                                             onClick={() => handleRemoveStudent(student.enrollment_id)}
-                                            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 transition-colors"
+                                            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
                                             title="Remove from Batch"
                                         >
                                             <X size={18} />

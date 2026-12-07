@@ -7,6 +7,7 @@ import {
     IconReceipt as Receipt,
     IconRefresh as Refresh
 } from '@tabler/icons-react';
+import { ThinkingOrb } from 'thinking-orbs';
 import { supabase } from '../../lib/supabase';
 import { financeService } from '../../services/financeService';
 import { useToast } from '../../contexts/ToastContext';
@@ -240,29 +241,29 @@ export default function StudentPaymentStatus() {
         <div className="space-y-6">
             {/* Ledger KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Enrolled</p>
-                    <p className="text-xl font-bold text-slate-800 dark:text-white mt-1">
-                        {summary.totalStudents} <span className="text-xs font-normal text-slate-400">Students</span>
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs">
+                    <p className="text-xs font-semibold text-[#64748B]">Total Enrolled</p>
+                    <p className="text-xl font-bold tabular-nums text-[#0F172A] mt-1">
+                        {summary.totalStudents} <span className="text-xs font-normal text-[#64748B]">Students</span>
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Billed</p>
-                    <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs">
+                    <p className="text-xs font-semibold text-[#64748B]">Total Billed</p>
+                    <p className="text-xl font-bold tabular-nums text-[#2572AB] mt-1">
                         ₹{summary.totalBilled.toLocaleString()}
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Collected</p>
-                    <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs">
+                    <p className="text-xs font-semibold text-[#64748B]">Total Collected</p>
+                    <p className="text-xl font-bold tabular-nums text-emerald-600 mt-1">
                         ₹{summary.totalCollected.toLocaleString()}
                     </p>
                 </div>
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Dues Pending</p>
-                    <p className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs">
+                    <p className="text-xs font-semibold text-[#64748B]">Total Dues Pending</p>
+                    <p className="text-xl font-bold tabular-nums text-amber-600 mt-1">
                         ₹{summary.totalDue.toLocaleString()}
-                        <span className="text-xs ml-2 font-normal text-slate-400">({summary.efficiency}% collected)</span>
+                        <span className="text-xs ml-2 font-normal text-[#64748B]">({summary.efficiency}% collected)</span>
                     </p>
                 </div>
             </div>
@@ -277,46 +278,46 @@ export default function StudentPaymentStatus() {
                             placeholder="Search by student name, course or email..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white placeholder-slate-400 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all font-medium"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow] font-medium"
                         />
                     </div>
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap">
                     {/* Status Tabs */}
-                    <div className="flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl text-xs font-semibold">
+                    <div className="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
                         <button
                             onClick={() => setStatusFilter('all')}
-                            className={`px-3 py-1.5 rounded-lg transition-colors ${statusFilter === 'all'
-                                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${statusFilter === 'all'
+                                ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
+                                : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                         >
                             All ({studentsData.length})
                         </button>
                         <button
                             onClick={() => setStatusFilter('pending')}
-                            className={`px-3 py-1.5 rounded-lg transition-colors ${statusFilter === 'pending'
-                                ? 'bg-white dark:bg-slate-700 text-amber-600 dark:text-amber-400 shadow-xs'
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${statusFilter === 'pending'
+                                ? 'bg-[#FFFFFF] text-amber-600 shadow-xs'
+                                : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                         >
                             Has Dues
                         </button>
                         <button
                             onClick={() => setStatusFilter('paid')}
-                            className={`px-3 py-1.5 rounded-lg transition-colors ${statusFilter === 'paid'
-                                ? 'bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 shadow-xs'
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${statusFilter === 'paid'
+                                ? 'bg-[#FFFFFF] text-emerald-600 shadow-xs'
+                                : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                         >
                             Paid
                         </button>
                         <button
                             onClick={() => setStatusFilter('unassigned')}
-                            className={`px-3 py-1.5 rounded-lg transition-colors ${statusFilter === 'unassigned'
-                                ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
-                                : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                            className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${statusFilter === 'unassigned'
+                                ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
+                                : 'text-[#64748B] hover:text-[#0F172A]'
                                 }`}
                         >
                             Unassigned
@@ -325,7 +326,7 @@ export default function StudentPaymentStatus() {
 
                     <button
                         onClick={fetchData}
-                        className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition-colors"
+                        className="p-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] hover:bg-slate-50 text-[#475569] transition-colors cursor-pointer"
                         title="Refresh ledger"
                     >
                         <Refresh size={18} />
@@ -333,7 +334,7 @@ export default function StudentPaymentStatus() {
 
                     <button
                         onClick={handleExportCSV}
-                        className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
+                        className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] hover:bg-slate-50 text-[#475569] text-xs font-semibold transition-colors cursor-pointer"
                     >
                         <Download size={16} />
                         <span>Export CSV</span>
@@ -342,13 +343,13 @@ export default function StudentPaymentStatus() {
             </div>
 
             {/* Student Payment Ledger Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left whitespace-nowrap">
-                        <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 font-semibold text-xs border-b border-slate-100 dark:border-slate-800">
+                        <thead className="bg-[#F8FAFC] text-[#64748B] font-semibold text-xs border-b border-slate-200/90">
                             <tr>
-                                <th className="px-4 py-3.5 sticky left-0 bg-slate-50 dark:bg-slate-900 z-20 w-12 text-center">#</th>
-                                <th className="px-4 py-3.5 sticky left-12 bg-slate-50 dark:bg-slate-900 z-20 min-w-44">Student Name</th>
+                                <th className="px-4 py-3.5 sticky left-0 bg-[#F8FAFC] z-20 w-12 text-center">#</th>
+                                <th className="px-4 py-3.5 sticky left-12 bg-[#F8FAFC] z-20 min-w-44">Student Name</th>
                                 <th className="px-4 py-3.5 min-w-48">Enrolled Course</th>
                                 <th className="px-4 py-3.5 text-right">Total Fee</th>
                                 <th className="px-4 py-3.5 text-right">Paid</th>
@@ -356,42 +357,44 @@ export default function StudentPaymentStatus() {
                                 <th className="px-4 py-3.5 text-center">Status</th>
                                 <th className="px-4 py-3.5 text-center">Actions</th>
                                 {months.map(m => (
-                                    <th key={m} className="px-3 py-3.5 text-center font-medium text-[11px] uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                                    <th key={m} className="px-3 py-3.5 text-center font-medium text-[11px] uppercase tracking-wider text-[#64748B]">
                                         {m}
                                     </th>
                                 ))}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                        <tbody className="divide-y divide-slate-100 font-medium">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={20} className="py-12 text-center text-slate-400 dark:text-slate-500">
-                                        <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-                                        Loading student payment records...
+                                    <td colSpan={20} className="py-12 text-center text-[#64748B]">
+                                        <div className="flex flex-col items-center justify-center gap-2.5">
+                                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading student payment records" />
+                                            <span>Loading student payment records...</span>
+                                        </div>
                                     </td>
                                 </tr>
                             ) : filteredData.length === 0 ? (
                                 <tr>
-                                    <td colSpan={20} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                                    <td colSpan={20} className="py-12 text-center text-[#64748B]">
                                         No student records match the selected filters.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredData.map((student, idx) => (
-                                    <tr key={student.studentId} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors group">
+                                    <tr key={student.studentId} className="hover:bg-slate-50 transition-colors group">
                                         {/* Row Number */}
-                                        <td className="px-4 py-3.5 sticky left-0 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 z-10 text-center text-slate-400 dark:text-slate-500 text-xs font-mono">
+                                        <td className="px-4 py-3.5 sticky left-0 bg-[#FFFFFF] group-hover:bg-slate-50 z-10 text-center text-[#64748B] text-xs font-mono tabular-nums">
                                             {idx + 1}
                                         </td>
 
                                         {/* Student Name */}
-                                        <td className="px-4 py-3.5 sticky left-12 bg-white dark:bg-slate-900 group-hover:bg-slate-50 dark:group-hover:bg-slate-800 z-10">
+                                        <td className="px-4 py-3.5 sticky left-12 bg-[#FFFFFF] group-hover:bg-slate-50 z-10">
                                             <div>
-                                                <p className="font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                                                <p className="font-semibold text-[#0F172A] text-sm leading-snug">
                                                     {student.studentName}
                                                 </p>
                                                 {student.email && (
-                                                    <p className="text-[11px] text-slate-400 dark:text-slate-500 truncate max-w-40">
+                                                    <p className="text-[11px] text-[#64748B] truncate max-w-40">
                                                         {student.email}
                                                     </p>
                                                 )}
@@ -400,31 +403,31 @@ export default function StudentPaymentStatus() {
 
                                         {/* Enrolled Course */}
                                         <td className="px-4 py-3.5">
-                                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 max-w-xs truncate block">
+                                            <span className="text-xs font-semibold text-[#475569] max-w-xs truncate block">
                                                 {student.courseName}
                                             </span>
                                         </td>
 
                                         {/* Total Fee */}
-                                        <td className="px-4 py-3.5 text-right font-semibold text-slate-800 dark:text-slate-200">
+                                        <td className="px-4 py-3.5 text-right font-bold tabular-nums text-[#0F172A]">
                                             {student.totalFee > 0 ? `₹${student.totalFee.toLocaleString()}` : (
                                                 <span className="text-slate-400 text-xs">-</span>
                                             )}
                                         </td>
 
                                         {/* Paid */}
-                                        <td className="px-4 py-3.5 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                                        <td className="px-4 py-3.5 text-right font-bold tabular-nums text-emerald-600">
                                             ₹{student.paidAmount.toLocaleString()}
                                         </td>
 
                                         {/* Due */}
-                                        <td className="px-4 py-3.5 text-right font-bold">
+                                        <td className="px-4 py-3.5 text-right font-bold tabular-nums">
                                             {student.dueAmount > 0 ? (
-                                                <span className="text-amber-600 dark:text-amber-400">
+                                                <span className="text-amber-600">
                                                     ₹{student.dueAmount.toLocaleString()}
                                                 </span>
                                             ) : student.totalFee > 0 ? (
-                                                <span className="text-emerald-600 dark:text-emerald-400 text-xs flex items-center justify-end gap-1">
+                                                <span className="text-emerald-600 text-xs flex items-center justify-end gap-1">
                                                     <Check size={14} /> Clear
                                                 </span>
                                             ) : (
@@ -436,12 +439,12 @@ export default function StudentPaymentStatus() {
                                         <td className="px-4 py-3.5 text-center">
                                             <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold capitalize
                                                 ${student.status === 'paid'
-                                                    ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800'
+                                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                     : student.status === 'partial'
-                                                        ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800'
+                                                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
                                                         : student.status === 'pending'
-                                                            ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border border-red-200/60 dark:border-red-800'
-                                                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                                                            ? 'bg-red-50 text-red-700 border border-red-200'
+                                                            : 'bg-slate-100 text-[#64748B]'
                                                 }`}
                                             >
                                                 {student.status === 'unassigned' ? 'Unassigned' : student.status}
@@ -462,7 +465,7 @@ export default function StudentPaymentStatus() {
                                                         paidAmount: student.paidAmount,
                                                         dueAmount: student.dueAmount
                                                     })}
-                                                    className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition-all"
+                                                    className="px-2.5 py-1.5 rounded-lg bg-[#2572AB] hover:bg-[#1E5E91] text-white text-xs font-semibold flex items-center gap-1 shadow-xs transition-colors cursor-pointer"
                                                     title="Collect fee payment"
                                                 >
                                                     <Receipt size={14} />
@@ -483,7 +486,7 @@ export default function StudentPaymentStatus() {
                                                         paymentPlan: student.paymentPlan,
                                                         monthlyDueDay: student.monthlyDueDay
                                                     })}
-                                                    className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                                    className="p-1.5 rounded-lg border border-slate-200 text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                                                     title="Configure fee structure"
                                                 >
                                                     <Edit size={14} />
@@ -497,11 +500,11 @@ export default function StudentPaymentStatus() {
                                             return (
                                                 <td key={m} className="px-3 py-3.5 text-center text-xs">
                                                     {amt ? (
-                                                        <span className="font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded-md border border-emerald-200/50 dark:border-emerald-800/50">
+                                                        <span className="font-bold tabular-nums text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                                                             ₹{amt}
                                                         </span>
                                                     ) : (
-                                                        <span className="text-slate-300 dark:text-slate-700">-</span>
+                                                        <span className="text-slate-300">-</span>
                                                     )}
                                                 </td>
                                             );

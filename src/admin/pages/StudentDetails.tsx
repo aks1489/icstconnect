@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { IconX as X, IconArrowLeft as ArrowLeft, IconPencil as Pencil, IconSearch as Search, IconChevronDown as ChevronDown, IconChevronUp as ChevronUp, IconKey as KeyRound } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { getIcon } from '../../utils/iconMapper'
 import ProfileForm from '../../components/common/ProfileForm'
 import FeeStructureModal from '../components/FeeStructureModal'
@@ -434,8 +435,13 @@ export default function StudentDetails() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center">Loading details...</div>
-    if (!student) return <div className="p-8 text-center">Student not found</div>
+    if (loading) return (
+        <div className="max-w-4xl mx-auto p-12 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl">
+            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+            <p className="text-sm font-medium text-[#475569]">Loading student details...</p>
+        </div>
+    )
+    if (!student) return <div className="p-8 text-center text-[#475569] bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-4xl mx-auto">Student not found</div>
 
     const availableCourses = allCourses.filter(c => !enrollments.some(e => e.course_id === c.id))
 
@@ -444,11 +450,11 @@ export default function StudentDetails() {
             {/* Edit Modal */}
             {isEditOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsEditOpen(false)}></div>
-                    <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center sticky top-0 bg-white dark:bg-slate-900 z-10">
-                            <h2 className="text-xl font-bold text-slate-800 dark:text-white">Edit Student Profile</h2>
-                            <button onClick={() => setIsEditOpen(false)} className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setIsEditOpen(false)}></div>
+                    <div className="relative w-full max-w-2xl bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+                        <div className="p-6 border-b border-slate-200/90 flex justify-between items-center sticky top-0 bg-[#FFFFFF] z-10">
+                            <h2 className="text-xl font-semibold text-[#0F172A]">Edit Student Profile</h2>
+                            <button onClick={() => setIsEditOpen(false)} className="w-8 h-8 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-[#475569] flex items-center justify-center hover:bg-slate-100 hover:text-[#0F172A] transition-colors cursor-pointer">
                                 <X className="text-xs" size={14} />
                             </button>
                         </div>
@@ -476,7 +482,7 @@ export default function StudentDetails() {
             />
 
             <div className="mb-8">
-                <Link to="/admin/students" className="text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-2 mb-4 transition-colors">
+                <Link to="/admin/students" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-4 transition-colors">
                     <ArrowLeft size={16} />
                     Back to Students
                 </Link>
@@ -484,13 +490,13 @@ export default function StudentDetails() {
                 {/* Batch Transfer Modal */}
                 {isChangeBatchOpen && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                        <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsChangeBatchOpen(false)}></div>
-                        <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-6">
-                            <h3 className="font-bold text-lg mb-4 text-slate-800 dark:text-white">Switch Class Batch</h3>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">Select a new batch for this course. Progress will be preserved.</p>
+                        <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setIsChangeBatchOpen(false)}></div>
+                        <div className="relative w-full max-w-md bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xl p-6">
+                            <h3 className="font-semibold text-lg mb-4 text-[#0F172A]">Switch Class Batch</h3>
+                            <p className="text-sm text-[#475569] mb-4">Select a new batch for this course. Progress will be preserved.</p>
 
                             <select
-                                className="w-full p-2 border border-slate-200 dark:border-slate-700 rounded-xl mb-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white"
+                                className="w-full p-2.5 border border-slate-200/90 rounded-xl mb-4 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 value={selectedTransferClassId}
                                 onChange={e => setSelectedTransferClassId(e.target.value)}
                             >
@@ -501,11 +507,11 @@ export default function StudentDetails() {
                             </select>
 
                             <div className="flex justify-end gap-2">
-                                <button onClick={() => setIsChangeBatchOpen(false)} className="px-4 py-2 text-slate-500 dark:text-slate-400 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors">Cancel</button>
+                                <button onClick={() => setIsChangeBatchOpen(false)} className="px-4 py-2 text-[#475569] border border-slate-200/90 font-medium hover:bg-[#F8FAFC] rounded-xl transition-colors cursor-pointer">Cancel</button>
                                 <button
                                     onClick={handleBatchTransfer}
                                     disabled={!selectedTransferClassId}
-                                    className="px-4 py-2 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 disabled:opacity-50"
+                                    className="px-4 py-2 bg-[#2572AB] text-white font-semibold rounded-xl hover:bg-[#1E5E91] disabled:opacity-50 transition-colors cursor-pointer"
                                 >
                                     Confirm Switch
                                 </button>
@@ -516,7 +522,7 @@ export default function StudentDetails() {
 
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-2xl font-bold overflow-hidden">
+                        <div className="w-16 h-16 rounded-full bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB] text-2xl font-semibold overflow-hidden">
                             {student.avatar_url ? (
                                 <img src={student.avatar_url} alt="Profile" className="w-full h-full object-cover" />
                             ) : (
@@ -524,23 +530,23 @@ export default function StudentDetails() {
                             )}
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">{student.full_name}</h1>
-                            <p className="text-slate-500 dark:text-slate-400">{student.email}</p>
-                            <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${student.role === 'teacher' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`}>
+                            <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">{student.full_name}</h1>
+                            <p className="text-[#475569]">{student.email}</p>
+                            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase border ${student.role === 'teacher' ? 'bg-emerald-50 text-emerald-700 border-emerald-200/90' : 'bg-[#F8FAFC] text-[#475569] border-slate-200/90'}`}>
                                 {student.role || 'student'}
                             </span>
                             {/* Temporary Password Badge */}
                             {student.temp_password && (
-                                <div className="mt-2 inline-flex flex-col gap-1 items-start bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 pl-3 pr-4 py-1.5 rounded-lg shadow-sm">
-                                    <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5"><KeyRound size={10} /> Temporary Password Active</span>
-                                    <span className="text-sm font-mono font-bold text-slate-800 dark:text-white bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-amber-100 dark:border-amber-900/60 select-all tracking-wider">{student.temp_password}</span>
+                                <div className="mt-2 inline-flex flex-col gap-1 items-start bg-amber-50 border border-amber-200/90 pl-3 pr-4 py-1.5 rounded-lg shadow-sm">
+                                    <span className="text-[10px] font-semibold text-amber-800 uppercase tracking-widest flex items-center gap-1.5"><KeyRound size={10} /> Temporary Password Active</span>
+                                    <span className="text-sm font-mono font-bold text-[#0F172A] bg-[#FFFFFF] px-2 py-0.5 rounded border border-amber-200/90 select-all tracking-wider">{student.temp_password}</span>
                                 </div>
                             )}
                         </div>
                     </div>
                     <button
                         onClick={() => setIsEditOpen(true)}
-                        className="px-4 py-2 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 rounded-xl font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors flex items-center gap-2"
+                        className="px-4 py-2 bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] rounded-xl font-semibold hover:bg-[#2572AB] hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
                     >
                         <Pencil size={18} />
                         Edit Profile
@@ -552,38 +558,38 @@ export default function StudentDetails() {
                 {/* Main Content: Enrollments */}
                 <div className="lg:col-span-2 space-y-6">
                     {/* Enrollments Card */}
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
-                            <h2 className="font-bold text-slate-800 dark:text-white">Enrolled Classes</h2>
-                            <span className="bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-full text-xs font-semibold">
+                    <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                        <div className="p-6 border-b border-slate-100 flex justify-between items-center">
+                            <h2 className="font-semibold text-[#0F172A]">Enrolled Classes</h2>
+                            <span className="bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] px-3 py-1 rounded-full text-xs font-semibold tabular-nums">
                                 {enrollments.length} Active
                             </span>
                         </div>
 
                         <div className="p-6 space-y-6">
                             {enrollments.length === 0 ? (
-                                <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+                                <div className="text-center py-8 text-[#475569]">
                                     No active enrollments. Assign a course to get started.
                                 </div>
                             ) : (
                                 enrollments.map((enrollment) => (
-                                    <div key={enrollment.course_id} className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-100 dark:border-slate-800 transition-colors">
+                                    <div key={enrollment.course_id} className="bg-[#F8FAFC] rounded-xl p-4 border border-slate-200/90">
                                         <div className="flex items-start justify-between mb-4">
                                             <div className="flex items-center gap-3">
-                                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${(enrollment.course.color || '').split(' ')[0].replace('text-', 'bg-').replace('600', '100') || 'bg-blue-100'}`}>
+                                                <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#EFF6FF] border border-[#BFDBFE]/90">
                                                     {(() => {
                                                         const Icon = getIcon(enrollment.course.icon)
-                                                        return <Icon className={`${(enrollment.course.color || '').split(' ')[0] || 'text-blue-600'}`} size={20} />
+                                                        return <Icon className="text-[#2572AB]" size={20} />
                                                     })()}
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-semibold text-slate-800 dark:text-white">{enrollment.course.course_name}</h3>
-                                                    <p className="text-xs text-slate-500 dark:text-slate-400">Enrolled: {new Date(enrollment.enrolled_at).toLocaleDateString()}</p>
+                                                    <h3 className="font-semibold text-[#0F172A]">{enrollment.course.course_name}</h3>
+                                                    <p className="text-xs text-[#475569] tabular-nums">Enrolled: {new Date(enrollment.enrolled_at).toLocaleDateString()}</p>
                                                 </div>
                                             </div>
                                             <button
                                                 onClick={() => handleUnenroll(enrollment.course_id)}
-                                                className="text-red-400 hover:text-red-600 p-1"
+                                                className="text-slate-400 hover:text-red-600 p-1 transition-colors cursor-pointer"
                                                 title="Unenroll"
                                             >
                                                 <X size={20} />
@@ -592,13 +598,13 @@ export default function StudentDetails() {
 
                                         {/* Class Info & Logic */}
                                         <div className="flex items-center gap-2 mb-4">
-                                            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">
+                                            <span className="text-xs font-semibold text-[#475569] uppercase bg-[#FFFFFF] border border-slate-200/90 px-2 py-1 rounded tabular-nums">
                                                 Batch: {enrollment.class_id ? `ID #${enrollment.class_id}` : 'N/A'}
                                             </span>
                                             {enrollment.class_id && (
                                                 <button
                                                     onClick={() => openTransferModal(enrollment.course_id, enrollment.class_id!)}
-                                                    className="text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
+                                                    className="text-xs text-[#2572AB] font-semibold hover:text-[#1E5E91] hover:underline cursor-pointer"
                                                 >
                                                     Switch Batch
                                                 </button>
@@ -606,7 +612,7 @@ export default function StudentDetails() {
                                         </div>
 
                                         <div>
-                                            <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                                            <div className="flex justify-between text-xs font-medium text-[#475569] mb-1 tabular-nums">
                                                 <span>Progress</span>
                                                 <span>{enrollment.progress || 0}%</span>
                                             </div>
@@ -616,7 +622,7 @@ export default function StudentDetails() {
                                                 max="100"
                                                 value={enrollment.progress || 0}
                                                 onChange={(e) => handleUpdateProgress(enrollment.course_id, parseInt(e.target.value))}
-                                                className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                                                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#2572AB]"
                                             />
                                         </div>
                                     </div>
@@ -626,33 +632,33 @@ export default function StudentDetails() {
                     </div>
 
                     {/* Personal Details Card */}
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden p-6 transition-colors">
-                        <h2 className="font-bold text-slate-800 dark:text-white mb-4">Personal Details</h2>
+                    <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden p-6">
+                        <h2 className="font-semibold text-[#0F172A] mb-4">Personal Details</h2>
                         <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-6">
                             <div>
-                                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Guardian's Name</dt>
-                                <dd className="text-slate-800 dark:text-slate-200 font-medium">{student.guardian_name || '-'}</dd>
+                                <dt className="text-xs font-semibold text-slate-500 uppercase">Guardian's Name</dt>
+                                <dd className="text-[#0F172A] font-medium">{student.guardian_name || '-'}</dd>
                             </div>
                             <div>
-                                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">DOB</dt>
-                                <dd className="text-slate-800 dark:text-slate-200 font-medium">{student.dob || '-'}</dd>
+                                <dt className="text-xs font-semibold text-slate-500 uppercase">DOB</dt>
+                                <dd className="text-[#0F172A] font-medium tabular-nums">{student.dob || '-'}</dd>
                             </div>
                             <div>
-                                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Phone</dt>
-                                <dd className="text-slate-800 dark:text-slate-200 font-medium">{student.phone || '-'}</dd>
+                                <dt className="text-xs font-semibold text-slate-500 uppercase">Phone</dt>
+                                <dd className="text-[#0F172A] font-medium tabular-nums">{student.phone || '-'}</dd>
                             </div>
                             <div>
-                                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Pincode</dt>
-                                <dd className="text-slate-800 dark:text-slate-200 font-medium">{student.pincode || '-'}</dd>
+                                <dt className="text-xs font-semibold text-slate-500 uppercase">Pincode</dt>
+                                <dd className="text-[#0F172A] font-medium tabular-nums">{student.pincode || '-'}</dd>
                             </div>
                             <div className="md:col-span-2">
-                                <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Address</dt>
-                                <dd className="text-slate-800 dark:text-slate-200 font-medium">{student.address || '-'}</dd>
+                                <dt className="text-xs font-semibold text-slate-500 uppercase">Address</dt>
+                                <dd className="text-[#0F172A] font-medium">{student.address || '-'}</dd>
                             </div>
                             {student.enrollment_center && (
                                 <div className="md:col-span-2">
-                                    <dt className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Enrollment Center</dt>
-                                    <dd className="text-indigo-600 dark:text-indigo-400 font-medium bg-indigo-50 dark:bg-indigo-950/50 inline-block px-2 py-0.5 rounded">{student.enrollment_center}</dd>
+                                    <dt className="text-xs font-semibold text-slate-500 uppercase">Enrollment Center</dt>
+                                    <dd className="text-[#2572AB] font-medium bg-[#EFF6FF] border border-[#BFDBFE]/90 inline-block px-2.5 py-0.5 rounded mt-1">{student.enrollment_center}</dd>
                                 </div>
                             )}
                         </dl>
@@ -661,17 +667,17 @@ export default function StudentDetails() {
 
                 {/* Sidebar: Actions */}
                 <div className="space-y-6">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6 transition-colors">
-                        <h2 className="font-bold text-slate-800 dark:text-white mb-4">Enroll in Class</h2>
+                    <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-6">
+                        <h2 className="font-semibold text-[#0F172A] mb-4">Enroll in Class</h2>
                         <div className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Select Course</label>
+                                <label className="block text-sm font-medium text-[#0F172A] mb-2">Select Course</label>
                                 <div className="relative" ref={dropdownRef}>
                                     <div
                                         onClick={() => setIsCourseDropdownOpen(!isCourseDropdownOpen)}
-                                        className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:border-indigo-500 bg-white dark:bg-slate-800 flex items-center justify-between cursor-pointer"
+                                        className="w-full px-4 py-2 rounded-xl border border-slate-200/90 focus:border-[#2572AB] bg-[#FFFFFF] flex items-center justify-between cursor-pointer"
                                     >
-                                        <span className={!selectedCourseId ? "text-slate-500 dark:text-slate-400" : "text-slate-900 dark:text-white"}>
+                                        <span className={!selectedCourseId ? "text-slate-400" : "text-[#0F172A]"}>
                                             {selectedCourseId
                                                 ? allCourses.find(c => c.id === Number(selectedCourseId))?.course_name
                                                 : "Choose a course..."}
@@ -680,14 +686,14 @@ export default function StudentDetails() {
                                     </div>
 
                                     {isCourseDropdownOpen && (
-                                        <div className="absolute z-20 mt-2 w-full bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden">
-                                            <div className="p-2 border-b border-slate-100 dark:border-slate-700">
-                                                <div className="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-900 rounded-lg">
+                                        <div className="absolute z-20 mt-2 w-full bg-[#FFFFFF] rounded-xl shadow-xl border border-slate-200/90 overflow-hidden">
+                                            <div className="p-2 border-b border-slate-100">
+                                                <div className="flex items-center gap-2 px-3 py-2 bg-[#F8FAFC] rounded-lg">
                                                     <Search size={14} className="text-slate-400" />
                                                     <input
                                                         type="text"
                                                         placeholder="Search course..."
-                                                        className="bg-transparent border-none outline-none text-sm w-full text-slate-900 dark:text-white placeholder-slate-400"
+                                                        className="bg-transparent border-none outline-none text-sm w-full text-[#0F172A] placeholder-slate-400"
                                                         value={courseSearchTerm}
                                                         onChange={(e) => {
                                                             setCourseSearchTerm(e.target.value)
@@ -733,7 +739,7 @@ export default function StudentDetails() {
                                                                     setIsCourseDropdownOpen(false)
                                                                     setCourseSearchTerm('')
                                                                 }}
-                                                                className={`px-4 py-2 cursor-pointer text-sm transition-colors ${index === highlightedIndex ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 font-medium' : 'hover:bg-slate-50 dark:hover:bg-slate-700/60 text-slate-700 dark:text-slate-200'
+                                                                className={`px-4 py-2 cursor-pointer text-sm transition-colors ${index === highlightedIndex ? 'bg-[#EFF6FF] text-[#2572AB] font-medium' : 'hover:bg-[#F8FAFC] text-[#0F172A]'
                                                                     }`}
                                                             >
                                                                 {course.course_name}
@@ -748,11 +754,11 @@ export default function StudentDetails() {
 
                             {selectedCourseId && (
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Select Batch</label>
+                                    <label className="block text-sm font-medium text-[#0F172A] mb-2">Select Batch</label>
                                     <select
                                         value={selectedClassId}
                                         onChange={(e) => setSelectedClassId(e.target.value)}
-                                        className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none text-sm"
+                                        className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none text-sm"
                                     >
                                         <option value="">Choose a batch...</option>
                                         {availableClasses.map(cls => {
@@ -765,8 +771,8 @@ export default function StudentDetails() {
                                         })}
                                     </select>
                                     {availableClasses.length === 0 && (
-                                        <p className="text-xs text-red-500 mt-1">
-                                            No available batches. <Link to={`/admin/courses/${selectedCourseId}/classes`} className="underline font-bold">Create one here.</Link>
+                                        <p className="text-xs text-red-600 mt-1">
+                                            No available batches. <Link to={`/admin/courses/${selectedCourseId}/classes`} className="underline font-semibold">Create one here.</Link>
                                         </p>
                                     )}
                                 </div>
@@ -775,23 +781,23 @@ export default function StudentDetails() {
                             <button
                                 onClick={onEnrollClick}
                                 disabled={!selectedCourseId || !selectedClassId}
-                                className="w-full py-2.5 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                                className="w-full py-2.5 bg-[#0F172A] text-white rounded-xl font-medium hover:bg-[#2572AB] disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                             >
                                 Enroll & Set Fees
                             </button>
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6 transition-colors">
-                        <h2 className="font-bold text-slate-800 dark:text-white mb-4">Account Actions</h2>
-                        <button className="w-full py-2.5 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors mb-3">
+                    <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-6">
+                        <h2 className="font-semibold text-[#0F172A] mb-4">Account Actions</h2>
+                        <button className="w-full py-2.5 border border-slate-200/90 text-[#0F172A] rounded-xl font-medium hover:bg-[#F8FAFC] transition-colors mb-3 cursor-pointer">
                             Reset Password
                         </button>
 
                         {student.role !== 'teacher' && (
                             <button
                                 onClick={handleMakeTeacher}
-                                className="w-full py-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 rounded-xl font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors mb-3"
+                                className="w-full py-2.5 bg-emerald-50 border border-emerald-200/90 text-emerald-700 rounded-xl font-medium hover:bg-emerald-100 transition-colors mb-3 cursor-pointer"
                             >
                                 Promote to Teacher
                             </button>
@@ -799,7 +805,7 @@ export default function StudentDetails() {
 
                         <button
                             onClick={handleDeleteUser}
-                            className="w-full py-2.5 border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 rounded-xl font-medium hover:bg-red-100 dark:hover:bg-red-900/60 transition-colors"
+                            className="w-full py-2.5 border border-red-200/90 bg-red-50 text-red-600 rounded-xl font-medium hover:bg-red-100 transition-colors cursor-pointer"
                         >
                             Delete Account
                         </button>

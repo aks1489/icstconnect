@@ -25,6 +25,7 @@ import {
     type MediaGroupName
 } from '../../services/mediaService'
 import ImageCropModal from '../../components/common/ImageCropModal'
+import { ThinkingOrb } from 'thinking-orbs'
 import { getCroppedImg, type PixelCrop } from '../../utils/imageCropUtils'
 import { useToast } from '../../contexts/ToastContext'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -276,19 +277,19 @@ export default function AdminHomeMedia() {
     const getGroupIcon = (grpName: MediaGroupName) => {
         switch (grpName) {
             case 'About Section':
-                return <IconSchool size={20} className="text-blue-500" />
+                return <IconSchool size={20} className="text-[#2572AB]" />
             case 'Campus Gallery':
-                return <IconPhoto size={20} className="text-purple-500" />
+                return <IconPhoto size={20} className="text-[#2572AB]" />
             case 'Hero Section':
-                return <IconRocket size={20} className="text-amber-500" />
+                return <IconRocket size={20} className="text-[#2572AB]" />
             case 'Learning Hub':
-                return <IconDeviceGamepad2 size={20} className="text-emerald-500" />
+                return <IconDeviceGamepad2 size={20} className="text-[#2572AB]" />
             case 'Scholarship Banner':
-                return <IconAward size={20} className="text-indigo-500" />
+                return <IconAward size={20} className="text-[#2572AB]" />
             case 'Online Assessment':
-                return <IconCertificate size={20} className="text-cyan-500" />
+                return <IconCertificate size={20} className="text-[#2572AB]" />
             default:
-                return <IconLayersLinked size={20} className="text-indigo-500" />
+                return <IconLayersLinked size={20} className="text-[#2572AB]" />
         }
     }
 
@@ -322,7 +323,7 @@ export default function AdminHomeMedia() {
     }, [selectedGroup, searchQuery, mediaItems])
 
     return (
-        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-8 font-inter">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-8">
             {/* Hidden Input for Upload & Crop */}
             <input
                 type="file"
@@ -333,58 +334,58 @@ export default function AdminHomeMedia() {
             />
 
             {/* Header Banner */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-start sm:items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+                    <div className="w-14 h-14 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB] shrink-0">
                         <IconPhoto size={28} />
                     </div>
                     <div>
                         <div className="flex flex-wrap items-center gap-2">
-                            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                            <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-tight">
                                 Home Page Images
                             </h1>
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/90">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                                 Database Connected
                             </span>
                         </div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                        <p className="text-sm text-[#475569] mt-1 max-w-2xl leading-relaxed">
                             Structured management suite organized by homepage groups. Crop and synchronize section imagery directly with the live database and Cloudinary storage.
                         </p>
                     </div>
                 </div>
 
                 {/* Metrics Stats */}
-                <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/50 p-2 sm:p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 shrink-0">
-                    <div className="px-3 py-1.5 text-center border-r border-slate-200 dark:border-slate-700">
-                        <span className="block text-lg font-black text-slate-900 dark:text-white leading-none">
+                <div className="flex items-center gap-3 bg-[#F8FAFC] p-2 sm:p-3 rounded-2xl border border-slate-200/90 shrink-0">
+                    <div className="px-3 py-1.5 text-center border-r border-slate-200/90">
+                        <span className="block text-lg font-bold tabular-nums text-[#0F172A] leading-none">
                             6
                         </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                             Groups
                         </span>
                     </div>
-                    <div className="px-3 py-1.5 text-center border-r border-slate-200 dark:border-slate-700">
-                        <span className="block text-lg font-black text-slate-900 dark:text-white leading-none">
+                    <div className="px-3 py-1.5 text-center border-r border-slate-200/90">
+                        <span className="block text-lg font-bold tabular-nums text-[#0F172A] leading-none">
                             {metrics.total}
                         </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                             Slots
                         </span>
                     </div>
-                    <div className="px-3 py-1.5 text-center border-r border-slate-200 dark:border-slate-700">
-                        <span className="block text-lg font-black text-emerald-600 dark:text-emerald-400 leading-none">
+                    <div className="px-3 py-1.5 text-center border-r border-slate-200/90">
+                        <span className="block text-lg font-bold tabular-nums text-emerald-700 leading-none">
                             {metrics.customCount}
                         </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                             Custom
                         </span>
                     </div>
                     <div className="px-3 py-1.5 text-center">
-                        <span className="block text-lg font-black text-slate-600 dark:text-slate-300 leading-none">
+                        <span className="block text-lg font-bold tabular-nums text-[#475569] leading-none">
                             {metrics.defaultCount}
                         </span>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                             Default
                         </span>
                     </div>
@@ -392,7 +393,7 @@ export default function AdminHomeMedia() {
             </div>
 
             {/* Quick Filter Bar */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                     {/* Search Input */}
                     <div className="relative w-full sm:w-80">
@@ -405,20 +406,20 @@ export default function AdminHomeMedia() {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search by title, key, or alt text..."
-                            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-900 dark:text-white"
+                            className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200/90 rounded-xl focus:outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF] text-[#0F172A] transition-colors"
                         />
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery('')}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
                             >
                                 <IconX size={14} />
                             </button>
                         )}
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 self-end sm:self-auto">
-                        <IconDatabase size={14} className="text-emerald-500" />
+                    <div className="flex items-center gap-2 text-xs text-[#475569] self-end sm:self-auto">
+                        <IconDatabase size={14} className="text-emerald-600" />
                         <span>Connected to Supabase live ledger & real-time sync</span>
                     </div>
                 </div>
@@ -427,10 +428,10 @@ export default function AdminHomeMedia() {
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                     <button
                         onClick={() => setSelectedGroup('All Groups')}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                             selectedGroup === 'All Groups'
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                ? 'bg-[#2572AB] text-white'
+                                : 'bg-[#F8FAFC] border border-slate-200/90 text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB]'
                         }`}
                     >
                         All Groups (6)
@@ -441,14 +442,14 @@ export default function AdminHomeMedia() {
                             <button
                                 key={config.name}
                                 onClick={() => setSelectedGroup(config.name)}
-                                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                                     isSelected
-                                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                        ? 'bg-[#2572AB] text-white'
+                                        : 'bg-[#F8FAFC] border border-slate-200/90 text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB]'
                                 }`}
                             >
                                 <span>{config.title}</span>
-                                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-indigo-700 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-500'}`}>
+                                <span className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${isSelected ? 'bg-[#1E5E91] text-white' : 'bg-slate-200/80 text-[#475569]'}`}>
                                     {config.keys.length}
                                 </span>
                             </button>
@@ -459,22 +460,24 @@ export default function AdminHomeMedia() {
 
             {/* Loading State */}
             {loading && Object.keys(mediaItems).length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-16 text-center">
-                    <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-base font-bold text-slate-800 dark:text-slate-200">
-                        Synchronizing with database...
-                    </p>
-                    <p className="text-xs text-slate-400 mt-1">
-                        Fetching image registry from Supabase and Cloudinary CDN
-                    </p>
+                <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-16 text-center flex flex-col items-center justify-center gap-3">
+                    <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                    <div>
+                        <p className="text-base font-semibold text-[#0F172A]">
+                            Synchronizing with database...
+                        </p>
+                        <p className="text-xs text-[#475569] mt-1">
+                            Fetching image registry from Supabase and Cloudinary CDN
+                        </p>
+                    </div>
                 </div>
             ) : visibleGroups.length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-16 text-center">
+                <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-16 text-center">
                     <IconPhoto size={48} className="mx-auto text-slate-400 mb-3" />
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-lg font-semibold text-[#0F172A]">
                         No groups or images matched your search
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-[#475569] mt-1">
                         Try clearing search terms or selecting 'All Groups'.
                     </p>
                 </div>
@@ -489,24 +492,24 @@ export default function AdminHomeMedia() {
                         return (
                             <section
                                 key={config.name}
-                                className="bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 rounded-3xl p-5 sm:p-7 space-y-6 shadow-sm"
+                                className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-5 sm:p-7 space-y-6 shadow-sm"
                             >
                                 {/* Group Section Header */}
-                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-slate-800">
+                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/90">
                                     <div className="flex items-start gap-3.5">
-                                        <div className="w-11 h-11 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-sm shrink-0 mt-0.5">
+                                        <div className="w-11 h-11 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center shrink-0 mt-0.5">
                                             {getGroupIcon(config.name)}
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-2">
-                                                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                                                <h2 className="text-xl font-semibold text-[#0F172A] tracking-tight">
                                                     {config.title}
                                                 </h2>
-                                                <span className="text-xs font-semibold text-slate-400">
+                                                <span className="text-xs font-semibold text-slate-500 tabular-nums">
                                                     ({config.keys.length} {config.keys.length === 1 ? 'Slot' : 'Slots'})
                                                 </span>
                                             </div>
-                                            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 max-w-3xl leading-relaxed">
+                                            <p className="text-xs sm:text-sm text-[#475569] mt-0.5 max-w-3xl leading-relaxed">
                                                 {config.description}
                                             </p>
                                         </div>
@@ -514,11 +517,11 @@ export default function AdminHomeMedia() {
 
                                     {/* Aspect Ratio Badge & Requirements */}
                                     <div className="flex items-center gap-2 shrink-0 self-start md:self-auto">
-                                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                                        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]/90 text-xs font-semibold text-[#2572AB]">
                                             <IconCrop size={14} />
                                             <span>Target: {config.aspect_label}</span>
                                         </div>
-                                        <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
+                                        <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
                                             ({config.recommended_dims})
                                         </span>
                                     </div>
@@ -538,11 +541,11 @@ export default function AdminHomeMedia() {
                                         return (
                                             <div
                                                 key={item.key}
-                                                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col group/card"
+                                                className="bg-[#F8FAFC] border border-slate-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-md hover:border-[#2572AB]/50 transition-[border-color,box-shadow] duration-200 flex flex-col group/card"
                                             >
                                                 {/* Image Preview with exact aspect ratio container */}
                                                 <div
-                                                    className="relative w-full overflow-hidden bg-slate-950 flex items-center justify-center select-none"
+                                                    className="relative w-full overflow-hidden bg-slate-100 flex items-center justify-center select-none"
                                                     style={{
                                                         aspectRatio: item.aspect_ratio ? `${item.aspect_ratio}` : '16/9'
                                                     }}
@@ -551,7 +554,7 @@ export default function AdminHomeMedia() {
                                                         src={item.cloudinary_url}
                                                         alt={item.alt_text}
                                                         loading="lazy"
-                                                        className="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+                                                        className="w-full h-full object-cover"
                                                         onError={(e) => {
                                                             const fallback = mediaService.getCachedMediaByKey(item.key)
                                                             if (e.currentTarget.src !== fallback.cloudinary_url) {
@@ -561,7 +564,7 @@ export default function AdminHomeMedia() {
                                                     />
 
                                                     {/* Slot Index Tag Top Left */}
-                                                    <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-bold text-white shadow-sm border border-white/20">
+                                                    <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md text-[11px] font-semibold text-[#0F172A] shadow-sm border border-slate-200/90">
                                                         <span>
                                                             {config.name === 'Campus Gallery'
                                                                 ? `Highlight #${index + 1}`
@@ -572,33 +575,33 @@ export default function AdminHomeMedia() {
                                                     {/* Status Badge Top Right */}
                                                     <div className="absolute top-3 right-3">
                                                         {item.is_custom ? (
-                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-[11px] font-bold text-white shadow-sm">
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-600 text-[11px] font-semibold text-white shadow-sm">
                                                                 <IconCheck size={12} />
                                                                 Custom Live
                                                             </span>
                                                         ) : (
-                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-[11px] font-medium text-slate-300 border border-white/10">
+                                                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md text-[11px] font-medium text-[#475569] border border-slate-200/90">
                                                                 Default
                                                             </span>
                                                         )}
                                                     </div>
 
                                                     {/* Action Buttons Overlay on Hover */}
-                                                    <div className="absolute inset-0 bg-slate-950/65 opacity-0 group-hover/card:opacity-100 transition-opacity flex flex-wrap items-center justify-center gap-2 p-4 backdrop-blur-[2px]">
+                                                    <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover/card:opacity-100 transition-opacity flex flex-wrap items-center justify-center gap-2 p-4 backdrop-blur-[2px]">
                                                         <button
                                                             type="button"
                                                             onClick={() => handleCropExisting(item)}
-                                                            className="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-transform hover:scale-105 shadow-lg flex items-center gap-1.5 cursor-pointer border border-transparent dark:border-slate-700"
+                                                            className="px-3 py-2 rounded-xl bg-[#FFFFFF] text-[#0F172A] text-xs font-semibold hover:bg-[#EFF6FF] hover:text-[#2572AB] transition-colors shadow-lg flex items-center gap-1.5 cursor-pointer border border-slate-200/90"
                                                             title="Frame and crop current photo"
                                                         >
-                                                            <IconCrop size={14} className="text-indigo-600 dark:text-indigo-400" />
+                                                            <IconCrop size={14} className="text-[#2572AB]" />
                                                             <span>Crop Existing</span>
                                                         </button>
 
                                                         <button
                                                             type="button"
                                                             onClick={() => handleTriggerUpload(item.key)}
-                                                            className="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition-transform hover:scale-105 shadow-lg flex items-center gap-1.5 cursor-pointer"
+                                                            className="px-3 py-2 rounded-xl bg-[#2572AB] text-white text-xs font-semibold hover:bg-[#1E5E91] transition-colors shadow-lg flex items-center gap-1.5 cursor-pointer"
                                                             title="Upload new image and crop"
                                                         >
                                                             <IconUpload size={14} />
@@ -608,7 +611,7 @@ export default function AdminHomeMedia() {
                                                         <button
                                                             type="button"
                                                             onClick={() => handleOpenGalleryPicker(item.key)}
-                                                            className="px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-500 transition-transform hover:scale-105 shadow-lg flex items-center gap-1.5 cursor-pointer"
+                                                            className="px-3 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#2572AB] transition-colors shadow-lg flex items-center gap-1.5 cursor-pointer"
                                                             title="Choose an existing photo from the database gallery"
                                                         >
                                                             <IconFolderHeart size={14} />
@@ -618,42 +621,42 @@ export default function AdminHomeMedia() {
                                                 </div>
 
                                                 {/* Content Details */}
-                                                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                                                <div className="p-5 flex-1 flex flex-col justify-between space-y-4 bg-[#FFFFFF]">
                                                     <div>
                                                         <div className="flex items-center justify-between gap-2 mb-1.5">
-                                                            <span className="text-[10px] font-mono text-slate-400">
+                                                            <span className="text-[10px] font-mono text-slate-500">
                                                                 {item.key}
                                                             </span>
                                                         </div>
 
-                                                        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                                                        <h3 className="text-base font-semibold text-[#0F172A] leading-snug">
                                                             {item.title}
                                                         </h3>
 
                                                         {item.description && (
-                                                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                                                            <p className="text-xs text-[#475569] mt-1 line-clamp-2 leading-relaxed">
                                                                 {item.description}
                                                             </p>
                                                         )}
 
                                                         {/* SEO Alt Text Callout */}
-                                                        <div className="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300">
-                                                            <strong className="text-slate-700 dark:text-slate-200 block text-[10px] uppercase tracking-wider mb-0.5">
+                                                        <div className="mt-3 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/70 text-[11px] text-[#475569]">
+                                                            <strong className="text-[#0F172A] block text-[10px] uppercase tracking-wider mb-0.5">
                                                                 SEO Alt Text:
                                                             </strong>
-                                                            <span className="line-clamp-2 italic">
+                                                            <span className="line-clamp-2">
                                                                 "{item.alt_text}"
                                                             </span>
                                                         </div>
                                                     </div>
 
                                                     {/* Card Actions Footer */}
-                                                    <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                                                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                                                         <div className="flex items-center gap-1">
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleOpenEdit(item)}
-                                                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1 cursor-pointer"
+                                                                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] transition-colors flex items-center gap-1 cursor-pointer"
                                                                 title="Edit image URL and metadata"
                                                             >
                                                                 <IconEdit size={14} />
@@ -664,7 +667,7 @@ export default function AdminHomeMedia() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setResetTargetKey(item.key)}
-                                                                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition-colors flex items-center gap-1 cursor-pointer"
+                                                                    className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-amber-700 hover:bg-amber-50 transition-colors flex items-center gap-1 cursor-pointer"
                                                                     title="Reset to default original asset"
                                                                 >
                                                                     <IconRotate2 size={14} />
@@ -677,7 +680,7 @@ export default function AdminHomeMedia() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleOpenGalleryPicker(item.key)}
-                                                                className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900 transition-all flex items-center gap-1 cursor-pointer"
+                                                                className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#2572AB] bg-[#EFF6FF] border border-[#BFDBFE]/90 hover:bg-[#2572AB] hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
                                                                 title="Select an image from existing database gallery"
                                                             >
                                                                 <IconFolderHeart size={14} />
@@ -687,7 +690,7 @@ export default function AdminHomeMedia() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleTriggerUpload(item.key)}
-                                                                className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                                                                className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#2572AB] transition-colors flex items-center gap-1.5 cursor-pointer"
                                                             >
                                                                 <IconCrop size={14} />
                                                                 <span>Crop / Upload</span>
@@ -707,25 +710,25 @@ export default function AdminHomeMedia() {
 
             {/* Choose from Database Gallery Modal */}
             {isGalleryPickerOpen && (
-                <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
-                        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/40">
+                <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+                        <div className="p-5 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB]">
                                     <IconFolderHeart size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h3 className="text-base font-semibold text-[#0F172A]">
                                         Choose from Database Gallery
                                     </h3>
-                                    <p className="text-xs text-slate-500">
+                                    <p className="text-xs text-[#475569]">
                                         Select an existing photograph from Supabase gallery_images to crop and frame
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setIsGalleryPickerOpen(false)}
-                                className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="p-2 text-slate-400 hover:text-[#0F172A] rounded-xl hover:bg-slate-200/60 transition-colors cursor-pointer"
                             >
                                 <IconX size={18} />
                             </button>
@@ -733,16 +736,16 @@ export default function AdminHomeMedia() {
 
                         <div className="p-5 overflow-y-auto flex-1">
                             {loadingDbGallery ? (
-                                <div className="p-12 text-center">
-                                    <div className="w-8 h-8 border-3 border-purple-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
-                                    <p className="text-xs font-semibold text-slate-500">
+                                <div className="p-12 flex flex-col items-center justify-center gap-3">
+                                    <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                                    <p className="text-xs font-semibold text-[#475569]">
                                         Loading photos from Supabase gallery...
                                     </p>
                                 </div>
                             ) : dbGalleryImages.length === 0 ? (
-                                <div className="p-12 text-center text-slate-400">
+                                <div className="p-12 text-center text-[#475569]">
                                     <IconPhoto size={36} className="mx-auto mb-2 opacity-50" />
-                                    <p className="text-sm font-semibold">No pictures found in database gallery</p>
+                                    <p className="text-sm font-semibold text-[#0F172A]">No pictures found in database gallery</p>
                                     <p className="text-xs text-slate-500 mt-1">
                                         You can upload directly using the "Upload & Crop" option.
                                     </p>
@@ -754,20 +757,20 @@ export default function AdminHomeMedia() {
                                             key={photo.id}
                                             type="button"
                                             onClick={() => handleSelectDbGalleryPhoto(photo.url)}
-                                            className="group relative rounded-2xl overflow-hidden aspect-[4/3] border-2 border-slate-200 dark:border-slate-800 hover:border-purple-500 focus:outline-none transition-all shadow-sm cursor-pointer"
+                                            className="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-slate-200/90 hover:border-[#2572AB] focus:outline-none transition-colors shadow-sm cursor-pointer"
                                         >
                                             <img
                                                 src={photo.url}
                                                 alt={photo.title || 'Gallery item'}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                                className="w-full h-full object-cover"
                                             />
-                                            <div className="absolute inset-0 bg-slate-950/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                                                <span className="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold shadow-md">
+                                            <div className="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                                <span className="px-3 py-1.5 rounded-xl bg-[#2572AB] text-white text-xs font-semibold shadow-md">
                                                     Select & Crop
                                                 </span>
                                             </div>
                                             {photo.title && (
-                                                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-2 text-left">
+                                                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-900/80 to-transparent p-2 text-left">
                                                     <p className="text-[10px] text-white font-medium line-clamp-1">
                                                         {photo.title}
                                                     </p>
@@ -779,11 +782,11 @@ export default function AdminHomeMedia() {
                             )}
                         </div>
 
-                        <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                        <div className="p-4 border-t border-slate-200/90 bg-[#F8FAFC] flex justify-end">
                             <button
                                 type="button"
                                 onClick={() => setIsGalleryPickerOpen(false)}
-                                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#475569] bg-[#FFFFFF] border border-slate-200/90 hover:bg-slate-100 transition-colors cursor-pointer"
                             >
                                 Close
                             </button>
@@ -812,25 +815,25 @@ export default function AdminHomeMedia() {
 
             {/* Direct Edit Metadata / URL Modal */}
             {editingItem && (
-                <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col">
-                        <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/40">
+                <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col">
+                        <div className="p-5 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/90 flex items-center justify-center text-[#2572AB]">
                                     <IconEdit size={20} />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h3 className="text-base font-semibold text-[#0F172A]">
                                         Edit Image Slot Details
                                     </h3>
-                                    <span className="text-[11px] font-mono text-slate-400">
+                                    <span className="text-[11px] font-mono text-slate-500">
                                         {editingItem.key}
                                     </span>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setEditingItem(null)}
-                                className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="p-2 text-slate-400 hover:text-[#0F172A] rounded-xl hover:bg-slate-200/60 transition-colors cursor-pointer"
                             >
                                 <IconX size={18} />
                             </button>
@@ -838,7 +841,7 @@ export default function AdminHomeMedia() {
 
                         <form onSubmit={handleSaveEdit} className="p-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Slot Title
                                 </label>
                                 <input
@@ -848,12 +851,12 @@ export default function AdminHomeMedia() {
                                         setEditForm({ ...editForm, title: e.target.value })
                                     }
                                     required
-                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Image URL (Cloudinary, Unsplash, or CDN)
                                 </label>
                                 <input
@@ -863,12 +866,12 @@ export default function AdminHomeMedia() {
                                         setEditForm({ ...editForm, cloudinary_url: e.target.value })
                                     }
                                     required
-                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs"
+                                    className="w-full px-3.5 py-2 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF] font-mono text-xs"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     SEO & Accessible Alt Text
                                 </label>
                                 <input
@@ -878,15 +881,15 @@ export default function AdminHomeMedia() {
                                         setEditForm({ ...editForm, alt_text: e.target.value })
                                     }
                                     required
-                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
-                                <span className="text-[10px] text-slate-400 mt-1 block">
+                                <span className="text-[10px] text-slate-500 mt-1 block">
                                     Mandatory for WCAG compliance and Technical SEO audits.
                                 </span>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Description / Usage Notes
                                 </label>
                                 <textarea
@@ -895,25 +898,25 @@ export default function AdminHomeMedia() {
                                     onChange={(e) =>
                                         setEditForm({ ...editForm, description: e.target.value })
                                     }
-                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full px-3.5 py-2 text-xs sm:text-sm bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
                             </div>
 
-                            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
+                            <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setEditingItem(null)}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#475569] border border-slate-200/90 hover:bg-[#F8FAFC] transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={isSavingEdit}
-                                    className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/20 cursor-pointer"
+                                    className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#2572AB] hover:bg-[#1E5E91] disabled:opacity-50 transition-colors flex items-center gap-1.5 cursor-pointer"
                                 >
                                     {isSavingEdit ? (
-                                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                        <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" />
                                     ) : (
                                         <IconDeviceFloppy size={16} />
                                     )}

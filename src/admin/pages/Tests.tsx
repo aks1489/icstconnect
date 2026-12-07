@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { IconPlus as Plus, IconSearch as Search, IconFileText as FileText, IconClock as Clock, IconChartBar as BarChart3, IconPencil as Pencil, IconTrash as Trash2, IconWorld as Globe, IconLock as Lock } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import type { Test } from '../../types'
 import { useToast } from '../../contexts/ToastContext'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -96,18 +97,18 @@ export default function Tests() {
     )
 
     return (
-        <div className="space-y-8 pb-20 font-inter">
+        <div className="space-y-8 pb-20">
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Test Management</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Create and manage your assessments</p>
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Test Management</h1>
+                    <p className="text-sm text-[#475569] mt-1">Create and manage your assessments</p>
                 </div>
 
                 {isAdminOrTeacher && (
                     <button
                         onClick={() => navigate('/admin/tests/new')}
-                        className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-600/20 flex items-center gap-2 cursor-pointer"
+                        className="px-5 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-sm rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
                     >
                         <Plus size={20} /> Create New Test
                     </button>
@@ -115,7 +116,7 @@ export default function Tests() {
             </div>
 
             {/* Filters */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <div className="bg-[#FFFFFF] p-4 rounded-2xl shadow-sm border border-slate-200/90">
                 <div className="relative max-w-md">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                     <input
@@ -123,35 +124,34 @@ export default function Tests() {
                         placeholder="Search tests..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 outline-none transition-all text-sm"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200/90 bg-[#F8FAFC] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF] outline-none transition-colors text-sm"
                     />
                 </div>
             </div>
 
             {/* Tests Grid */}
             {loading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {[1, 2, 3].map(i => (
-                        <div key={i} className="h-48 bg-slate-100 dark:bg-slate-800 rounded-2xl animate-pulse border border-slate-200/50 dark:border-slate-800" />
-                    ))}
+                <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-12 flex flex-col items-center justify-center gap-3">
+                    <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                    <p className="text-sm font-medium text-[#475569]">Loading assessments...</p>
                 </div>
             ) : filteredTests.length === 0 ? (
-                <div className="text-center py-20 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-200 dark:border-slate-800">
-                    <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="text-center py-20 bg-[#FFFFFF] rounded-3xl border border-dashed border-slate-200/90">
+                    <div className="w-16 h-16 bg-[#F8FAFC] border border-slate-200/90 rounded-full flex items-center justify-center mx-auto mb-4">
                         <FileText className="text-slate-400" size={32} />
                     </div>
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">No tests found</h3>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1 text-sm">Get started by creating your first test.</p>
+                    <h3 className="text-lg font-semibold text-[#0F172A]">No tests found</h3>
+                    <p className="text-[#475569] mt-1 text-sm">Get started by creating your first test.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredTests.map(test => (
-                        <div key={test.id} className="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300 overflow-hidden flex flex-col">
+                        <div key={test.id} className="group bg-[#FFFFFF] rounded-2xl border border-slate-200/90 hover:border-[#2572AB]/50 hover:shadow-md transition-[border-color,box-shadow] duration-200 overflow-hidden flex flex-col">
                             <div className="p-6 flex-1">
                                 <div className="flex items-start justify-between mb-4">
                                     <div className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 ${test.access_type === 'public'
-                                        ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800'
-                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/90'
+                                        : 'bg-[#F8FAFC] text-[#475569] border border-slate-200/90'
                                         }`}>
                                         {test.access_type === 'public' ? <Globe size={12} /> : <Lock size={12} />}
                                         <span className="capitalize">{test.access_type}</span>
@@ -163,14 +163,14 @@ export default function Tests() {
                                             <div className="flex items-center gap-1">
                                                 <button
                                                     onClick={() => navigate(`/admin/tests/${test.id}/edit`)}
-                                                    className="p-2 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                                    className="p-2 text-slate-400 hover:text-[#2572AB] hover:bg-[#EFF6FF] rounded-lg transition-colors cursor-pointer"
                                                     title="Edit Test"
                                                 >
                                                     <Pencil size={18} />
                                                 </button>
                                                 <button
                                                     onClick={() => handleDelete(test.id)}
-                                                    className="p-2 text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
                                                     title="Delete Test"
                                                 >
                                                     <Trash2 size={18} />
@@ -180,24 +180,24 @@ export default function Tests() {
                                     )}
                                 </div>
 
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white line-clamp-2 mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                <h3 className="text-lg font-semibold text-[#0F172A] line-clamp-2 mb-2 group-hover:text-[#2572AB] transition-colors">
                                     {test.title}
                                 </h3>
 
-                                <p className="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-4 h-10">
+                                <p className="text-[#475569] text-sm line-clamp-2 mb-4 h-10">
                                     {test.description || 'No description provided.'}
                                 </p>
 
-                                <div className="grid grid-cols-2 gap-4 text-xs font-medium text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-4">
-                                    <div className="flex items-center gap-2">
-                                        <Clock size={16} className="text-indigo-500 dark:text-indigo-400" />
+                                <div className="grid grid-cols-2 gap-4 text-xs font-medium text-[#475569] border-t border-slate-100 pt-4">
+                                    <div className="flex items-center gap-2 tabular-nums">
+                                        <Clock size={16} className="text-[#2572AB]" />
                                         {test.duration_minutes} mins
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <BarChart3 size={16} className={`
-                                            ${test.difficulty === 'easy' ? 'text-green-500 dark:text-green-400' : ''}
-                                            ${test.difficulty === 'medium' ? 'text-amber-500 dark:text-amber-400' : ''}
-                                            ${test.difficulty === 'hard' ? 'text-red-500 dark:text-red-400' : ''}
+                                            ${test.difficulty === 'easy' ? 'text-emerald-600' : ''}
+                                            ${test.difficulty === 'medium' ? 'text-amber-600' : ''}
+                                            ${test.difficulty === 'hard' ? 'text-red-600' : ''}
                                         `} />
                                         <span className="capitalize">{test.difficulty}</span>
                                     </div>
@@ -205,8 +205,8 @@ export default function Tests() {
                             </div>
 
                             {/* Footer */}
-                            <div className="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                                <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
+                            <div className="px-6 py-3.5 bg-[#F8FAFC] border-t border-slate-100 flex items-center justify-between">
+                                <span className="text-xs text-slate-500 font-medium tabular-nums">
                                     Created {new Date(test.created_at).toLocaleDateString()}
                                 </span>
                             </div>

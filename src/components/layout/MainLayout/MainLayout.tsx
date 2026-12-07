@@ -46,18 +46,18 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     const isRestrictedAuthPage = ['/admin/login', '/teacher/login'].includes(location.pathname);
 
     return (
-        <div className="app-shell">
-            <header className="app-header">
+        <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+            <header>
                 <NavigationHeader onLoginClick={handleLoginClick} user={authUser} />
             </header>
 
-            <main className="app-main">
+            <main className="flex-1">
                 {children}
             </main>
 
             {!isRestrictedAuthPage && (
                 <>
-                    <div className="pb-[60px] lg:pb-0 bg-slate-900">
+                    <div className="pb-[60px] lg:pb-0 bg-[#0A192F]">
                         <Footer />
                     </div>
                     <div className="lg:hidden">

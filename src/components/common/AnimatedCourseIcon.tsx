@@ -10,19 +10,19 @@ const AnimatedCourseIcon: React.FC<AnimatedCourseIconProps> = ({ type, color = "
     // Color mapping
     const getColorClasses = (c: string) => {
         const colors: Record<string, string> = {
-            blue: 'text-blue-500',
-            purple: 'text-purple-500',
-            green: 'text-green-500',
-            orange: 'text-orange-500',
-            red: 'text-red-500',
-            pink: 'text-pink-500',
-            cyan: 'text-cyan-500',
-            indigo: 'text-indigo-500',
-            emerald: 'text-emerald-500',
-            yellow: 'text-yellow-500',
-            slate: 'text-slate-500'
+            blue: 'text-[#2572AB]',
+            purple: 'text-[#2572AB]',
+            green: 'text-emerald-600',
+            orange: 'text-amber-600',
+            red: 'text-red-600',
+            pink: 'text-[#2572AB]',
+            cyan: 'text-[#2572AB]',
+            indigo: 'text-[#2572AB]',
+            emerald: 'text-emerald-600',
+            yellow: 'text-amber-600',
+            slate: 'text-[#475569]'
         };
-        return colors[c] || 'text-blue-500';
+        return colors[c] || 'text-[#2572AB]';
     };
 
     const textColor = getColorClasses(color.replace(/text-|-500/g, ''));
@@ -270,7 +270,6 @@ const AnimatedCourseIcon: React.FC<AnimatedCourseIconProps> = ({ type, color = "
                     100% { transform: translateX(0); opacity: 1; }
                 }
             `}</style>
-            <div className={`absolute inset-0 bg-current opacity-10 blur-xl rounded-full scale-150 ${textColor}`}></div>
             {renderIcon()}
         </div>
     );

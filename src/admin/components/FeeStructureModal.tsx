@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { IconX as X, IconCurrencyDollar as DollarSign, IconCalendar as Calendar, IconCircleCheck as CheckCircle, IconCalculator as Calculator } from '@tabler/icons-react';
+import { ThinkingOrb } from 'thinking-orbs';
 
 interface FeeStructureModalProps {
     isOpen: boolean;
@@ -58,14 +59,14 @@ export default function FeeStructureModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden animate-in zoom-in-95 duration-200">
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/60">
+            <div className="absolute inset-0 bg-slate-900/45 backdrop-blur-sm" onClick={onClose} />
+            <div className="relative w-full max-w-lg bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xl overflow-hidden animate-in zoom-in-95 duration-200">
+                <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC]">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white">Fee Structure Setup</h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">For {studentName} • {courseName}</p>
+                        <h2 className="text-xl font-semibold text-[#0F172A]">Fee Structure Setup</h2>
+                        <p className="text-sm text-[#64748B]">For {studentName} • {courseName}</p>
                     </div>
-                    <button onClick={onClose} className="w-8 h-8 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shadow-sm transition-colors">
+                    <button onClick={onClose} className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-slate-200 flex items-center justify-center text-slate-400 hover:text-[#0F172A] shadow-xs transition-colors cursor-pointer">
                         <X size={16} />
                     </button>
                 </div>
@@ -74,27 +75,27 @@ export default function FeeStructureModal({
                     {/* Fees Breakdown */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-2">Base Tuition Fee</label>
+                            <label className="block text-xs font-semibold text-[#475569] uppercase mb-2">Base Tuition Fee</label>
                             <div className="relative">
                                 <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input
                                     type="number"
                                     min="0"
                                     required
-                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-medium"
+                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 bg-[#FFFFFF] text-[#0F172A] rounded-lg focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none font-medium tabular-nums"
                                     value={formData.base_fee}
                                     onChange={e => setFormData({ ...formData, base_fee: Number(e.target.value) })}
                                 />
                             </div>
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-2">Admission Fee</label>
+                            <label className="block text-xs font-semibold text-[#475569] uppercase mb-2">Admission Fee</label>
                             <div className="relative">
                                 <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                 <input
                                     type="number"
                                     min="0"
-                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-medium"
+                                    className="w-full pl-9 pr-4 py-2 border border-slate-200 bg-[#FFFFFF] text-[#0F172A] rounded-lg focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none font-medium tabular-nums"
                                     value={formData.admission_fee}
                                     onChange={e => setFormData({ ...formData, admission_fee: Number(e.target.value) })}
                                 />
@@ -104,26 +105,26 @@ export default function FeeStructureModal({
 
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-green-600 dark:text-emerald-400 uppercase mb-2">Discount (Tuition)</label>
+                            <label className="block text-xs font-semibold text-emerald-700 uppercase mb-2">Discount (Tuition)</label>
                             <div className="relative">
-                                <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-green-500" />
+                                <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600" />
                                 <input
                                     type="number"
                                     min="0"
-                                    className="w-full pl-9 pr-4 py-2 border border-green-200 dark:border-emerald-800/60 bg-green-50 dark:bg-emerald-950/40 rounded-lg focus:ring-2 focus:ring-green-500 outline-none font-medium text-green-700 dark:text-emerald-300"
+                                    className="w-full pl-9 pr-4 py-2 border border-emerald-200 bg-emerald-50 rounded-lg focus:ring-2 focus:ring-emerald-500/20 outline-none font-medium tabular-nums text-emerald-700"
                                     value={formData.discount_on_base}
                                     onChange={e => setFormData({ ...formData, discount_on_base: Number(e.target.value) })}
                                 />
                             </div>
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-green-600 dark:text-emerald-400 uppercase mb-2">Discount (Admission)</label>
+                            <label className="block text-xs font-semibold text-emerald-700 uppercase mb-2">Discount (Admission)</label>
                             <div className="relative">
-                                <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-green-500" />
+                                <DollarSign size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-600" />
                                 <input
                                     type="number"
                                     min="0"
-                                    className="w-full pl-9 pr-4 py-2 border border-green-200 dark:border-emerald-800/60 bg-green-50 dark:bg-emerald-950/40 rounded-lg focus:ring-2 focus:ring-green-500 outline-none font-medium text-green-700 dark:text-emerald-300"
+                                    className="w-full pl-9 pr-4 py-2 border border-emerald-200 bg-emerald-50 rounded-lg focus:ring-2 focus:ring-emerald-500/20 outline-none font-medium tabular-nums text-emerald-700"
                                     value={formData.discount_on_admission}
                                     onChange={e => setFormData({ ...formData, discount_on_admission: Number(e.target.value) })}
                                 />
@@ -132,31 +133,31 @@ export default function FeeStructureModal({
                     </div>
 
                     {/* Total Summary */}
-                    <div className="bg-indigo-50 dark:bg-indigo-950/50 p-4 rounded-xl flex justify-between items-center border border-indigo-100 dark:border-indigo-900/60">
+                    <div className="bg-[#EFF6FF] p-4 rounded-xl flex justify-between items-center border border-[#BFDBFE]">
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-indigo-100 dark:bg-indigo-900/60 rounded-lg text-indigo-600 dark:text-indigo-400">
+                            <div className="p-2 bg-[#FFFFFF] rounded-lg text-[#2572AB] border border-[#BFDBFE]">
                                 <Calculator size={20} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-bold text-indigo-900 dark:text-indigo-200">Net Payable Amount</h3>
-                                <p className="text-xs text-indigo-600 dark:text-indigo-400">After discounts</p>
+                                <h3 className="text-sm font-semibold text-[#0F172A]">Net Payable Amount</h3>
+                                <p className="text-xs text-[#2572AB]">After discounts</p>
                             </div>
                         </div>
-                        <div className="text-2xl font-bold text-indigo-700 dark:text-indigo-300">
+                        <div className="text-2xl font-bold tabular-nums text-[#2572AB]">
                             ₹{finalTotal.toLocaleString()}
                         </div>
                     </div>
 
                     {/* Payment Plan */}
                     <div>
-                        <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 uppercase mb-3">Payment Plan</label>
+                        <label className="block text-xs font-semibold text-[#475569] uppercase mb-3">Payment Plan</label>
                         <div className="grid grid-cols-2 gap-3 mb-4">
                             <button
                                 type="button"
                                 onClick={() => setFormData({ ...formData, payment_plan: 'monthly' })}
-                                className={`px-4 py-3 rounded-xl border font-medium text-sm transition-all ${formData.payment_plan === 'monthly'
-                                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
-                                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                                className={`px-4 py-3 rounded-xl border font-medium text-sm transition-colors cursor-pointer ${formData.payment_plan === 'monthly'
+                                        ? 'bg-[#2572AB] text-white border-[#2572AB] shadow-xs'
+                                        : 'bg-[#FFFFFF] text-[#475569] border-slate-200 hover:bg-slate-50'
                                     }`}
                             >
                                 Monthly Installments
@@ -164,9 +165,9 @@ export default function FeeStructureModal({
                             <button
                                 type="button"
                                 onClick={() => setFormData({ ...formData, payment_plan: 'one_time' })}
-                                className={`px-4 py-3 rounded-xl border font-medium text-sm transition-all ${formData.payment_plan === 'one_time'
-                                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
-                                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                                className={`px-4 py-3 rounded-xl border font-medium text-sm transition-colors cursor-pointer ${formData.payment_plan === 'one_time'
+                                        ? 'bg-[#2572AB] text-white border-[#2572AB] shadow-xs'
+                                        : 'bg-[#FFFFFF] text-[#475569] border-slate-200 hover:bg-slate-50'
                                     }`}
                             >
                                 One-Time Payment
@@ -176,24 +177,24 @@ export default function FeeStructureModal({
                         {formData.payment_plan === 'monthly' && (
                             <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2">
                                 <div>
-                                    <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Monthly Installment (₹)</label>
+                                    <label className="block text-xs font-medium text-[#64748B] mb-1">Monthly Installment (₹)</label>
                                     <input
                                         type="number"
                                         placeholder="Auto-calculated if empty"
-                                        className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+                                        className="w-full px-3 py-2 border border-slate-200 bg-[#FFFFFF] text-[#0F172A] tabular-nums rounded-lg focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                         value={formData.monthly_installment_amount || ''}
                                         onChange={e => setFormData({ ...formData, monthly_installment_amount: Number(e.target.value) })}
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Due Day of Month</label>
+                                    <label className="block text-xs font-medium text-[#64748B] mb-1">Due Day of Month</label>
                                     <div className="relative">
                                         <Calendar size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                                         <input
                                             type="number"
                                             min="1"
                                             max="31"
-                                            className="w-full pl-9 pr-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+                                            className="w-full pl-9 pr-4 py-2 border border-slate-200 bg-[#FFFFFF] text-[#0F172A] tabular-nums rounded-lg focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             value={formData.monthly_due_day}
                                             onChange={e => setFormData({ ...formData, monthly_due_day: Number(e.target.value) })}
                                         />
@@ -207,16 +208,18 @@ export default function FeeStructureModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                            className="flex-1 py-3 text-[#475569] font-semibold border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading || finalTotal < 0}
-                            className="flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            className="flex-1 py-3 bg-[#2572AB] text-white font-semibold rounded-xl hover:bg-[#1E5E91] shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
-                            {loading ? 'Processing...' : (
+                            {loading ? (
+                                <><ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Processing" /> Processing...</>
+                            ) : (
                                 <>
                                     <CheckCircle size={18} />
                                     Confirm Enrollment

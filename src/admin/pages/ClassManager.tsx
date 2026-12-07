@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { IconArrowLeft as ArrowLeft, IconPlus as Plus, IconUsers as Users, IconTrash as Trash2 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useToast } from '../../contexts/ToastContext'
@@ -149,26 +150,31 @@ export default function ClassManager() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center text-slate-500">Loading...</div>
-    if (!course) return <div className="p-8 text-center text-red-500">Course not found</div>
+    if (loading) return (
+        <div className="max-w-5xl mx-auto p-12 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl">
+            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+            <p className="text-sm font-medium text-[#475569]">Loading batches...</p>
+        </div>
+    )
+    if (!course) return <div className="p-8 text-center text-red-600 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-5xl mx-auto">Course not found</div>
 
     return (
         <div className="max-w-5xl mx-auto pb-20">
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <Link to="/admin/courses" className="text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-2 mb-2 transition-colors">
+                    <Link to="/admin/courses" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
                         <ArrowLeft size={16} />
                         Back to Courses
                     </Link>
-                    <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
-                        {course.course_name} <span className="text-slate-400 font-normal">Batches</span>
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">
+                        {course.course_name} <span className="text-[#475569] font-normal">Batches</span>
                     </h1>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage student batches and capacity</p>
+                    <p className="text-[#475569] text-sm mt-1">Manage student batches and capacity</p>
                 </div>
                 <div className="flex gap-2">
                     <button
                         onClick={() => setShowCreateModal(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/20"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] text-white text-sm font-medium rounded-xl hover:bg-[#2572AB] transition-colors cursor-pointer"
                     >
                         <Plus size={20} />
                         Create New Batch
@@ -183,34 +189,34 @@ export default function ClassManager() {
                     const percentage = Math.round((cls.enrolled_count / cls.capacity) * 100)
 
                     return (
-                        <div key={cls.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm p-6 hover:shadow-md transition-shadow">
+                        <div key={cls.id} className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-6 hover:shadow-md hover:border-[#2572AB]/50 transition-[border-color,box-shadow] duration-200">
                             <div className="flex justify-between items-start mb-4">
                                 <div>
-                                    <h3 className="font-bold text-lg text-slate-800 dark:text-white">{cls.batch_name}</h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400">Batch #{cls.batch_number}</p>
+                                    <h3 className="font-semibold text-lg text-[#0F172A]">{cls.batch_name}</h3>
+                                    <p className="text-xs text-[#475569] tabular-nums">Batch #{cls.batch_number}</p>
                                 </div>
-                                <div className={`px-2 py-1 rounded text-xs font-bold ${isFull ? 'bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400' : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400'}`}>
+                                <div className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${isFull ? 'bg-red-50 text-red-700 border-red-200/90' : 'bg-emerald-50 text-emerald-700 border-emerald-200/90'}`}>
                                     {isFull ? 'FULL' : 'OPEN'}
                                 </div>
                             </div>
 
                             <div className="mb-6">
-                                <div className="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+                                <div className="flex justify-between text-xs font-medium text-[#475569] mb-1.5 tabular-nums">
                                     <span>Capacity</span>
                                     <span>{cls.enrolled_count} / {cls.capacity}</span>
                                 </div>
-                                <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
                                     <div
-                                        className={`h-full rounded-full ${isFull ? 'bg-red-500' : 'bg-indigo-500'}`}
+                                        className={`h-full rounded-full ${isFull ? 'bg-red-500' : 'bg-[#2572AB]'}`}
                                         style={{ width: `${percentage}%` }}
                                     ></div>
                                 </div>
                             </div>
 
-                            <div className="flex justify-end pt-4 border-t border-slate-50 dark:border-slate-800/80">
+                            <div className="flex justify-end pt-4 border-t border-slate-100">
                                 <button
                                     onClick={() => initiateDeleteBatch(cls)}
-                                    className="text-slate-400 hover:text-red-600 dark:hover:text-red-400 text-sm flex items-center gap-1 transition-colors disabled:opacity-30 disabled:hover:text-slate-400"
+                                    className="text-slate-400 hover:text-red-600 text-sm flex items-center gap-1 transition-colors disabled:opacity-30 disabled:hover:text-slate-400 cursor-pointer"
                                     disabled={cls.enrolled_count > 0}
                                     title={cls.enrolled_count > 0 ? "Cannot delete non-empty batch" : "Delete Batch"}
                                 >
@@ -223,10 +229,10 @@ export default function ClassManager() {
                 })}
 
                 {classes.length === 0 && (
-                    <div className="col-span-full py-12 text-center text-slate-400 dark:text-slate-500 bg-slate-50 dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-                        <Users className="text-3xl mb-3 block mx-auto" size={32} />
+                    <div className="col-span-full py-12 text-center text-[#475569] bg-[#FFFFFF] rounded-2xl border border-dashed border-slate-200/90">
+                        <Users className="text-3xl mb-3 block mx-auto text-slate-400" size={32} />
                         <p>No batches created yet.</p>
-                        <button onClick={() => setShowCreateModal(true)} className="text-indigo-600 dark:text-indigo-400 font-bold hover:underline mt-2">Create First Batch</button>
+                        <button onClick={() => setShowCreateModal(true)} className="text-[#2572AB] font-semibold hover:text-[#1E5E91] hover:underline mt-2 cursor-pointer">Create First Batch</button>
                     </div>
                 )}
             </div>
@@ -234,21 +240,21 @@ export default function ClassManager() {
             {/* Create Modal */}
             {showCreateModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowCreateModal(false)}></div>
-                    <div className="relative w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-6">
-                        <h3 className="font-bold text-lg text-slate-800 dark:text-white mb-4">Create New Batch</h3>
+                    <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => setShowCreateModal(false)}></div>
+                    <div className="relative w-full max-w-sm bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xl p-6">
+                        <h3 className="font-semibold text-lg text-[#0F172A] mb-4">Create New Batch</h3>
 
                         <div className="mb-4">
-                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Batch Capacity</label>
+                            <label className="block text-sm font-medium text-[#0F172A] mb-1">Batch Capacity</label>
                             <input
                                 type="number"
                                 min="1"
                                 value={capacity}
                                 onChange={(e) => setCapacity(parseInt(e.target.value))}
-                                className="w-full px-4 py-2 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className="w-full px-4 py-2 border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] rounded-xl focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                             />
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
-                                New Batch Name: <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                            <p className="text-xs text-[#475569] mt-2">
+                                New Batch Name: <span className="font-mono font-semibold text-[#2572AB]">
                                     {course.short_code || course.course_name.substring(0, 3).toUpperCase()} Batch {(classes.length > 0 ? classes[classes.length - 1].batch_number + 1 : 1)}
                                 </span>
                             </p>
@@ -257,14 +263,14 @@ export default function ClassManager() {
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setShowCreateModal(false)}
-                                className="flex-1 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                                className="flex-1 py-2 text-[#475569] hover:bg-[#F8FAFC] border border-slate-200/90 rounded-xl transition-colors cursor-pointer"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleCreateBatch}
                                 disabled={createLoading}
-                                className="flex-1 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors disabled:opacity-50"
+                                className="flex-1 py-2 bg-[#2572AB] text-white rounded-xl hover:bg-[#1E5E91] transition-colors disabled:opacity-50 font-medium cursor-pointer"
                             >
                                 {createLoading ? 'Creating...' : 'Create'}
                             </button>

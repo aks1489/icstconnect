@@ -99,7 +99,7 @@ export default function ResetPassword() {
             if (resetError) throw resetError
 
             setResendCooldown(30)
-            setInfoMessage(`A 6-digit verification code has been dispatched to ${email}. Please check your inbox and Spam folder!`)
+            setInfoMessage(`A 6-digit verification code has been dispatched to ${email}. Please check your inbox and Spam folder.`)
         } catch (err: any) {
             console.error('[ResetPassword] Request OTP error:', err)
             setError(err.message || 'Failed to send verification code. Please verify the email and try again.')
@@ -137,7 +137,7 @@ export default function ResetPassword() {
             if (verifyError) throw verifyError
 
             setHasActiveSession(true)
-            setInfoMessage('Code verified successfully! You may now set your new password.')
+            setInfoMessage('Code verified successfully. You may now set your new password.')
         } catch (err: any) {
             console.error('[ResetPassword] Verify OTP error:', err)
             setError(err.message || 'Invalid or expired verification code. Please check or request a fresh code.')
@@ -185,16 +185,16 @@ export default function ResetPassword() {
 
     // Password strength evaluator
     const getPasswordStrength = (pass: string) => {
-        if (!pass) return { score: 0, text: '', color: 'bg-slate-200 dark:bg-slate-700' }
+        if (!pass) return { score: 0, text: '', color: 'bg-slate-200' }
         let score = 0
         if (pass.length >= 8) score++
         if (/[A-Z]/.test(pass)) score++
         if (/[0-9]/.test(pass)) score++
         if (/[^A-Za-z0-9]/.test(pass)) score++
 
-        if (score <= 1) return { score: 1, text: 'Weak', color: 'bg-rose-500' }
+        if (score <= 1) return { score: 1, text: 'Weak', color: 'bg-red-500' }
         if (score === 2 || score === 3) return { score: 2, text: 'Good', color: 'bg-amber-500' }
-        return { score: 3, text: 'Strong', color: 'bg-emerald-500' }
+        return { score: 3, text: 'Strong', color: 'bg-green-600' }
     }
 
     const strength = getPasswordStrength(password)
@@ -202,22 +202,33 @@ export default function ResetPassword() {
     // Success Screen
     if (success) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+            <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-[#0F172A] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
                 <SEOHead title="Password Reset Success | ICST Chowberia" noindex={true} />
-                <div className="max-w-md w-full space-y-6 text-center bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800">
-                    <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
-                        <Check size={32} />
+
+                <div
+                    className="absolute inset-0 pointer-events-none opacity-[0.45]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
+                        backgroundSize: '48px 48px',
+                    }}
+                    aria-hidden="true"
+                />
+
+                <div className="max-w-md w-full space-y-6 text-center bg-[#FFFFFF] p-8 sm:p-10 rounded-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] border border-slate-200/90 relative z-10">
+                    <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-2xl bg-green-50 border border-green-200 text-green-600">
+                        <Check size={30} />
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Password Updated!
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-[-0.025em]">
+                        Password Updated
                     </h1>
-                    <p className="text-sm text-slate-600 dark:text-slate-300">
+                    <p className="text-sm text-[#475569]">
                         Your password has been securely reset. You will be redirected to the student dashboard in a moment...
                     </p>
                     <div className="pt-2">
                         <Link
                             to="/quick-access"
-                            className="inline-flex items-center justify-center px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold transition-all shadow-md shadow-indigo-600/20"
+                            className="inline-flex items-center justify-center px-6 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white rounded-xl text-sm font-semibold transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_10px_24px_-10px_rgba(15,23,42,0.28)] no-underline"
                         >
                             Proceed to Dashboard
                         </Link>
@@ -228,25 +239,36 @@ export default function ResetPassword() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-indigo-50/30 to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 py-12 px-4 sm:px-6 lg:px-8 transition-colors">
+        <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] text-[#0F172A] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             <SEOHead title="Reset Your Password | ICST Chowberia" noindex={true} />
 
-            <div className="max-w-md w-full space-y-8 bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 relative overflow-hidden">
-                {/* Decorative Top Accent Bar */}
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-sky-500 to-indigo-600"></div>
+            {/* Subtle Drafting Grid Canvas */}
+            <div
+                className="absolute inset-0 pointer-events-none opacity-[0.45]"
+                style={{
+                    backgroundImage:
+                        'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
+                    backgroundSize: '48px 48px',
+                }}
+                aria-hidden="true"
+            />
+
+            <div className="max-w-md w-full space-y-7 bg-[#FFFFFF] p-8 sm:p-10 rounded-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] border border-slate-200/90 relative z-10 overflow-hidden">
+                {/* Clean ICST Brand Top Accent Bar */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#2572AB]" aria-hidden="true" />
 
                 <div className="text-center">
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 mb-3 border border-indigo-100 dark:border-indigo-800/80 shadow-sm">
+                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#EFF6FF] mb-3 border border-[#BFDBFE]/80 text-[#2572AB]">
                         {hasActiveSession ? (
-                            <Key className="text-indigo-600 dark:text-indigo-400" size={28} />
+                            <Key size={26} strokeWidth={1.8} />
                         ) : (
-                            <ShieldCheck className="text-indigo-600 dark:text-indigo-400" size={28} />
+                            <ShieldCheck size={26} strokeWidth={1.8} />
                         )}
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-[-0.025em]">
                         {hasActiveSession ? 'Set New Password' : 'Reset Password'}
                     </h1>
-                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    <p className="mt-2 text-sm text-[#475569]">
                         {hasActiveSession
                             ? 'Please choose a strong password for your ICST Connect account.'
                             : 'Enter your registered email and the 6-digit OTP verification code.'}
@@ -255,28 +277,28 @@ export default function ResetPassword() {
 
                 {/* Feedback Alerts */}
                 {infoMessage && (
-                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl text-sm bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-900/50">
-                        <ShieldCheck size={18} className="shrink-0 mt-0.5 text-blue-600 dark:text-blue-400" />
+                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl text-sm bg-[#EFF6FF] text-[#1E5E91] border border-[#BFDBFE]">
+                        <ShieldCheck size={18} className="shrink-0 mt-0.5 text-[#2572AB]" />
                         <span className="leading-snug">{infoMessage}</span>
                     </div>
                 )}
 
                 {error && (
-                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl text-sm bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900/50">
-                        <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
+                    <div className="flex items-start gap-2.5 p-3.5 rounded-xl text-sm bg-red-50 text-red-700 border border-red-200">
+                        <AlertCircle size={18} className="shrink-0 mt-0.5 text-red-600" />
                         <span className="leading-snug">{error}</span>
                     </div>
                 )}
 
                 {/* STEP 1: If session is not active yet, let user input Email + 6-digit OTP */}
                 {!hasActiveSession ? (
-                    <form className="mt-6 space-y-5" onSubmit={handleVerifyOtp}>
+                    <form className="space-y-5" onSubmit={handleVerifyOtp}>
                         <div>
-                            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1.5 ml-1">
+                            <label className="text-xs font-medium text-[#475569] block mb-1.5">
                                 Registered Email Address
                             </label>
                             <div className="relative group">
-                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500">
+                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Mail size={18} />
                                 </span>
                                 <input
@@ -285,21 +307,21 @@ export default function ResetPassword() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="student@example.com"
-                                    className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium text-sm transition-all"
+                                    className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] font-medium text-sm transition-[background-color,border-color,box-shadow] duration-200"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <div className="flex items-center justify-between mb-1.5 ml-1">
-                                <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                            <div className="flex items-center justify-between mb-1.5">
+                                <label className="text-xs font-medium text-[#475569] block">
                                     6-Digit OTP Code
                                 </label>
                                 <button
                                     type="button"
                                     disabled={resendCooldown > 0 || loading}
                                     onClick={handleRequestOtp}
-                                    className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 disabled:text-slate-400 dark:disabled:text-slate-600 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1"
+                                    className="text-xs font-semibold text-[#2572AB] hover:text-[#1E5E91] disabled:text-slate-400 cursor-pointer disabled:cursor-not-allowed flex items-center gap-1 transition-colors duration-200"
                                 >
                                     <Refresh size={12} className={loading ? 'animate-spin' : ''} />
                                     {resendCooldown > 0 ? `Resend (${resendCooldown}s)` : 'Send / Resend OTP'}
@@ -312,9 +334,9 @@ export default function ResetPassword() {
                                 value={otpCode}
                                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').substring(0, 6))}
                                 placeholder="000000"
-                                className="w-full text-center text-2xl tracking-[0.4em] py-3.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-mono font-bold transition-all"
+                                className="w-full text-center text-2xl tracking-[0.4em] py-3.5 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] placeholder-slate-300 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] font-mono font-semibold transition-[background-color,border-color,box-shadow] duration-200"
                             />
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 ml-1">
+                            <p className="text-xs text-[#475569] mt-1.5">
                                 Check your email inbox (or Spam folder) for the 6-digit code.
                             </p>
                         </div>
@@ -323,30 +345,31 @@ export default function ResetPassword() {
                             <button
                                 type="submit"
                                 disabled={loading || otpCode.length !== 6}
-                                className="w-full py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 transition-all shadow-lg shadow-indigo-600/20 dark:shadow-none cursor-pointer"
+                                className="w-full py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-[#0F172A] hover:bg-[#2572AB] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2572AB] disabled:opacity-50 transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_10px_24px_-10px_rgba(15,23,42,0.28)] cursor-pointer flex items-center justify-center gap-2"
                             >
+                                {loading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                                 {loading ? 'Verifying Code...' : 'Verify Code & Proceed'}
                             </button>
                         </div>
 
-                        <div className="text-center pt-2">
+                        <div className="text-center pt-1">
                             <Link
                                 to="/"
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#475569] hover:text-[#2572AB] transition-colors duration-200 no-underline"
                             >
                                 <ArrowLeft size={14} /> Back to Homepage
                             </Link>
                         </div>
                     </form>
                 ) : (
-                    /* STEP 2: Authenticated / recovery session active $\rightarrow$ Set New Password */
-                    <form className="mt-6 space-y-5" onSubmit={handleResetPassword}>
+                    /* STEP 2: Authenticated / recovery session active -> Set New Password */
+                    <form className="space-y-5" onSubmit={handleResetPassword}>
                         <div>
-                            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1.5 ml-1">
+                            <label className="text-xs font-medium text-[#475569] block mb-1.5">
                                 New Password
                             </label>
                             <div className="relative group">
-                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500">
+                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Lock size={18} />
                                 </span>
                                 <input
@@ -355,12 +378,12 @@ export default function ResetPassword() {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Minimum 8 characters"
-                                    className="w-full pl-10 pr-10 py-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium text-sm transition-all"
+                                    className="w-full pl-10 pr-10 py-3 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] font-medium text-sm transition-[background-color,border-color,box-shadow] duration-200"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(p => !p)}
-                                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#0F172A] cursor-pointer transition-colors duration-200"
                                 >
                                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
@@ -368,12 +391,12 @@ export default function ResetPassword() {
 
                             {/* Password Strength Indicator */}
                             {password && (
-                                <div className="mt-2 ml-1">
+                                <div className="mt-2">
                                     <div className="flex items-center justify-between text-xs mb-1">
-                                        <span className="text-slate-500 dark:text-slate-400">Password strength:</span>
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{strength.text}</span>
+                                        <span className="text-[#475569]">Password strength:</span>
+                                        <span className="font-semibold text-[#0F172A]">{strength.text}</span>
                                     </div>
-                                    <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex gap-1">
+                                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden flex gap-1">
                                         <div className={`h-full flex-1 rounded-full ${strength.score >= 1 ? strength.color : 'bg-transparent'}`} />
                                         <div className={`h-full flex-1 rounded-full ${strength.score >= 2 ? strength.color : 'bg-transparent'}`} />
                                         <div className={`h-full flex-1 rounded-full ${strength.score >= 3 ? strength.color : 'bg-transparent'}`} />
@@ -383,11 +406,11 @@ export default function ResetPassword() {
                         </div>
 
                         <div>
-                            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1.5 ml-1">
+                            <label className="text-xs font-medium text-[#475569] block mb-1.5">
                                 Confirm New Password
                             </label>
                             <div className="relative group">
-                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500">
+                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Lock size={18} />
                                 </span>
                                 <input
@@ -396,12 +419,12 @@ export default function ResetPassword() {
                                     value={confirmPassword}
                                     onChange={(e) => setConfirmPassword(e.target.value)}
                                     placeholder="Re-enter your password"
-                                    className="w-full pl-10 pr-10 py-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-medium text-sm transition-all"
+                                    className="w-full pl-10 pr-10 py-3 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] font-medium text-sm transition-[background-color,border-color,box-shadow] duration-200"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirmPassword(p => !p)}
-                                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-[#0F172A] cursor-pointer transition-colors duration-200"
                                 >
                                     {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                                 </button>
@@ -412,19 +435,20 @@ export default function ResetPassword() {
                             <button
                                 type="submit"
                                 disabled={loading || !password || !confirmPassword}
-                                className="w-full py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 transition-all shadow-lg shadow-indigo-600/20 dark:shadow-none cursor-pointer"
+                                className="w-full py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-[#0F172A] hover:bg-[#2572AB] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2572AB] disabled:opacity-50 transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_10px_24px_-10px_rgba(15,23,42,0.28)] cursor-pointer flex items-center justify-center gap-2"
                             >
+                                {loading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                                 {loading ? 'Saving New Password...' : 'Save & Update Password'}
                             </button>
                         </div>
 
-                        <div className="text-center pt-2">
+                        <div className="text-center pt-1">
                             <button
                                 type="button"
                                 onClick={() => {
                                     supabase.auth.signOut().then(() => setHasActiveSession(false))
                                 }}
-                                className="text-xs text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                className="text-xs text-[#475569] hover:text-[#2572AB] transition-colors duration-200 cursor-pointer"
                             >
                                 Not your account? Re-enter OTP code
                             </button>

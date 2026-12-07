@@ -12,6 +12,7 @@ import {
     IconTrash as Trash2,
     IconRefresh as Refresh
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { payrollService, type StaffPayslip, type EmployeeRosterItem } from '../../services/payrollService'
 import PayslipPrintModal from './PayslipPrintModal'
 import { useToast } from '../../contexts/ToastContext'
@@ -239,15 +240,15 @@ export default function PayrollManager() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]">
                             ERP Module
                         </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                        <span className="text-xs text-[#64748B]">
                             Admin is an Employee on Payroll • Multi-Role Hierarchy
                         </span>
                     </div>
-                    <h2 className="text-xl font-black text-slate-800 dark:text-white mt-1 flex items-center gap-2">
-                        <Receipt className="text-indigo-600 dark:text-indigo-400" size={24} />
+                    <h2 className="text-xl font-semibold text-[#0F172A] mt-1 flex items-center gap-2">
+                        <Receipt className="text-[#2572AB]" size={24} />
                         Institutional Payroll & Payslip Engine
                     </h2>
                 </div>
@@ -255,7 +256,7 @@ export default function PayrollManager() {
                 <div className="flex items-center gap-2.5 flex-wrap">
                     <button
                         onClick={loadData}
-                        className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#475569] hover:bg-slate-50 transition-colors cursor-pointer"
                         title="Refresh Payroll"
                     >
                         <Refresh size={18} />
@@ -263,7 +264,7 @@ export default function PayrollManager() {
 
                     <button
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/25 cursor-pointer"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl text-xs font-semibold transition-colors shadow-xs cursor-pointer"
                     >
                         <Plus size={16} />
                         <span>Generate Payslip</span>
@@ -273,61 +274,61 @@ export default function PayrollManager() {
 
             {/* KPI Metric Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
                         <span>Total Monthly Payroll</span>
-                        <BuildingBank size={18} className="text-indigo-500" />
+                        <BuildingBank size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-xl font-black text-slate-900 dark:text-white">
+                    <p className="text-xl font-bold tabular-nums text-[#0F172A]">
                         ₹{stats.totalNet.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-slate-400">{filteredPayslips.length} Payslips Generated</p>
+                    <p className="text-[11px] text-[#64748B] tabular-nums">{filteredPayslips.length} Payslips Generated</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
                         <span>Disbursed & Paid</span>
-                        <Check size={18} className="text-emerald-500" />
+                        <Check size={18} className="text-emerald-600" />
                     </div>
-                    <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                    <p className="text-xl font-bold tabular-nums text-emerald-600">
                         ₹{stats.totalPaid.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-emerald-600/80 dark:text-emerald-400/80">{stats.paidCount} Disbursed</p>
+                    <p className="text-[11px] text-emerald-700 tabular-nums">{stats.paidCount} Disbursed</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
                         <span>Pending Disbursal</span>
-                        <Clock size={18} className="text-amber-500" />
+                        <Clock size={18} className="text-amber-600" />
                     </div>
-                    <p className="text-xl font-black text-amber-600 dark:text-amber-400">
+                    <p className="text-xl font-bold tabular-nums text-amber-600">
                         ₹{stats.totalPending.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-amber-600/80 dark:text-amber-400/80">{stats.pendingCount} Pending</p>
+                    <p className="text-[11px] text-amber-700 tabular-nums">{stats.pendingCount} Pending</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#64748B]">
                         <span>Employee Roster</span>
-                        <Users size={18} className="text-purple-500" />
+                        <Users size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-xl font-black text-purple-600 dark:text-purple-400">
+                    <p className="text-xl font-bold tabular-nums text-[#2572AB]">
                         {employees.length}
                     </p>
-                    <p className="text-[11px] text-slate-400">All Active Staff Roles</p>
+                    <p className="text-[11px] text-[#64748B]">All Active Staff Roles</p>
                 </div>
             </div>
 
             {/* Filter and Period Controls Bar */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-3 w-full md:w-auto flex-wrap">
                     {/* Month Selector */}
                     <div className="flex items-center gap-2">
-                        <label className="text-xs font-bold text-slate-500 dark:text-slate-400">Period:</label>
+                        <label className="text-xs font-semibold text-[#64748B]">Period:</label>
                         <select
                             value={selectedMonth}
                             onChange={e => setSelectedMonth(Number(e.target.value))}
-                            className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="text-xs font-semibold bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                         >
                             {MONTHS.map(m => (
                                 <option key={m.value} value={m.value}>{m.name}</option>
@@ -336,7 +337,7 @@ export default function PayrollManager() {
                         <select
                             value={selectedYear}
                             onChange={e => setSelectedYear(Number(e.target.value))}
-                            className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="text-xs font-semibold bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                         >
                             {[CURRENT_YEAR - 1, CURRENT_YEAR, CURRENT_YEAR + 1].map(y => (
                                 <option key={y} value={y}>{y}</option>
@@ -348,7 +349,7 @@ export default function PayrollManager() {
                     <select
                         value={roleFilter}
                         onChange={e => setRoleFilter(e.target.value)}
-                        className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="text-xs font-semibold bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                     >
                         <option value="all">All Employee Roles</option>
                         <option value="admin">Admin</option>
@@ -362,7 +363,7 @@ export default function PayrollManager() {
                     <select
                         value={statusFilter}
                         onChange={e => setStatusFilter(e.target.value)}
-                        className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="text-xs font-semibold bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                     >
                         <option value="all">All Statuses</option>
                         <option value="pending">Pending</option>
@@ -380,17 +381,17 @@ export default function PayrollManager() {
                         placeholder="Search employee or voucher..."
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                     />
                 </div>
             </div>
 
             {/* Payslips Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr className="border-b border-slate-200/90 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                                 <th className="p-4">Voucher No</th>
                                 <th className="p-4">Employee</th>
                                 <th className="p-4">Role / Dept</th>
@@ -402,12 +403,12 @@ export default function PayrollManager() {
                                 <th className="p-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                        <tbody className="divide-y divide-slate-100 text-xs">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={9} className="p-8 text-center text-slate-400">
-                                        <div className="flex items-center justify-center gap-2">
-                                            <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                                    <td colSpan={9} className="p-8 text-center text-[#64748B]">
+                                        <div className="flex items-center justify-center gap-3">
+                                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading payroll records" />
                                             <span>Loading institutional payroll records...</span>
                                         </div>
                                     </td>
@@ -415,11 +416,11 @@ export default function PayrollManager() {
                             ) : filteredPayslips.length === 0 ? (
                                 <tr>
                                     <td colSpan={9} className="p-12 text-center">
-                                        <Receipt size={40} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
-                                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                                        <Receipt size={40} className="mx-auto text-slate-300 mb-3" />
+                                        <p className="text-sm font-semibold text-[#0F172A]">
                                             No payslips found for this period
                                         </p>
-                                        <p className="text-xs text-slate-400 mt-1">
+                                        <p className="text-xs text-[#64748B] mt-1">
                                             Click "Generate Payslip" above to issue a new salary voucher.
                                         </p>
                                     </td>
@@ -430,63 +431,63 @@ export default function PayrollManager() {
                                     const monthLabel = payrollService.getMonthShort(slip.pay_period_month)
 
                                     return (
-                                        <tr key={slip.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <tr key={slip.id} className="hover:bg-slate-50 transition-colors">
                                             {/* Voucher No */}
-                                            <td className="p-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                                            <td className="p-4 font-mono font-semibold text-[#2572AB]">
                                                 {slip.voucher_no}
                                             </td>
 
                                             {/* Employee */}
                                             <td className="p-4">
-                                                <div className="font-bold text-slate-900 dark:text-white">
+                                                <div className="font-semibold text-[#0F172A]">
                                                     {slip.employee_name}
                                                 </div>
-                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                <span className="text-[10px] text-[#64748B] font-mono">
                                                     Mode: {slip.payment_mode.replace('_', ' ').toUpperCase()}
                                                 </span>
                                             </td>
 
                                             {/* Role */}
                                             <td className="p-4">
-                                                <span className="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-bold capitalize bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                                <span className="inline-block px-2.5 py-0.5 rounded-lg text-[10px] font-semibold capitalize bg-slate-100 text-[#475569] border border-slate-200">
                                                     {slip.employee_role.replace('_', ' ')}
                                                 </span>
                                             </td>
 
                                             {/* Period */}
-                                            <td className="p-4 font-semibold text-slate-600 dark:text-slate-300">
+                                            <td className="p-4 font-semibold text-[#475569]">
                                                 {monthLabel} {slip.pay_period_year}
                                             </td>
 
                                             {/* Basic / Gross */}
                                             <td className="p-4">
-                                                <div className="font-mono font-bold text-slate-800 dark:text-slate-200">
+                                                <div className="font-mono font-bold tabular-nums text-[#0F172A]">
                                                     ₹{gross.toLocaleString()}
                                                 </div>
-                                                <span className="text-[10px] text-slate-400">
+                                                <span className="text-[10px] text-[#64748B] tabular-nums">
                                                     Base: ₹{(slip.basic_salary || 0).toLocaleString()}
                                                 </span>
                                             </td>
 
                                             {/* Deductions */}
-                                            <td className="p-4 font-mono text-red-600 dark:text-red-400 font-semibold">
+                                            <td className="p-4 font-mono text-red-600 font-bold tabular-nums">
                                                 -₹{(slip.deductions || 0).toLocaleString()}
                                             </td>
 
                                             {/* Net Salary */}
-                                            <td className="p-4 font-mono font-black text-indigo-600 dark:text-indigo-400 text-sm">
+                                            <td className="p-4 font-mono font-bold tabular-nums text-[#2572AB] text-sm">
                                                 ₹{(slip.net_salary || 0).toLocaleString()}
                                             </td>
 
                                             {/* Status Badge */}
                                             <td className="p-4">
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${slip.status === 'paid'
-                                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider ${slip.status === 'paid'
+                                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                                     : slip.status === 'approved'
-                                                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+                                                        ? 'bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]'
                                                         : slip.status === 'cancelled'
-                                                            ? 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
-                                                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                                                            ? 'bg-red-50 text-red-700 border border-red-200'
+                                                            : 'bg-amber-50 text-amber-700 border border-amber-200'
                                                     }`}>
                                                     {slip.status === 'paid' && <Check size={12} />}
                                                     {slip.status === 'pending' && <Clock size={12} />}
@@ -500,7 +501,7 @@ export default function PayrollManager() {
                                                     {/* View / Print Voucher */}
                                                     <button
                                                         onClick={() => setPrintTarget(slip)}
-                                                        className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                                                        className="p-1.5 rounded-lg border border-slate-200 bg-[#FFFFFF] text-[#475569] hover:bg-slate-100 transition-colors cursor-pointer"
                                                         title="Print / View Voucher"
                                                     >
                                                         <Printer size={15} />
@@ -510,7 +511,7 @@ export default function PayrollManager() {
                                                     {slip.status === 'pending' && (
                                                         <button
                                                             onClick={() => handleUpdateStatus(slip, 'approved')}
-                                                            className="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:hover:bg-blue-900/50 dark:text-blue-300 font-bold text-[10px] transition-colors"
+                                                            className="px-2 py-1 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2572AB] border border-[#BFDBFE] font-semibold text-[10px] transition-colors cursor-pointer"
                                                         >
                                                             Approve
                                                         </button>
@@ -519,7 +520,7 @@ export default function PayrollManager() {
                                                     {slip.status !== 'paid' && slip.status !== 'cancelled' && (
                                                         <button
                                                             onClick={() => handleUpdateStatus(slip, 'paid')}
-                                                            className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] transition-colors shadow-sm"
+                                                            className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[10px] transition-colors shadow-xs cursor-pointer"
                                                         >
                                                             Disburse
                                                         </button>
@@ -529,7 +530,7 @@ export default function PayrollManager() {
                                                     {slip.status !== 'paid' && (
                                                         <button
                                                             onClick={() => handleDeletePayslip(slip)}
-                                                            className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors"
+                                                            className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
                                                             title="Delete Payslip"
                                                         >
                                                             <Trash2 size={15} />
@@ -548,20 +549,20 @@ export default function PayrollManager() {
 
             {/* Generate Payslip Modal */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-200">
+                    <div className="bg-[#FFFFFF] rounded-3xl w-full max-w-lg shadow-xl overflow-hidden border border-slate-200/90 animate-in zoom-in-95 duration-200">
+                        <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC]">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-800 dark:text-white">
+                                <h3 className="text-lg font-semibold text-[#0F172A]">
                                     Generate Employee Payslip
                                 </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                <p className="text-xs text-[#64748B]">
                                     Voucher will be initialized with Pending status
                                 </p>
                             </div>
                             <button
                                 onClick={() => setIsCreateModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                className="text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -570,14 +571,14 @@ export default function PayrollManager() {
                         <form onSubmit={handleCreatePayslip} className="p-6 space-y-4">
                             {/* Employee Selection */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Select Employee (Any Role / Admin) *
                                 </label>
                                 <select
                                     required
                                     value={formData.employee_id}
                                     onChange={e => setFormData({ ...formData, employee_id: e.target.value })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full text-xs font-semibold bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                 >
                                     <option value="">-- Choose Staff Member --</option>
                                     {employees.map(emp => (
@@ -591,13 +592,13 @@ export default function PayrollManager() {
                             {/* Pay Period Month & Year */}
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Pay Period Month *
                                     </label>
                                     <select
                                         value={formData.pay_period_month}
                                         onChange={e => setFormData({ ...formData, pay_period_month: Number(e.target.value) })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     >
                                         {MONTHS.map(m => (
                                             <option key={m.value} value={m.value}>{m.name}</option>
@@ -605,7 +606,7 @@ export default function PayrollManager() {
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Pay Period Year *
                                     </label>
                                     <input
@@ -615,14 +616,14 @@ export default function PayrollManager() {
                                         max={2035}
                                         value={formData.pay_period_year}
                                         onChange={e => setFormData({ ...formData, pay_period_year: Number(e.target.value) })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold tabular-nums bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     />
                                 </div>
                             </div>
 
                             {/* Basic Salary */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Basic Salary (₹) *
                                 </label>
                                 <input
@@ -633,14 +634,14 @@ export default function PayrollManager() {
                                     placeholder="e.g. 25000"
                                     value={formData.basic_salary}
                                     onChange={e => setFormData({ ...formData, basic_salary: e.target.value })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full text-xs font-semibold tabular-nums bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                 />
                             </div>
 
                             {/* Allowances & Deductions */}
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Allowances (HRA/DA) (₹)
                                     </label>
                                     <input
@@ -650,11 +651,11 @@ export default function PayrollManager() {
                                         placeholder="e.g. 5000"
                                         value={formData.allowances}
                                         onChange={e => setFormData({ ...formData, allowances: e.target.value })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold tabular-nums bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Deductions (PF/TDS) (₹)
                                     </label>
                                     <input
@@ -664,22 +665,22 @@ export default function PayrollManager() {
                                         placeholder="e.g. 1500"
                                         value={formData.deductions}
                                         onChange={e => setFormData({ ...formData, deductions: e.target.value })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold tabular-nums bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     />
                                 </div>
                             </div>
 
                             {/* Live Computed Net */}
-                            <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 flex justify-between items-center">
+                            <div className="p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex justify-between items-center">
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block">
+                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2572AB] block">
                                         Computed Net Payable
                                     </span>
-                                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                                    <span className="text-xs text-[#64748B]">
                                         Basic + Allowances - Deductions
                                     </span>
                                 </div>
-                                <span className="text-xl font-black font-mono text-indigo-600 dark:text-indigo-400">
+                                <span className="text-xl font-bold tabular-nums font-mono text-[#2572AB]">
                                     ₹{formNetSalary.toLocaleString()}
                                 </span>
                             </div>
@@ -687,13 +688,13 @@ export default function PayrollManager() {
                             {/* Payment Mode & Status */}
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Payment Mode
                                     </label>
                                     <select
                                         value={formData.payment_mode}
                                         onChange={e => setFormData({ ...formData, payment_mode: e.target.value as any })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     >
                                         <option value="bank_transfer">Bank Transfer (NEFT/IMPS)</option>
                                         <option value="upi">UPI / Online</option>
@@ -702,13 +703,13 @@ export default function PayrollManager() {
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Initial Status
                                     </label>
                                     <select
                                         value={formData.status}
                                         onChange={e => setFormData({ ...formData, status: e.target.value as any })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full text-xs font-semibold bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                     >
                                         <option value="pending">Pending (Draft)</option>
                                         <option value="approved">Approved</option>
@@ -719,7 +720,7 @@ export default function PayrollManager() {
 
                             {/* Remarks */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Remarks / Notes (Optional)
                                 </label>
                                 <input
@@ -727,7 +728,7 @@ export default function PayrollManager() {
                                     placeholder="e.g. Regular monthly payroll disbursal"
                                     value={formData.remarks}
                                     onChange={e => setFormData({ ...formData, remarks: e.target.value })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                    className="w-full text-xs font-semibold bg-[#FFFFFF] border border-slate-200 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                                 />
                             </div>
 
@@ -736,16 +737,18 @@ export default function PayrollManager() {
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateModalOpen(false)}
-                                    className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                                    className="px-4 py-2.5 text-xs font-semibold text-[#475569] border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={formSubmitting}
-                                    className="px-5 py-2.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-md shadow-indigo-600/25 transition-all disabled:opacity-50 cursor-pointer"
+                                    className="px-5 py-2.5 text-xs font-semibold bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl shadow-xs transition-colors disabled:opacity-50 cursor-pointer flex items-center gap-2"
                                 >
-                                    {formSubmitting ? 'Generating...' : 'Create Payslip'}
+                                    {formSubmitting ? (
+                                        <><ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Generating" /> Generating...</>
+                                    ) : 'Create Payslip'}
                                 </button>
                             </div>
                         </form>

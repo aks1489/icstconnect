@@ -217,22 +217,22 @@ export default function CreateTest() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20 transition-colors">
+        <div className="min-h-screen bg-[#F8FAFC] pb-20">
             {/* Header */}
-            <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 transition-colors">
+            <div className="bg-[#FFFFFF] border-b border-slate-200/90 sticky top-0 z-10">
                 <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <button onClick={() => navigate('/admin/tests')} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+                        <button onClick={() => navigate('/admin/tests')} className="p-2 hover:bg-[#F8FAFC] rounded-full text-[#475569] hover:text-[#0F172A] transition-colors cursor-pointer">
                             <ArrowLeft size={20} />
                         </button>
-                        <h1 className="text-xl font-bold text-slate-800 dark:text-white">
+                        <h1 className="text-xl font-semibold text-[#0F172A] tracking-tight">
                             {isEditMode ? 'Edit Test' : 'Create New Test'}
                         </h1>
                     </div>
                     <button
                         onClick={handleSave}
                         disabled={loading}
-                        className="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-full hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/20 flex items-center gap-2 disabled:opacity-70"
+                        className="px-6 py-2 bg-[#0F172A] text-white text-sm font-semibold rounded-full hover:bg-[#2572AB] transition-colors flex items-center gap-2 disabled:opacity-70 cursor-pointer"
                     >
                         {loading ? 'Saving...' : <><Save size={18} /> {isEditMode ? 'Update' : 'Publish'} Test</>}
                     </button>
@@ -242,31 +242,31 @@ export default function CreateTest() {
             <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
 
                 {/* 1. Test Details Card */}
-                <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 md:p-8 transition-colors">
-                    <h2 className="text-lg font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2">
-                        <Layout className="text-indigo-500" size={20} /> Test Details
+                <div className="bg-[#FFFFFF] rounded-2xl shadow-sm border border-slate-200/90 p-6 md:p-8">
+                    <h2 className="text-lg font-semibold text-[#0F172A] mb-6 flex items-center gap-2">
+                        <Layout className="text-[#2572AB]" size={20} /> Test Details
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2 md:col-span-2">
-                            <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Test Title</label>
+                            <label className="text-sm font-semibold text-[#0F172A]">Test Title</label>
                             <input
                                 type="text"
                                 value={testData.title}
                                 onChange={e => setTestData({ ...testData, title: e.target.value })}
                                 placeholder="e.g. React.js Fundamentals - Level 1"
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all font-semibold text-lg"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-colors font-semibold text-lg"
                             />
                         </div>
 
                         <div className="space-y-2 md:col-span-2">
-                            <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Description</label>
+                            <label className="text-sm font-semibold text-[#0F172A]">Description</label>
                             <textarea
                                 value={testData.description || ''}
                                 onChange={e => setTestData({ ...testData, description: e.target.value })}
                                 rows={3}
                                 placeholder="Brief description of what this test covers..."
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all resize-none"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-colors resize-none"
                             />
                         </div>
 
@@ -286,27 +286,27 @@ export default function CreateTest() {
                         />
 
                         <div className="space-y-2">
-                            <label className="text-sm font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                            <label className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
                                 <Clock size={16} /> Duration (Minutes)
                             </label>
                             <input
                                 type="number"
                                 value={testData.duration_minutes}
                                 onChange={e => setTestData({ ...testData, duration_minutes: parseInt(e.target.value) || 0 })}
-                                className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none transition-all focus:border-indigo-500"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none transition-colors focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 tabular-nums"
                             />
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Difficulty</label>
-                            <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                            <label className="text-sm font-semibold text-[#0F172A]">Difficulty</label>
+                            <div className="flex bg-[#F8FAFC] border border-slate-200/90 p-1 rounded-xl">
                                 {['easy', 'medium', 'hard'].map((level) => (
                                     <button
                                         key={level}
                                         onClick={() => setTestData({ ...testData, difficulty: level as any })}
-                                        className={`flex-1 py-2 rounded-lg text-sm font-medium capitalize transition-all ${testData.difficulty === level
-                                            ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                                        className={`flex-1 py-2 rounded-lg text-sm font-medium capitalize transition-colors cursor-pointer ${testData.difficulty === level
+                                            ? 'bg-[#FFFFFF] text-[#2572AB] border border-[#BFDBFE]/90 shadow-sm'
+                                            : 'text-[#475569] hover:text-[#0F172A]'
                                             }`}
                                     >
                                         {level}
@@ -316,32 +316,32 @@ export default function CreateTest() {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">Access Type</label>
+                            <label className="text-sm font-semibold text-[#0F172A]">Access Type</label>
                             <div className="grid grid-cols-2 gap-3">
                                 <button
                                     onClick={() => setTestData({ ...testData, access_type: 'private' })}
-                                    className={`p-3 rounded-xl border-2 flex items-center gap-3 transition-all ${testData.access_type === 'private'
-                                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400'
-                                        : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/50'
+                                    className={`p-3 rounded-xl border flex items-center gap-3 transition-colors cursor-pointer ${testData.access_type === 'private'
+                                        ? 'border-[#2572AB] bg-[#EFF6FF] text-[#2572AB]'
+                                        : 'border-slate-200/90 hover:border-[#2572AB]/50 text-[#475569] bg-[#FFFFFF]'
                                         }`}
                                 >
                                     <Lock size={20} />
                                     <div className="text-left leading-tight">
-                                        <div className="font-bold">Private</div>
-                                        <div className="text-xs opacity-70">Students Only</div>
+                                        <div className="font-semibold">Private</div>
+                                        <div className="text-xs opacity-75">Students Only</div>
                                     </div>
                                 </button>
                                 <button
                                     onClick={() => setTestData({ ...testData, access_type: 'public' })}
-                                    className={`p-3 rounded-xl border-2 flex items-center gap-3 transition-all ${testData.access_type === 'public'
-                                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400'
-                                        : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800/50'
+                                    className={`p-3 rounded-xl border flex items-center gap-3 transition-colors cursor-pointer ${testData.access_type === 'public'
+                                        ? 'border-[#2572AB] bg-[#EFF6FF] text-[#2572AB]'
+                                        : 'border-slate-200/90 hover:border-[#2572AB]/50 text-[#475569] bg-[#FFFFFF]'
                                         }`}
                                 >
                                     <Globe size={20} />
                                     <div className="text-left leading-tight">
-                                        <div className="font-bold">Public</div>
-                                        <div className="text-xs opacity-70">Everyone</div>
+                                        <div className="font-semibold">Public</div>
+                                        <div className="text-xs opacity-75">Everyone</div>
                                     </div>
                                 </button>
                             </div>
@@ -351,8 +351,8 @@ export default function CreateTest() {
 
                 {/* 2. Question Editor */}
                 <div>
-                    <h2 className="text-lg font-bold text-slate-800 dark:text-white mb-6 flex items-center gap-2 px-1">
-                        <span className="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs">Q</span>
+                    <h2 className="text-lg font-semibold text-[#0F172A] mb-6 flex items-center gap-2 px-1">
+                        <span className="bg-[#2572AB] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold">Q</span>
                         Test Questions ({questions.length})
                     </h2>
                     <QuestionEditor

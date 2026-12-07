@@ -26,18 +26,18 @@ export class ErrorBoundary extends Component<Props, State> {
     public render() {
         if (this.state.hasError) {
             return (
-                <div className="min-h-screen flex items-center justify-center bg-red-50 dark:bg-slate-950 p-4">
-                    <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg shadow-lg p-6">
-                        <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">Something went wrong</h2>
-                        <p className="text-gray-600 dark:text-slate-300 mb-4">The application encountered an error and could not load.</p>
-                        <div className="bg-gray-100 dark:bg-slate-800/80 p-4 rounded overflow-auto max-h-64 mb-4">
-                            <code className="text-sm text-red-800 dark:text-red-300">
+                <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] p-4">
+                    <div className="max-w-md w-full bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-[0_18px_40px_-16px_rgba(15,23,42,0.14)] p-6">
+                        <h2 className="text-2xl font-semibold text-red-600 mb-3">Something went wrong</h2>
+                        <p className="text-[#475569] mb-4 text-sm">The application encountered an error and could not load.</p>
+                        <div className="bg-slate-100 border border-slate-200 p-4 rounded-xl overflow-auto max-h-64 mb-4">
+                            <code className="text-xs text-red-700">
                                 {this.state.error?.toString()}
                             </code>
                         </div>
                         <button
                             onClick={() => window.location.reload()}
-                            className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded transition-colors font-semibold"
+                            className="w-full bg-[#0F172A] hover:bg-[#2572AB] text-white py-2.5 px-4 rounded-xl transition-colors font-semibold text-sm cursor-pointer"
                         >
                             Reload Page
                         </button>

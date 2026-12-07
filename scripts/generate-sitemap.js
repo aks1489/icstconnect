@@ -20,7 +20,8 @@ const staticRoutes = [
   { url: '/gallery', priority: '0.8', changefreq: 'weekly' },
   { url: '/online-test', priority: '0.8', changefreq: 'weekly' },
   { url: '/typing-practice', priority: '0.7', changefreq: 'monthly' },
-  { url: '/connect', priority: '0.7', changefreq: 'monthly' }
+  { url: '/connect', priority: '0.7', changefreq: 'monthly' },
+  { url: '/privacy-policy', priority: '0.5', changefreq: 'monthly' }
 ]
 
 async function getPublishedCourses() {

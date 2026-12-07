@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { Suspense, lazy, useState } from 'react'
 import { IconAlertCircle as AlertCircle, IconX as X } from '@tabler/icons-react'
 import MainLayout from './components/layout/MainLayout'
@@ -7,6 +7,7 @@ import AdminDomainRedirect from './components/admin/AdminDomainRedirect'
 import AdminBackwardsCompatRedirect from './components/admin/AdminBackwardsCompatRedirect'
 
 import PageSkeleton from './components/ui/PageSkeleton'
+import HomePageSkeleton from './components/ui/HomePageSkeleton'
 
 // Lazy load pages
 const Home = lazy(() => import('./pages/Home'))
@@ -18,6 +19,7 @@ const OnlineTest = lazy(() => import('./pages/OnlineTest'))
 const TestPlayer = lazy(() => import('./pages/TestPlayer'))
 const EnrollmentForm = lazy(() => import('./pages/EnrollmentForm'))
 const AboutUs = lazy(() => import('./pages/AboutUs'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const ForcePasswordChange = lazy(() => import('./pages/ForcePasswordChange'))
 const Connect = lazy(() => import('./pages/Connect'))
@@ -105,15 +107,15 @@ const ErrorToast = () => {
 
   return (
     <div className="fixed top-4 right-4 z-[1100] animate-in slide-in-from-right fade-in duration-300">
-      <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg shadow-lg flex items-start gap-3 max-w-md">
-        <AlertCircle className="mt-0.5 text-red-500 shrink-0" size={20} />
+      <div className="bg-[#FFFFFF] border border-red-200 text-red-700 px-4 py-3 rounded-xl shadow-[0_14px_32px_-12px_rgba(15,23,42,0.18)] flex items-start gap-3 max-w-md">
+        <AlertCircle className="mt-0.5 text-red-600 shrink-0" size={20} />
         <div>
-          <h4 className="font-semibold text-sm">Authentication Error</h4>
-          <p className="text-sm opacity-90">{error}</p>
+          <h4 className="font-semibold text-sm text-[#0F172A]">Authentication Error</h4>
+          <p className="text-sm text-red-700 mb-0">{error}</p>
         </div>
         <button
           onClick={() => setError(null)}
-          className="text-red-400 hover:text-red-600 transition-colors ml-auto"
+          className="text-slate-400 hover:text-slate-700 transition-colors ml-auto cursor-pointer"
         >
           <X size={20} />
         </button>
@@ -122,11 +124,19 @@ const ErrorToast = () => {
   )
 }
 
+const RouteAwareSuspenseFallback = ({ onAdminSubdomain }: { onAdminSubdomain: boolean }) => {
+  const location = useLocation()
+  const isHomeRoute = !onAdminSubdomain && location.pathname === '/'
+  return isHomeRoute ? <HomePageSkeleton showNavShell /> : <PageSkeleton />
+}
+
 import { ToastProvider } from './contexts/ToastContext'
 import { ThemeProvider } from './contexts/ThemeContext'
+import { ConsentProvider } from './contexts/ConsentContext'
 import ToastContainer from './components/ui/ToastContainer'
 import AppErrorBoundary from './components/ui/AppErrorBoundary'
 import ScrollToTop from './components/common/ScrollToTop'
+import CookieConsent from './components/common/CookieConsent'
 
 function App() {
   const onAdminSubdomain = isAdminSubdomain()
@@ -297,16 +307,18 @@ function App() {
   )
 
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <ToastProvider>
-          <Router>
+    <AuthProvider>
+      <ToastProvider>
+        <ConsentProvider>
+        <Router>
+          <ThemeProvider>
             <ScrollToTop />
             <AppErrorBoundary>
               <ErrorToast />
               <ToastContainer />
+              <CookieConsent />
 
-              <Suspense fallback={<PageSkeleton />}>
+              <Suspense fallback={<RouteAwareSuspenseFallback onAdminSubdomain={onAdminSubdomain} />}>
                 {onAdminSubdomain ? (
                   <Routes>
                     {/* Admin Subdomain Root Portal Layout with direct subpaths */}
@@ -356,7 +368,11 @@ function App() {
                         <MainLayout><Outlet /></MainLayout>
                       </AppErrorBoundary>
                     }>
-                      <Route path="/" element={<Home />} />
+                      <Route path="/" element={
+                        <Suspense fallback={<HomePageSkeleton />}>
+                          <Home />
+                        </Suspense>
+                      } />
                       <Route path="/courses/:courseId?" element={<CoursesPage />} />
                       <Route path="/enroll/:courseId" element={
                         <Suspense fallback={<PageSkeleton />}>
@@ -392,6 +408,7 @@ function App() {
                       } />
 
                       <Route path="/about" element={<AboutUs />} />
+                      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                       <Route path="/login" element={<Navigate to="/" replace />} />
                       <Route path="/teacher/login" element={<TeacherLogin />} />
                       <Route path="/staff/login" element={<StaffLogin />} />
@@ -569,10 +586,11 @@ function App() {
                 )}
               </Suspense>
           </AppErrorBoundary>
+          </ThemeProvider>
         </Router>
+        </ConsentProvider>
         </ToastProvider>
       </AuthProvider>
-    </ThemeProvider>
   )
 }
 

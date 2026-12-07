@@ -32,7 +32,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
             {label && (
                 <label
                     htmlFor={inputId}
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-medium text-[#0F172A]"
                 >
                     {label}
                     {required && <span className="text-rose-500 ml-1" aria-hidden="true">*</span>}
@@ -54,15 +54,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
                     aria-invalid={hasError ? 'true' : 'false'}
                     aria-describedby={hasError ? errorId : helperText ? helperId : undefined}
                     className={`
-                        w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors
+                        w-full rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0F172A] transition-colors
                         placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-1
                         disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed
-                        dark:bg-[#0A192F] dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:ring-offset-slate-950
                         ${leftElement ? 'pl-10' : ''}
                         ${rightElement ? 'pr-10' : ''}
                         ${hasError
-                            ? 'border-rose-300 text-rose-900 focus:border-rose-500 focus:ring-rose-500/20 dark:border-rose-700 dark:text-rose-100'
-                            : 'border-slate-300 hover:border-slate-400 focus:border-[#2563EB] focus:ring-[#2563EB]/20 dark:border-slate-700 dark:hover:border-slate-600 dark:focus:border-[#38BDF8] dark:focus:ring-[#38BDF8]/20'
+                            ? 'border-rose-300 text-rose-900 focus:border-rose-500 focus:ring-rose-500/20'
+                            : 'border-slate-200 hover:border-slate-300 focus:border-[#2572AB] focus:ring-[#2572AB]/20'
                         }
                         ${className}
                     `}
@@ -77,11 +76,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
             </div>
 
             {hasError ? (
-                <p id={errorId} className="text-xs text-rose-600 dark:text-rose-400 font-medium" role="alert">
+                <p id={errorId} className="text-xs text-rose-600 font-medium" role="alert">
                     {errorText}
                 </p>
             ) : helperText ? (
-                <p id={helperId} className="text-xs text-slate-500 dark:text-slate-400">
+                <p id={helperId} className="text-xs text-[#64748B]">
                     {helperText}
                 </p>
             ) : null}

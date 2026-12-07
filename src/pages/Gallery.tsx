@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { animate } from 'animejs'
+import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../lib/supabase'
-import Skeleton from '../components/ui/Skeleton'
 import SEOHead from '../components/common/SEOHead'
 
 // Layouts
@@ -106,7 +106,7 @@ export default function Gallery() {
     }, [images, activeCategoryId]);
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors overflow-hidden">
+        <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] overflow-hidden">
             <SEOHead
                 title="Campus Moments & Event Gallery | ICST Chowberia"
                 description="Browse photos of classroom activities, computer lab sessions, annual celebrations, scholarship distribution, and workshops at ICST Chowberia."
@@ -123,64 +123,63 @@ export default function Gallery() {
                 }}
             />
             
-            {/* Dynamic Hero Section */}
-            <div className="relative h-[60vh] min-h-[400px] flex items-center justify-center overflow-hidden bg-slate-900 dark:bg-slate-950">
-                
-                {/* Parallax Background */}
-                <div 
+            {/* Light Editorial Hero Section */}
+            <div className="relative pt-28 pb-14 md:pt-32 md:pb-16 flex items-center justify-center overflow-hidden bg-[#FFFFFF] border-b border-slate-200/90">
+                {/* Subtle Architectural Grid Backdrop */}
+                <div
                     ref={heroBgRef}
                     className="absolute inset-0 pointer-events-none will-change-transform"
+                    aria-hidden="true"
                 >
-                    {images.length > 0 && activeCategoryId === 'all' && (
-                        <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 gap-2 opacity-30 transform scale-110 -rotate-6 blur-[2px]">
-                            {images.slice(0, 24).map(img => (
-                                <div key={img.id} className="aspect-square bg-slate-800 dark:bg-slate-900 rounded-lg overflow-hidden">
-                                    <img
-                                        src={img.cloudinary_url}
-                                        className="w-full h-full object-cover"
-                                        alt={img.title || "ICST Chowberia campus life moment"}
-                                        width={150}
-                                        height={150}
-                                        loading="lazy"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900 dark:from-slate-950 via-slate-900/60 dark:via-slate-950/70 to-transparent"></div>
+                    <div
+                        className="absolute inset-0 opacity-[0.42]"
+                        style={{
+                            backgroundImage:
+                                'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
+                            backgroundSize: '48px 48px',
+                            maskImage: 'radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%)'
+                        }}
+                    />
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+                <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
                     {/* Visual Breadcrumb Navigation */}
-                    <nav aria-label="Breadcrumb" className="mb-4 flex items-center justify-center gap-2 text-xs text-slate-400">
-                        <Link to="/" className="hover:text-blue-400 no-underline transition-colors">Home</Link>
+                    <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-xs text-[#64748B]">
+                        <Link to="/" className="hover:text-[#2572AB] no-underline transition-colors">Home</Link>
                         <span>/</span>
-                        <span className="text-white font-medium">Gallery</span>
+                        <span className="text-[#0F172A] font-medium">Gallery</span>
                     </nav>
 
                     <div ref={heroContentRef} style={{ opacity: 0 }}>
-                        <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight mb-6">
-                            Campus Life & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">Event Gallery</span>
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#EFF6FF] text-[#2572AB] rounded-full text-xs font-medium mb-5 border border-[#BFDBFE]/80">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2572AB]" aria-hidden="true" />
+                            <span>ICST Chowberia · Campus Stories</span>
+                        </div>
+                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#0F172A] tracking-[-0.025em] leading-[1.08] mb-5">
+                            Campus Life &amp; <span className="text-[#2572AB]">Event Gallery</span>
                         </h1>
-                        <p className="text-slate-300 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto">
+                        <p className="text-[#475569] text-base md:text-lg mb-9 max-w-2xl mx-auto leading-relaxed">
                             Immerse yourself in the moments that define our vibrant community. Explore interactive stories, events, and campus life.
                         </p>
                     </div>
 
                     {/* Filter Pills */}
-                    <div className="flex flex-wrap justify-center gap-3">
+                    <div className="flex flex-wrap justify-center gap-2.5">
                         {loading ? (
-                            [1,2,3,4].map(i => <div key={i} className="w-24 h-10 bg-white/10 dark:bg-slate-800/80 animate-pulse rounded-full"></div>)
+                            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#F8FAFC] border border-slate-200/90">
+                                <ThinkingOrb state="working" size={20} theme="light" color="#2572AB" aria-label="Loading gallery categories" />
+                                <span className="text-xs font-medium text-[#64748B]">Loading categories...</span>
+                            </div>
                         ) : (
                             categories.map(category => (
                                 <button
                                     key={category.id}
                                     onClick={() => setActiveCategoryId(category.id)}
-                                    className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 backdrop-blur-md ${
+                                    className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer ${
                                         activeCategoryId === category.id
-                                        ? 'bg-white text-slate-900 dark:bg-indigo-600 dark:text-white shadow-[0_0_20px_rgba(255,255,255,0.3)] dark:shadow-[0_0_20px_rgba(99,102,241,0.4)] scale-105'
-                                        : 'bg-white/10 text-white dark:bg-slate-800/60 dark:text-slate-300 hover:bg-white/20 dark:hover:bg-slate-800 border border-white/10 dark:border-slate-700/80'
+                                        ? 'bg-[#0F172A] text-white shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)]'
+                                        : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB] border border-slate-200/90 hover:border-[#BFDBFE]/80'
                                     }`}
                                 >
                                     {category.name}
@@ -194,15 +193,18 @@ export default function Gallery() {
             {/* Layout Engine */}
             <main className="relative z-20 pb-20">
                 {loading ? (
-                    <div className="w-full max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[1,2,3,4,5,6].map(i => <Skeleton key={i} className="w-full aspect-[4/3] rounded-3xl" />)}
+                    <div className="w-full max-w-7xl mx-auto px-4 py-12">
+                        <div className="bg-[#FFFFFF] rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] p-16 flex flex-col items-center justify-center gap-3">
+                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading gallery photos" />
+                            <p className="text-sm font-medium text-[#64748B]">Loading campus moments...</p>
+                        </div>
                     </div>
                 ) : filteredImages.length === 0 ? (
                     <div className="text-center py-32">
-                        <p className="text-slate-400 dark:text-slate-500 font-medium text-lg">No photos found in this category.</p>
+                        <p className="text-[#64748B] font-medium text-lg">No photos found in this category.</p>
                     </div>
                 ) : (
-                    <div className="animate-in fade-in duration-700">
+                    <div>
                         {/* Render based on layout style */}
                         {(activeCategory?.layout_style === 'curve_road') && <CurveRoadLayout images={filteredImages} />}
                         {(activeCategory?.layout_style === 'collage') && <CollageLayout images={filteredImages} />}

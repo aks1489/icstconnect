@@ -23,9 +23,10 @@ The visual identity of ICST Connect is derived directly from the official **Inst
 To preserve professional educational credibility, reject patterns characteristic of generic AI generation or uncurated templates:
 - ❌ **Card-Everything / Glass-Everything:** Do not wrap every UI element in translucent glass or heavy drop shadows.
 - ❌ **Neon Overload / Cyberpunk Gradients:** Avoid vibrant purple-to-pink or acid green gradients.
-- ❌ **Arbitrary Palette Invasions:** Do not introduce unanchored colors (e.g. arbitrary `indigo-600`, `blue-500`, `violet-700`) outside the verified token system.
-- ❌ **Font Pollution:** Do not introduce `font-inter` or conflicting sans fonts; the entire application is standardized on **Outfit**.
-- ❌ **Meaningless Glows and Floating Blobs:** Decorative animations must communicate functional feedback, state transitions, or hierarchy.
+- **Arbitrary Palette Invasions (Prohibited):** Do not introduce unanchored colors (e.g. `indigo-600`, `blue-500`, `violet-700`, `purple-*`, `pink-*`) outside the ICST Light Editorial token system (`#FFFFFF`, `#F8FAFC`, `#F4F8FD`, `#EFF6FF`, `#0F172A`, `#475569`, `#64748B`, `#2572AB`, `#1E5E91`).
+- **Font Pollution (Prohibited):** Do not introduce `font-inter` or conflicting sans fonts; the entire application is standardized on **Outfit**.
+- **Site-Wide Light Lock (`SITE_THEME_LOCKED_LIGHT = true`):** All routes and portals enforce light editorial mode (`index.html`, `ThemeContext.tsx`, `ThemeToggle.tsx` returning `null`), while preserving `[data-theme="dark"]` CSS variables in `src/index.css` for future experimentation. Avoid `dark:` utility variants on active UI components while light mode is locked.
+- **ThinkingOrb Standard:** Use `ThinkingOrb` from `thinking-orbs` (`OrbSize = 64 | 32 | 20` strictly) in `light` theme with `#2572AB` for loaders instead of spinning CSS rings or pulsing dots.
 
 ---
 
@@ -180,53 +181,40 @@ All primitives in `src/components/ui/` must follow zero-Radix, Tailwind-native, 
 
 ### 5.1 Button (`Button.tsx`)
 ```tsx
-// Variant classes referencing brand tokens:
-primary: 'bg-[#2572AB] hover:bg-[#1E5E91] active:bg-[#184F7B] text-white shadow-sm hover:shadow focus-visible:ring-[#2572AB] dark:bg-[#4C96C2] dark:hover:bg-[#2572AB] dark:text-slate-950 dark:font-semibold'
-secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100'
-outline: 'border border-slate-300 hover:border-[#2572AB] hover:bg-slate-50 text-slate-700 focus-visible:ring-[#2572AB] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800/60 dark:hover:border-[#4C96C2]'
-ghost: 'bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-danger: 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white shadow-sm focus-visible:ring-rose-500 dark:bg-rose-600 dark:hover:bg-rose-500'
+// Variant classes referencing ICST Light Editorial brand tokens:
+primary: 'bg-[#2572AB] hover:bg-[#1E5E91] active:bg-[#184F7B] text-white shadow-sm hover:shadow focus-visible:ring-[#2572AB]'
+secondary: 'bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-slate-200/90 text-[#0F172A]'
+outline: 'border border-slate-200/90 hover:border-[#2572AB] hover:bg-[#EFF6FF]/60 text-[#475569] hover:text-[#2572AB] focus-visible:ring-[#2572AB]'
+ghost: 'bg-transparent hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A]'
+danger: 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white shadow-sm focus-visible:ring-rose-500'
 ```
 
 ### 5.2 GlassCard (`GlassCard.tsx`)
-- Reserved for hero overlays, floating summary panels, and navigation surfaces.
-- Must provide solid fallback for non-backdrop-filter browsers:
-```tsx
-className="relative overflow-hidden rounded-2xl p-6 transition-all duration-300
-  bg-white/90 border border-slate-200/80 shadow-sm
-  supports-[backdrop-filter]:bg-white/70 supports-[backdrop-filter]:backdrop-blur-md
-  dark:bg-slate-900/90 dark:border-slate-800/80
-  dark:supports-[backdrop-filter]:bg-slate-900/60 dark:supports-[backdrop-filter]:backdrop-blur-md
-  motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:border-[#2572AB]/30 dark:hover:border-[#4C96C2]/30"
-```
+- Reserved for hero overlays, floating summary panels, and navigation surfaces:
+  `bg-white/95 border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] supports-[backdrop-filter]:bg-white/85 supports-[backdrop-filter]:backdrop-blur-md hover:border-[#2572AB]/35`
 
 ### 5.3 Input (`Input.tsx`)
-- Standardized border and ring states:
-  - Idle: `border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600`
-  - Focus: `focus:border-[#2572AB] focus:ring-[#2572AB]/20 dark:focus:border-[#4C96C2] dark:focus:ring-[#4C96C2]/20`
-  - Error: `border-rose-400 focus:border-rose-500 focus:ring-rose-500/20 text-rose-900 dark:border-rose-700 dark:text-rose-100`
+- Idle: `bg-[#FFFFFF] border-slate-200/90 hover:border-slate-300 text-[#0F172A]`
+- Focus: `focus:border-[#2572AB] focus:ring-[#2572AB]/20`
+- Error: `border-rose-400 focus:border-rose-500 focus:ring-rose-500/20 text-rose-900`
 
 ### 5.4 Badge (`Badge.tsx`)
 - Standardized variants: `primary`, `success`, `warning`, `danger`, `info`, `neutral`.
-- `primary`: `bg-[#2572AB]/10 text-[#1E5E91] border-[#2572AB]/20 dark:bg-[#4C96C2]/15 dark:text-[#78A5C5] dark:border-[#4C96C2]/30`
+- `primary`: `bg-[#EFF6FF] text-[#1E5E91] border-[#BFDBFE]/80`
 
 ---
 
 ## 6. Layout & Portal Theming Invariants
 
 ### 6.1 Public Website Layout (`NavBar.tsx` & `Footer.tsx`)
-- **Desktop Navbar:** Translucent glass surface (`bg-white/90 dark:bg-slate-950/90 backdrop-blur-md`). Active indicators use `--brand-primary` / `sky-400`.
-- **Mobile Drawer:** Responsive 3x3 grid menu. Active states use brand primary `#2572AB` (not generic indigo).
-- **Theme Toggle:** Positioned consistently on both desktop header and mobile action row.
-- **Footer:** Deep Navy/Slate theme (`bg-slate-950 dark:bg-slate-950 border-t border-slate-800`), providing stable institutional grounding.
+- **Desktop Navbar:** Light editorial glass surface (`bg-white/88 backdrop-blur-md border-b border-slate-200/85`), `#0F172A` active text, `#2572AB` indicators, `#EFF6FF` active pills.
+- **Mobile Drawer:** Responsive menu with `#2572AB` / `#EFF6FF` active pills.
+- **Theme Toggle:** `<ThemeToggle />` returns `null` while `SITE_THEME_LOCKED_LIGHT` is `true` in `src/contexts/ThemeContext.tsx`.
+- **Footer:** Deep Navy institutional canvas (`bg-[#0A192F] text-white border-t border-slate-800/80`).
 
-### 6.2 Internal Portals (`/admin/*`, `/teacher/*`, `/student/*`)
+### 6.2 Internal Portals (`/admin/*`, `/teacher/*`, `/student/*`, `/staff/*`)
 - **Authentication & Index Protection:** All portal layouts must strictly include `noindex, nofollow` via `SEOHead`.
-- **Portal Accent Roles:**
-  - Admin Portal: ICST Brand Navy & Primary (`#2572AB` / `#4C96C2`).
-  - Teacher Portal: Academic Emerald (`emerald-600` / `emerald-400`).
-  - Student Portal: ICST Primary & Learning Cyan (`#2572AB` / `#4C96C2`).
-- **Data Density:** Portals prioritize solid surfaces (`bg-slate-50 dark:bg-slate-950`, cards with `bg-white dark:bg-slate-900`) for maximum legibility and table responsiveness.
+- **Light Editorial Canvas:** All portals use unified light surfaces (`bg-[#F8FAFC]` shells, `bg-[#FFFFFF]` sidebars/cards/tables, `border-slate-200/90`, `#0F172A` headings, `#2572AB` primary actions & `#EFF6FF` active nav states).
 
 ---
 
@@ -242,6 +230,10 @@ className="relative overflow-hidden rounded-2xl p-6 transition-all duration-300
    - Always wrap transforms and animations in `motion-safe:` or ensure `@media (prefers-reduced-motion: reduce)` overrides animation duration to `0.01ms`.
 4. **Zero Cumulative Layout Shift (CLS):**
    - Explicit dimensions (`width`, `height`, or aspect ratio) must be set on all imagery, avatars, and icons.
+   - Viewport-lazy sections must use `LazySection` (`IntersectionObserver` prefetch margin + reserved `minHeightClass` + `OrbSectionLoader` from `thinking-orbs`) and `decoding="async"` on below-the-fold raster images.
+5. **Zero-Request Icon Delivery & Offscreen Pause:**
+   - Static tech/brand icons use bundled minified SVG data URIs (`src/data/techIcons.ts`, split into `tech-icons` chunk) with `warmupTechIcons()` idle decoding and `decoding="sync"` so icon swaps never fire per-render CDN fetches.
+   - Infinite marquee/rAF loops (e.g., `OrbitalLabCarousel`, `CoursesSection`) must pause off-screen via `IntersectionObserver`.
 
 ---
 
@@ -251,8 +243,8 @@ Whenever a new page, feature, or component is added or modified in ICST Connect,
 
 ```markdown
 ### ICST Theme Compliance Gate:
-- [ ] 1. Palette Verification: Are all colors mapped to ICST brand tokens or official semantic colors? Zero rogue `indigo-600` or random hex codes.
-- [ ] 2. Dark Mode Parity: Does the UI look deliberate and legible in both Light and Dark themes?
+- [ ] 1. Palette Verification: All surfaces and accents use ICST Light Editorial tokens (`#FFFFFF`, `#F8FAFC`, `#EFF6FF`, `#0F172A`, `#2572AB`) or official semantic colors — zero `dark:`, `indigo-`, `purple-`, `violet-`, or `pink-`.
+- [ ] 2. Light Mode Standardization: Verify route alignment with `SITE_THEME_LOCKED_LIGHT` and `[data-theme="dark"]` CSS var preservation in `src/index.css`.
 - [ ] 3. Contrast Check: Does all text pass WCAG AA contrast (>= 4.5:1)?
 - [ ] 4. Focus Rings: Are focus rings visible and using the brand cyan/primary ring?
 - [ ] 5. Font Consistency: Is the font strictly Outfit? No `font-inter` or unapproved fonts.

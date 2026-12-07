@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { ThinkingOrb } from 'thinking-orbs'
 import {
     IconReceipt as Receipt,
     IconPrinter as Printer,
@@ -14,7 +15,7 @@ import { payrollService, type StaffPayslip } from '../../services/payrollService
 import PayslipPrintModal from '../../admin/components/PayslipPrintModal'
 import { useToast } from '../../contexts/ToastContext'
 
-export default function MyPayslips() {
+export default function MyPayslips({ embedded = false }: { embedded?: boolean }) {
     const { profile } = useAuth()
     const { showToast } = useToast()
     const [payslips, setPayslips] = useState<StaffPayslip[]>([])
@@ -58,24 +59,27 @@ export default function MyPayslips() {
         }
     }, [payslips])
 
+    const HeadingTag = embedded ? 'h2' : 'h1'
+
     return (
         <div className="space-y-6">
             {/* Top Bar */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h2 className="text-xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <Receipt className="text-indigo-600 dark:text-indigo-400" size={24} />
-                        My Salary & Payslip Vault
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <HeadingTag className="text-2xl font-semibold text-[#0F172A] flex items-center gap-2">
+                        <Receipt className="text-[#2572AB]" size={24} />
+                        My Salary &amp; Payslip Vault
+                    </HeadingTag>
+                    <p className="text-xs text-slate-500 mt-0.5">
                         Official monthly institutional salary disbursals, vouchers, and tax breakdown
                     </p>
                 </div>
 
                 <button
                     onClick={loadMyPayslips}
-                    className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-2.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-slate-600 hover:bg-slate-100/80 hover:text-[#0F172A] transition-colors cursor-pointer"
                     title="Refresh Payslips"
+                    aria-label="Refresh Payslips"
                 >
                     <Refresh size={18} />
                 </button>
@@ -83,46 +87,46 @@ export default function MyPayslips() {
 
             {/* Summary Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                         <span>Total Disbursed (To Date)</span>
-                        <BuildingBank size={18} className="text-emerald-500" />
+                        <BuildingBank size={18} className="text-emerald-600" />
                     </div>
-                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                    <p className="text-2xl font-semibold text-emerald-600">
                         ₹{stats.totalReceived.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-slate-400">Across verified payroll periods</p>
+                    <p className="text-[11px] text-slate-500">Across verified payroll periods</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                         <span>Latest Disbursed Salary</span>
-                        <Receipt size={18} className="text-indigo-500" />
+                        <Receipt size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400">
+                    <p className="text-2xl font-semibold text-[#2572AB]">
                         {stats.latestNet ? `₹${stats.latestNet.toLocaleString()}` : '—'}
                     </p>
-                    <p className="text-[11px] text-slate-400">Period: {stats.latestPeriod}</p>
+                    <p className="text-[11px] text-slate-500">Period: {stats.latestPeriod}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                         <span>Payslips on File</span>
-                        <FileText size={18} className="text-purple-500" />
+                        <FileText size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-2xl font-black text-purple-600 dark:text-purple-400">
+                    <p className="text-2xl font-semibold text-[#0F172A]">
                         {stats.count}
                     </p>
-                    <p className="text-[11px] text-slate-400">Institutional vouchers issued</p>
+                    <p className="text-[11px] text-slate-500">Institutional vouchers issued</p>
                 </div>
             </div>
 
             {/* Payslip History Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr className="border-b border-slate-200/90 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                                 <th className="p-4">Pay Period</th>
                                 <th className="p-4">Voucher No</th>
                                 <th className="p-4">Basic Pay</th>
@@ -133,12 +137,12 @@ export default function MyPayslips() {
                                 <th className="p-4 text-right">Download / Print</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                        <tbody className="divide-y divide-slate-100 text-xs">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={8} className="p-8 text-center text-slate-400">
-                                        <div className="flex items-center justify-center gap-2">
-                                            <div className="w-5 h-5 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                                    <td colSpan={8} className="p-8 text-center text-slate-500">
+                                        <div className="flex items-center justify-center gap-2.5">
+                                            <ThinkingOrb state="working" size={20} theme="light" color="#2572AB" aria-label="Loading payslips" />
                                             <span>Loading your personal payslips...</span>
                                         </div>
                                     </td>
@@ -146,12 +150,12 @@ export default function MyPayslips() {
                             ) : payslips.length === 0 ? (
                                 <tr>
                                     <td colSpan={8} className="p-12 text-center">
-                                        <Receipt size={40} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
-                                        <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                                        <Receipt size={40} className="mx-auto text-slate-300 mb-3" />
+                                        <p className="text-sm font-semibold text-[#0F172A]">
                                             No payslips issued yet
                                         </p>
-                                        <p className="text-xs text-slate-400 mt-1">
-                                            Once accounts/admin disburse or issue your monthly payslips, they will appear here.
+                                        <p className="text-xs text-slate-500 mt-1">
+                                            Once accounts or admin disburse your monthly payslips, they will appear here.
                                         </p>
                                     </td>
                                 </tr>
@@ -160,45 +164,45 @@ export default function MyPayslips() {
                                     const monthLabel = payrollService.getMonthName(slip.pay_period_month)
 
                                     return (
-                                        <tr key={slip.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <tr key={slip.id} className="hover:bg-[#F8FAFC] transition-colors">
                                             {/* Period */}
-                                            <td className="p-4 font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                                <Calendar size={15} className="text-indigo-500" />
+                                            <td className="p-4 font-semibold text-[#0F172A] flex items-center gap-2">
+                                                <Calendar size={15} className="text-[#2572AB]" />
                                                 <span>{monthLabel} {slip.pay_period_year}</span>
                                             </td>
 
                                             {/* Voucher No */}
-                                            <td className="p-4 font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                                            <td className="p-4 font-mono font-semibold text-[#2572AB]">
                                                 {slip.voucher_no}
                                             </td>
 
                                             {/* Basic */}
-                                            <td className="p-4 font-mono text-slate-700 dark:text-slate-300">
+                                            <td className="p-4 font-mono text-slate-700">
                                                 ₹{(slip.basic_salary || 0).toLocaleString()}
                                             </td>
 
                                             {/* Allowances */}
-                                            <td className="p-4 font-mono text-emerald-600 dark:text-emerald-400">
+                                            <td className="p-4 font-mono text-emerald-600">
                                                 +₹{(slip.allowances || 0).toLocaleString()}
                                             </td>
 
                                             {/* Deductions */}
-                                            <td className="p-4 font-mono text-red-600 dark:text-red-400">
+                                            <td className="p-4 font-mono text-rose-600">
                                                 -₹{(slip.deductions || 0).toLocaleString()}
                                             </td>
 
                                             {/* Net Salary */}
-                                            <td className="p-4 font-mono font-black text-slate-900 dark:text-white text-sm">
+                                            <td className="p-4 font-mono font-semibold text-[#0F172A] text-sm">
                                                 ₹{(slip.net_salary || 0).toLocaleString()}
                                             </td>
 
                                             {/* Status */}
                                             <td className="p-4">
-                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${slip.status === 'paid'
-                                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${slip.status === 'paid'
+                                                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                                     : slip.status === 'approved'
-                                                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                                                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                                                        ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/80'
+                                                        : 'bg-amber-50 text-amber-700 border-amber-200'
                                                     }`}>
                                                     {slip.status === 'paid' && <Check size={12} />}
                                                     {slip.status === 'pending' && <Clock size={12} />}
@@ -210,7 +214,7 @@ export default function MyPayslips() {
                                             <td className="p-4 text-right">
                                                 <button
                                                     onClick={() => setSelectedPayslip(slip)}
-                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 font-bold text-xs transition-colors cursor-pointer"
+                                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] text-[#2572AB] hover:bg-[#2572AB] hover:text-white font-semibold text-xs transition-colors cursor-pointer"
                                                 >
                                                     <Printer size={14} />
                                                     <span>View Payslip</span>

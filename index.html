@@ -6,18 +6,11 @@
   <script>
     (function() {
       try {
-        var saved = localStorage.getItem('icst_theme_preference');
-        var isDark = saved === 'dark' || ((!saved || saved === 'system') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         var root = document.documentElement;
-        if (isDark) {
-          root.classList.add('dark');
-          root.classList.remove('light');
-          root.setAttribute('data-theme', 'dark');
-        } else {
-          root.classList.add('light');
-          root.classList.remove('dark');
-          root.setAttribute('data-theme', 'light');
-        }
+        // Site-wide Light Mode active (aligned with Home Editorial design)
+        root.classList.add('light');
+        root.classList.remove('dark');
+        root.setAttribute('data-theme', 'light');
       } catch (e) {}
     })();
   </script>
@@ -29,7 +22,7 @@
     content="ICST Connect - The official student portal for ICST Chowberia. Access courses, notifications, gallery, and online tests." />
   <meta name="keywords" content="ICST, Chowberia, Student Portal, Education, Online Tests, Courses" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"

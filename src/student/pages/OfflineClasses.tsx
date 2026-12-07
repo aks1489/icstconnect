@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { IconCalendar as Calendar } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../contexts/AuthContext'
 
@@ -71,15 +72,18 @@ export default function OfflineClasses() {
     if (loading) {
         return (
             <div className="space-y-6">
-                <div className="h-8 w-48 bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse" />
+                <div className="flex items-center gap-3">
+                    <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading offline classes" />
+                    <div className="h-7 w-44 bg-slate-100 rounded-lg border border-slate-200/70" />
+                </div>
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {[1, 2, 3].map(i => (
-                        <div key={i} className="h-48 bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 flex flex-col justify-between animate-pulse">
+                        <div key={i} className="h-48 bg-[#FFFFFF] rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between">
                             <div className="space-y-3">
-                                <div className="h-5 w-24 bg-slate-200 dark:bg-slate-800 rounded" />
-                                <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-800 rounded" />
+                                <div className="h-5 w-24 bg-slate-100 rounded" />
+                                <div className="h-6 w-3/4 bg-slate-100 rounded" />
                             </div>
-                            <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-800 rounded" />
+                            <div className="h-4 w-1/2 bg-slate-100 rounded" />
                         </div>
                     ))}
                 </div>
@@ -89,36 +93,36 @@ export default function OfflineClasses() {
 
     return (
         <div>
-            <h2 className="text-2xl font-bold mb-6">Offline Classes</h2>
+            <h1 className="text-2xl font-semibold text-[#0F172A] mb-6">Offline Classes</h1>
 
             {classes.length === 0 ? (
-                <div className="bg-white p-6 rounded-lg shadow text-center text-gray-500">
+                <div className="bg-[#FFFFFF] p-8 rounded-2xl border border-slate-200/90 shadow-xs text-center text-slate-500 text-sm">
                     No classes scheduled yet.
                 </div>
             ) : (
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     {classes.map((session) => (
-                        <div key={session.id} className="bg-white rounded-lg shadow overflow-hidden border border-gray-100 hover:shadow-md transition-shadow">
-                            <div className={`p-4 ${(session.course.color || '').split(' ')[1] || 'bg-gray-50'}`}>
-                                <div className="flex items-center justify-between">
-                                    <span className={`text-sm font-medium px-2 py-1 rounded-full bg-white/50`}>
+                        <div key={session.id} className="bg-[#FFFFFF] rounded-2xl shadow-xs overflow-hidden border border-slate-200/90 hover:border-[#BFDBFE] transition-colors">
+                            <div className="p-4 bg-[#F8FAFC] border-b border-slate-200/90">
+                                <div className="flex items-center justify-between gap-2">
+                                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80">
                                         {session.course.title}
                                     </span>
-                                    <span className={`text-xs font-semibold px-2 py-1 rounded-full ${session.status === 'completed' ? 'bg-green-100 text-green-800' :
-                                        session.status === 'cancelled' ? 'bg-red-100 text-red-800' :
-                                            'bg-blue-100 text-blue-800'
+                                    <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${session.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                        session.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' :
+                                            'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/80'
                                         }`}>
                                         {session.status.charAt(0).toUpperCase() + session.status.slice(1)}
                                     </span>
                                 </div>
-                                <h3 className="mt-2 text-lg font-semibold text-gray-900">{session.title}</h3>
-                                <div className="mt-1 flex items-center text-sm text-gray-600">
-                                    <Calendar className="mr-2" size={16} />
+                                <h2 className="mt-2.5 text-lg font-semibold text-[#0F172A]">{session.title}</h2>
+                                <div className="mt-1 flex items-center text-sm text-slate-600">
+                                    <Calendar className="mr-2 text-[#2572AB]" size={16} />
                                     {new Date(session.date).toLocaleDateString()}
                                 </div>
                             </div>
                             <div className="p-4">
-                                <p className="text-gray-600 text-sm line-clamp-3">
+                                <p className="text-slate-600 text-sm line-clamp-3">
                                     {session.content || 'No content description available.'}
                                 </p>
                             </div>

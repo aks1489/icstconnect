@@ -81,29 +81,29 @@ const AboutUs: React.FC = () => {
         }}
       />
 
-      <div className="pt-24 pb-16 min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="pt-24 pb-16 min-h-screen bg-[#F8FAFC] text-[#0F172A]">
         {/* Breadcrumb Navigation */}
         <div className="container mx-auto px-4 md:px-6 mb-6">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <Link to="/" className="hover:text-indigo-600 dark:hover:text-indigo-400 no-underline transition-colors">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#64748B]">
+            <Link to="/" className="hover:text-[#2572AB] no-underline transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-slate-800 dark:text-slate-200 font-medium">About Us</span>
+            <span className="text-[#0F172A] font-medium">About Us</span>
           </nav>
         </div>
 
         {/* Header Section */}
         <div className="container mx-auto px-4 md:px-6 mb-16">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider mb-4 border border-blue-200 dark:border-blue-800">
-              <School size={16} />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] text-[#2572AB] text-xs font-medium mb-4 border border-[#BFDBFE]/80">
+              <School size={16} aria-hidden="true" />
               <span>Institutional Excellence Since Inception</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-semibold text-[#0F172A] mb-6 tracking-[-0.025em]">
               About ICST Chowberia
             </h1>
-            <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-[#475569] leading-relaxed max-w-3xl mx-auto">
               Institute of Computer Science and Technology (ICST) - Chowberia is committed to empowering students with premier computer education, modern engineering tools, and career-defining technical skills.
             </p>
           </div>
@@ -113,23 +113,23 @@ const AboutUs: React.FC = () => {
         <div className="container mx-auto px-4 md:px-6 mb-20">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1">
-              <div className="bg-white dark:bg-slate-900 p-8 md:p-10 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-6">
+              <div className="bg-[#FFFFFF] p-8 md:p-10 rounded-3xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 space-y-6">
                 <div>
-                  <div className="w-12 h-12 bg-blue-100 dark:bg-blue-950/60 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
-                    <Target size={24} />
+                  <div className="w-12 h-12 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center text-[#2572AB] mb-4">
+                    <Target size={24} aria-hidden="true" />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Our Mission</h2>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm md:text-base">
+                  <h2 className="text-2xl font-semibold text-[#0F172A] mb-2 tracking-tight">Our Mission</h2>
+                  <p className="text-[#475569] leading-relaxed text-sm md:text-base">
                     To make quality, industry-aligned computer education universally accessible to every aspiring student in Chowberia and neighboring districts. We eliminate digital skill gaps through hands-on practice, personalized mentoring, and ethical professional guidance.
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div className="w-12 h-12 bg-purple-100 dark:bg-purple-950/60 rounded-2xl flex items-center justify-center text-purple-600 dark:text-purple-400 mb-4">
-                    <Award size={24} />
+                <div className="pt-4 border-t border-slate-200/80">
+                  <div className="w-12 h-12 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center text-[#2572AB] mb-4">
+                    <Award size={24} aria-hidden="true" />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Our Vision</h2>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-sm md:text-base">
+                  <h2 className="text-2xl font-semibold text-[#0F172A] mb-2 tracking-tight">Our Vision</h2>
+                  <p className="text-[#475569] leading-relaxed text-sm md:text-base">
                     To stand as the regional benchmark in technical education, celebrated for producing confident problem solvers, certified software specialists, and digitally literate young innovators ready for global opportunities.
                   </p>
                 </div>
@@ -139,46 +139,46 @@ const AboutUs: React.FC = () => {
             {/* Curated Lab & Campus Imagery (Zero CLS & Explicit Dimensions) */}
             <div className="order-1 md:order-2 grid grid-cols-2 gap-4">
               <div className="space-y-4 translate-y-6">
-                <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 aspect-[4/3]">
+                <div className="overflow-hidden rounded-2xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 bg-[#FFFFFF] aspect-[4/3]">
                   <img
                     src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                     alt="ICST Chowberia classroom seminar and student computer training"
                     width={400}
                     height={300}
                     loading="lazy"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   />
                 </div>
-                <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 aspect-[4/3]">
+                <div className="overflow-hidden rounded-2xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 bg-[#FFFFFF] aspect-[4/3]">
                   <img
                     src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                     alt="Interactive laboratory coding discussion and software development"
                     width={400}
                     height={300}
                     loading="lazy"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   />
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 aspect-[4/3]">
+                <div className="overflow-hidden rounded-2xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 bg-[#FFFFFF] aspect-[4/3]">
                   <img
                     src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                     alt="Students collaborating on programming projects and technical assignments"
                     width={400}
                     height={300}
                     loading="lazy"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   />
                 </div>
-                <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 aspect-[4/3]">
+                <div className="overflow-hidden rounded-2xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] border border-slate-200/90 bg-[#FFFFFF] aspect-[4/3]">
                   <img
                     src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                     alt="Instructor assisting students during hands-on IT practical session"
                     width={400}
                     height={300}
                     loading="lazy"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   />
                 </div>
               </div>
@@ -189,10 +189,10 @@ const AboutUs: React.FC = () => {
         {/* E-E-A-T: Faculty & Institutional Credibility */}
         <div className="container mx-auto px-4 md:px-6 mb-20">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-              Institutional Leadership & Faculty
+            <h2 className="text-3xl md:text-4xl font-semibold text-[#0F172A] mb-3 tracking-[-0.025em]">
+              Institutional Leadership &amp; Faculty
             </h2>
-            <p className="text-slate-600 dark:text-slate-400">
+            <p className="text-[#475569]">
               Our instructional programs are directed by experienced educators dedicated to student progress and career outcomes.
             </p>
           </div>
@@ -201,18 +201,18 @@ const AboutUs: React.FC = () => {
             {facultyMembers.map((fac, idx) => (
               <div
                 key={idx}
-                className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="p-8 rounded-3xl bg-[#FFFFFF] border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:border-[#2572AB]/40 transition-[border-color,box-shadow] duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/60 rounded-2xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 mb-4">
-                    <Certificate size={24} />
+                  <div className="w-12 h-12 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center text-[#2572AB] mb-4">
+                    <Certificate size={24} aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{fac.name}</h3>
-                  <div className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">{fac.role}</div>
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3 italic">
+                  <h3 className="text-xl font-semibold text-[#0F172A] mb-1">{fac.name}</h3>
+                  <div className="text-xs font-semibold text-[#2572AB] mb-3">{fac.role}</div>
+                  <div className="text-xs font-medium text-[#64748B] mb-3 italic">
                     {fac.credentials}
                   </div>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{fac.desc}</p>
+                  <p className="text-[#475569] text-sm leading-relaxed">{fac.desc}</p>
                 </div>
               </div>
             ))}
@@ -220,13 +220,13 @@ const AboutUs: React.FC = () => {
         </div>
 
         {/* Why Choose ICST */}
-        <div className="bg-white dark:bg-slate-900/60 py-20 mb-20 border-y border-slate-200 dark:border-slate-800">
+        <div className="bg-[#FFFFFF] py-20 mb-20 border-y border-slate-200/90">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-[#0F172A] mb-4 tracking-[-0.025em]">
                 Why Students Trust ICST
               </h2>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-[#475569]">
                 A structured, outcome-driven learning framework designed for modern technological proficiency.
               </p>
             </div>
@@ -254,13 +254,13 @@ const AboutUs: React.FC = () => {
               ].map((feature, index) => (
                 <div
                   key={index}
-                  className="p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 hover:shadow-md transition-shadow"
+                  className="p-8 rounded-3xl bg-[#F8FAFC] border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:bg-[#FFFFFF] hover:border-[#2572AB]/40 transition-[background-color,border-color,box-shadow] duration-200"
                 >
-                  <div className="w-12 h-12 bg-slate-900 dark:bg-indigo-600 rounded-2xl flex items-center justify-center text-white mb-6">
-                    <feature.Icon size={24} />
+                  <div className="w-12 h-12 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center text-[#2572AB] mb-6">
+                    <feature.Icon size={24} aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{feature.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-semibold text-[#0F172A] mb-3">{feature.title}</h3>
+                  <p className="text-[#475569] text-sm leading-relaxed">{feature.description}</p>
                 </div>
               ))}
             </div>
@@ -270,10 +270,10 @@ const AboutUs: React.FC = () => {
         {/* FAQ Section with JSON-LD Sync */}
         <div className="container mx-auto px-4 md:px-6 mb-20 max-w-4xl">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+            <h2 className="text-3xl md:text-4xl font-semibold text-[#0F172A] mb-3 tracking-[-0.025em]">
               Frequently Asked Questions
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm md:text-base">
+            <p className="text-[#475569] text-sm md:text-base">
               Common questions from prospective students and parents about admissions, courses, and certifications.
             </p>
           </div>
@@ -282,21 +282,22 @@ const AboutUs: React.FC = () => {
             {faqData.map((item, index) => (
               <div
                 key={index}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+                className="rounded-2xl border border-slate-200/90 bg-[#FFFFFF] shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full p-5 text-left font-bold text-slate-900 dark:text-white flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                  className="w-full p-5 text-left font-semibold text-[#0F172A] flex items-center justify-between gap-4 cursor-pointer hover:bg-[#F8FAFC] transition-colors"
                 >
                   <span className="text-base">{item.q}</span>
                   <ChevronDown
                     size={20}
-                    className={`shrink-0 transition-transform duration-200 ${openFaq === index ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}`}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-transform duration-200 ${openFaq === index ? 'rotate-180 text-[#2572AB]' : 'text-slate-400'}`}
                   />
                 </button>
                 {openFaq === index && (
-                  <div className="px-5 pb-5 pt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  <div className="px-5 pb-5 pt-2 text-sm text-[#475569] leading-relaxed border-t border-slate-100">
                     {item.a}
                   </div>
                 )}
@@ -307,42 +308,45 @@ const AboutUs: React.FC = () => {
 
         {/* Contact & Admission CTA */}
         <div className="container mx-auto px-4 md:px-6">
-          <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-8 md:p-14 text-center text-white relative overflow-hidden shadow-2xl">
-            <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
+          <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-8 md:p-14 text-center text-[#0F172A] shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)]">
+            <div className="max-w-2xl mx-auto space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 text-xs font-medium">
+                <span>Admissions Open</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-[#0F172A]">
                 Start Your Tech Career at ICST
               </h2>
-              <p className="text-slate-300 text-base md:text-lg leading-relaxed">
+              <p className="text-[#475569] text-base md:text-lg leading-relaxed">
                 Admissions are open for new academic batches. Visit our campus in Chowberia or apply online to reserve your seat today.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-300 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#475569] pt-2">
                 <div className="flex items-center gap-2">
-                  <MapPin size={18} className="text-indigo-400" />
+                  <MapPin size={18} className="text-[#2572AB]" aria-hidden="true" />
                   <span>Chowberia, West Bengal, 743290</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone size={18} className="text-indigo-400" />
-                  <a href="tel:+918158031706" className="text-slate-300 hover:text-white no-underline">
+                  <Phone size={18} className="text-[#2572AB]" aria-hidden="true" />
+                  <a href="tel:+918158031706" className="text-[#475569] hover:text-[#2572AB] transition-colors no-underline tabular-nums">
                     +91 8158031706
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail size={18} className="text-indigo-400" />
-                  <a href="mailto:icstconnect@gmail.com" className="text-slate-300 hover:text-white no-underline">
-                    icstconnect@gmail.com
+                  <Mail size={18} className="text-[#2572AB]" aria-hidden="true" />
+                  <a href="mailto:info@icstconnect.in" className="text-[#475569] hover:text-[#2572AB] transition-colors no-underline">
+                    info@icstconnect.in
                   </a>
                 </div>
               </div>
               <div className="pt-4 flex flex-wrap justify-center gap-4">
                 <Link
                   to="/courses"
-                  className="px-8 py-3.5 rounded-xl bg-white text-slate-900 font-bold hover:bg-slate-100 transition-all shadow-md no-underline"
+                  className="px-8 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 no-underline"
                 >
                   Explore Course Catalog
                 </Link>
                 <Link
                   to="/connect"
-                  className="px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-md no-underline"
+                  className="px-8 py-3.5 rounded-xl bg-[#F4F8FD] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#2572AB] border border-slate-200/90 hover:border-[#BFDBFE]/80 font-semibold transition-[color,background-color,border-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 no-underline"
                 >
                   Connect With Admissions
                 </Link>

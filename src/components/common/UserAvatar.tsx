@@ -76,11 +76,10 @@ export default function UserAvatar({
             <div
                 className={`
                     ${sizeClass} ${shapeClass} overflow-hidden
-                    bg-gradient-to-tr from-indigo-100 via-indigo-50 to-violet-100
-                    dark:from-slate-800 dark:via-indigo-950/40 dark:to-slate-800
-                    border-2 border-white dark:border-slate-800 shadow-sm
-                    flex items-center justify-center transition-all duration-300
-                    ${onClick ? 'group-hover:ring-4 group-hover:ring-indigo-500/20 group-hover:border-indigo-400 group-hover:scale-[1.02]' : ''}
+                    bg-[#EFF6FF]
+                    border-2 border-[#FFFFFF] shadow-sm
+                    flex items-center justify-center transition-[transform,border-color,box-shadow] duration-300
+                    ${onClick ? 'group-hover:ring-4 group-hover:ring-[#2572AB]/20 group-hover:border-[#2572AB] group-hover:scale-[1.02]' : ''}
                 `}
             >
                 {!hasError && imageSrc ? (
@@ -92,7 +91,7 @@ export default function UserAvatar({
                         loading="lazy"
                     />
                 ) : (
-                    <span className="font-extrabold text-indigo-700 dark:text-indigo-300 tracking-wider">
+                    <span className="font-semibold text-[#2572AB] tracking-wider">
                         {firstChar}
                     </span>
                 )}
@@ -102,7 +101,7 @@ export default function UserAvatar({
             {editable && (
                 <div
                     className={`
-                        absolute inset-0 ${shapeClass} bg-black/40 text-white
+                        absolute inset-0 ${shapeClass} bg-[#0F172A]/45 text-white
                         opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center
                     `}
                     title="Change Avatar"
@@ -116,7 +115,7 @@ export default function UserAvatar({
                 <span
                     className={`
                         absolute bottom-0 right-0 ${badgeSize} rounded-full ${statusColor}
-                        ring-2 ring-white dark:ring-slate-900 shadow-xs
+                        ring-2 ring-[#FFFFFF] shadow-xs
                     `}
                 />
             )}

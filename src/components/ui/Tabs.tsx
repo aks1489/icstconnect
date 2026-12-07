@@ -40,7 +40,7 @@ export const TabsList: React.FC<TabsListProps> = ({ children, className = '', ..
     return (
         <div
             role="tablist"
-            className={`inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-[#0A192F] border border-slate-200/80 dark:border-slate-800 ${className}`}
+            className={`inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200/80 ${className}`}
             {...props}
         >
             {children}
@@ -77,12 +77,12 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
             tabIndex={isActive ? 0 : -1}
             onClick={() => context.onTabChange(value)}
             className={`
-                inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 select-none
+                inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-[background-color,color,box-shadow] duration-150 select-none cursor-pointer
                 ${isActive
-                    ? 'bg-white text-slate-900 shadow-xs dark:bg-[#0F2440] dark:text-white dark:shadow-md'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    ? 'bg-[#FFFFFF] text-[#0F172A] shadow-xs'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }
-                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:focus-visible:ring-[#38BDF8]
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2572AB]
                 ${className}
             `}
             {...props}

@@ -9,12 +9,12 @@ export default function AdminCalendar() {
         <div className="space-y-6">
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Class Calendar</h1>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1">Manage schedules and view upcoming classes.</p>
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Class Calendar</h1>
+                    <p className="text-[#475569] mt-1">Manage schedules and view upcoming classes.</p>
                 </div>
                 <button
                     onClick={() => navigate('/admin/schedule')}
-                    className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-600/20"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] text-white text-sm font-medium rounded-xl hover:bg-[#2572AB] transition-colors cursor-pointer"
                 >
                     <CalendarPlus size={18} />
                     Schedule Class

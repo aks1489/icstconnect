@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { IconBook as Book, IconPlus as Plus, IconGripVertical as GripVertical, IconPencil as Pencil, IconTrash as Trash2, IconX as X, IconArrowLeft as ArrowLeft } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
@@ -358,20 +359,25 @@ export default function CourseStructureEditor() {
         setIsTopicModalOpen(true)
     }
 
-    if (loading) return <div className="p-8 text-center text-slate-500">Loading structure...</div>
+    if (loading) return (
+        <div className="max-w-5xl mx-auto p-12 flex flex-col items-center justify-center gap-3 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl">
+            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+            <p className="text-sm font-medium text-[#475569]">Loading course structure...</p>
+        </div>
+    )
 
     return (
         <div className="max-w-5xl mx-auto p-6 md:pb-20">
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <Link to="/admin/courses" className="text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-2 mb-2 transition-colors">
+                    <Link to="/admin/courses" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
                         <ArrowLeft size={16} />
                         Back to Courses
                     </Link>
-                    <h1 className="text-2xl font-bold text-slate-800 dark:text-white">
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">
                         {courseName ? `${courseName} - Structure` : 'Course Structure'}
                     </h1>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Drag and drop modules and topics to reorder</p>
+                    <p className="text-[#475569] text-sm mt-1">Drag and drop modules and topics to reorder</p>
                 </div>
             </div>
 
@@ -384,19 +390,19 @@ export default function CourseStructureEditor() {
                             className="space-y-6"
                         >
                             {modules.length === 0 ? (
-                                <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 transition-colors">
-                                    <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400 dark:text-slate-500">
+                                <div className="text-center py-16 bg-[#FFFFFF] rounded-2xl border border-dashed border-slate-200/90">
+                                    <div className="w-16 h-16 bg-[#F8FAFC] border border-slate-200/90 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
                                         <Book className="text-2xl" size={32} />
                                     </div>
-                                    <h3 className="text-lg font-medium text-slate-800 dark:text-white mb-2">Structure is empty</h3>
-                                    <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-sm mx-auto">Start by creating your first module to organize topics.</p>
+                                    <h3 className="text-lg font-semibold text-[#0F172A] mb-2">Structure is empty</h3>
+                                    <p className="text-[#475569] mb-6 max-w-sm mx-auto">Start by creating your first module to organize topics.</p>
                                     <button
                                         onClick={() => {
                                             setEditingModule(null)
                                             setPendingTopics([''])
                                             setShowModuleModal(true)
                                         }}
-                                        className="text-indigo-600 dark:text-indigo-400 font-bold hover:text-indigo-700 dark:hover:text-indigo-300"
+                                        className="text-[#2572AB] font-semibold hover:text-[#1E5E91] transition-colors cursor-pointer"
                                     >
                                         Create First Module &rarr;
                                     </button>
@@ -408,32 +414,32 @@ export default function CourseStructureEditor() {
                                             <div
                                                 ref={provided.innerRef}
                                                 {...provided.draggableProps}
-                                                className={`bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all ${snapshot.isDragging ? 'shadow-2xl ring-2 ring-indigo-500 rotate-1 z-50' : 'shadow-sm hover:shadow-md'}`}
+                                                className={`bg-[#FFFFFF] rounded-2xl border border-slate-200/90 overflow-hidden transition-[border-color,box-shadow] duration-200 ${snapshot.isDragging ? 'shadow-2xl ring-2 ring-[#2572AB] rotate-1 z-50' : 'shadow-sm hover:shadow-md'}`}
                                             >
-                                                <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+                                                <div className="p-4 bg-[#F8FAFC] border-b border-slate-200/90 flex items-center justify-between gap-4">
                                                     <div className="flex items-center gap-3 flex-1">
                                                         <div
                                                             {...provided.dragHandleProps}
-                                                            className="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 cursor-grab active:cursor-grabbing hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-200 dark:hover:border-indigo-700 transition-colors"
+                                                            className="w-8 h-8 rounded-lg bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center text-slate-400 cursor-grab active:cursor-grabbing hover:text-[#2572AB] hover:border-[#BFDBFE]/90 transition-colors"
                                                         >
                                                             <GripVertical size={18} />
                                                         </div>
                                                         <div>
-                                                            <h3 className="font-semibold text-slate-800 dark:text-white">{module.title}</h3>
-                                                            {module.description && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{module.description}</p>}
+                                                            <h3 className="font-semibold text-[#0F172A]">{module.title}</h3>
+                                                            {module.description && <p className="text-xs text-[#475569] mt-0.5">{module.description}</p>}
                                                         </div>
                                                     </div>
                                                     <div className="flex items-center gap-2">
                                                         <button
                                                             onClick={() => initiateEditModule(module)}
-                                                            className="w-8 h-8 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center justify-center"
+                                                            className="w-8 h-8 rounded-lg text-slate-400 hover:text-[#2572AB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-center cursor-pointer"
                                                             title="Edit Module"
                                                         >
                                                             <Pencil size={16} />
                                                         </button>
                                                         <button
                                                             onClick={() => setItemToDelete({ type: 'module', id: module.id, name: module.title })}
-                                                            className="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-white dark:hover:bg-slate-800 transition-all flex items-center justify-center"
+                                                            className="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors flex items-center justify-center cursor-pointer"
                                                             title="Delete Module"
                                                         >
                                                             <Trash2 size={16} />
@@ -448,7 +454,7 @@ export default function CourseStructureEditor() {
                                                             <div
                                                                 ref={provided.innerRef}
                                                                 {...provided.droppableProps}
-                                                                className={`space-y-2 pl-11 min-h-[10px] ${snapshot.isDraggingOver ? 'bg-indigo-50/50 dark:bg-indigo-950/40 rounded-lg transition-colors ring-2 ring-indigo-100 dark:ring-indigo-900 ring-dashed' : ''}`}
+                                                                className={`space-y-2 pl-11 min-h-[10px] ${snapshot.isDraggingOver ? 'bg-[#EFF6FF]/60 rounded-lg transition-colors ring-2 ring-[#BFDBFE] ring-dashed' : ''}`}
                                                             >
                                                                 {module.topics && module.topics.length > 0 ? (
                                                                     module.topics.map((topic, tIndex) => (
@@ -458,24 +464,24 @@ export default function CourseStructureEditor() {
                                                                                     ref={provided.innerRef}
                                                                                     {...provided.draggableProps}
                                                                                     {...provided.dragHandleProps}
-                                                                                    className={`flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-700/80 hover:border-indigo-200 dark:hover:border-indigo-600 hover:bg-indigo-50/30 dark:hover:bg-indigo-950/30 transition-all group ${snapshot.isDragging ? 'shadow-lg ring-2 ring-indigo-500 bg-white dark:bg-slate-800 z-50' : ''}`}
+                                                                                    className={`flex items-center justify-between p-3 bg-[#F8FAFC] rounded-xl border border-dashed border-slate-200/90 hover:border-[#BFDBFE] hover:bg-[#EFF6FF]/50 transition-colors group ${snapshot.isDragging ? 'shadow-lg ring-2 ring-[#2572AB] bg-[#FFFFFF] z-50' : ''}`}
                                                                                 >
                                                                                     <div className="flex items-center gap-3">
-                                                                                        <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-medium cursor-grab active:cursor-grabbing ${snapshot.isDragging ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>
+                                                                                        <div className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-medium tabular-nums cursor-grab active:cursor-grabbing ${snapshot.isDragging ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90' : 'bg-[#FFFFFF] border-slate-200/90 text-[#475569]'}`}>
                                                                                             {snapshot.isDragging ? <GripVertical size={14} /> : (tIndex + 1)}
                                                                                         </div>
-                                                                                        <span className="text-sm font-medium text-slate-600 dark:text-slate-300 group-hover:text-indigo-700 dark:group-hover:text-indigo-400">{topic.title}</span>
+                                                                                        <span className="text-sm font-medium text-[#0F172A] group-hover:text-[#2572AB] transition-colors">{topic.title}</span>
                                                                                     </div>
                                                                                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                                                                                         <button
                                                                                             onClick={() => initiateEditTopic(module.id, topic)}
-                                                                                            className="p-1.5 rounded text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400"
+                                                                                            className="p-1.5 rounded text-slate-400 hover:text-[#2572AB] cursor-pointer"
                                                                                         >
                                                                                             <Pencil size={14} />
                                                                                         </button>
                                                                                         <button
                                                                                             onClick={() => setItemToDelete({ type: 'topic', id: topic.id, name: topic.title })}
-                                                                                            className="p-1.5 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400"
+                                                                                            className="p-1.5 rounded text-slate-400 hover:text-rose-600 cursor-pointer"
                                                                                         >
                                                                                             <X size={14} />
                                                                                         </button>
@@ -485,7 +491,7 @@ export default function CourseStructureEditor() {
                                                                         </Draggable>
                                                                     ))
                                                                 ) : (
-                                                                    <div className="text-sm text-slate-400 dark:text-slate-500 italic py-2">No topics yet. Drag one here or add new.</div>
+                                                                    <div className="text-sm text-slate-500 py-2">No topics yet. Drag one here or add new.</div>
                                                                 )}
                                                                 {provided.placeholder}
 
@@ -495,7 +501,7 @@ export default function CourseStructureEditor() {
                                                                         setActiveModuleId(module.id)
                                                                         setIsTopicModalOpen(true)
                                                                     }}
-                                                                    className="mt-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 py-1 px-2 rounded hover:bg-indigo-50 dark:hover:bg-indigo-950/40 w-fit transition-colors"
+                                                                    className="mt-2 text-xs font-semibold text-[#2572AB] hover:text-[#1E5E91] flex items-center gap-1 py-1 px-2 rounded hover:bg-[#EFF6FF] w-fit transition-colors cursor-pointer"
                                                                 >
                                                                     <Plus size={14} />
                                                                     Add Topic
@@ -518,23 +524,23 @@ export default function CourseStructureEditor() {
             {/* Module Modal */}
             {showModuleModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => !isSaving && setShowModuleModal(false)}></div>
-                    <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col rounded-2xl shadow-xl overflow-hidden pt-6 pb-2 px-6 animate-in zoom-in-95 duration-200">
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-4 shrink-0">{editingModule ? 'Edit Module' : 'New Module'}</h2>
+                    <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => !isSaving && setShowModuleModal(false)}></div>
+                    <div className="relative w-full max-w-md bg-[#FFFFFF] border border-slate-200/90 max-h-[90vh] flex flex-col rounded-2xl shadow-xl overflow-hidden pt-6 pb-2 px-6">
+                        <h2 className="text-xl font-semibold text-[#0F172A] mb-4 shrink-0">{editingModule ? 'Edit Module' : 'New Module'}</h2>
                         <form onSubmit={handleSaveModule} className="space-y-4 flex flex-col min-h-0 overflow-y-auto pr-2 pb-4">
                             <div className="shrink-0">
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Module Title</label>
-                                <input name="title" disabled={isSaving} required defaultValue={editingModule?.title} className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50 disabled:bg-slate-50 dark:disabled:bg-slate-900" placeholder="e.g. Introduction to React" />
+                                <label className="block text-sm font-medium text-[#0F172A] mb-1">Module Title</label>
+                                <input name="title" disabled={isSaving} required defaultValue={editingModule?.title} className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 disabled:opacity-50 disabled:bg-[#F8FAFC]" placeholder="e.g. Introduction to React" />
                             </div>
                             <div className="shrink-0">
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description (Optional)</label>
-                                <textarea name="description" disabled={isSaving} rows={2} defaultValue={editingModule?.description} className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50 disabled:bg-slate-50 dark:disabled:bg-slate-900" placeholder="Brief overview..." />
+                                <label className="block text-sm font-medium text-[#0F172A] mb-1">Description (Optional)</label>
+                                <textarea name="description" disabled={isSaving} rows={2} defaultValue={editingModule?.description} className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 disabled:opacity-50 disabled:bg-[#F8FAFC]" placeholder="Brief overview..." />
                             </div>
 
                             {/* Topics Section - Only visible when creating a NEW module */}
                             {!editingModule && (
                                 <div className="space-y-2">
-                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">Topics</label>
+                                    <label className="block text-sm font-medium text-[#0F172A]">Topics</label>
                                     <div className="space-y-2">
                                         {pendingTopics.map((topic, index) => (
                                             <input
@@ -544,21 +550,21 @@ export default function CourseStructureEditor() {
                                                 onChange={(e) => handleTopicInputChange(index, e.target.value)}
                                                 onClick={() => handleTopicInputFocus(index)}
                                                 onFocus={() => handleTopicInputFocus(index)}
-                                                className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 text-sm disabled:opacity-50 disabled:bg-slate-50 dark:disabled:bg-slate-900"
+                                                className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 text-sm disabled:opacity-50 disabled:bg-[#F8FAFC]"
                                                 placeholder={`Topic ${index + 1}`}
                                             />
                                         ))}
                                     </div>
-                                    <p className="text-xs text-slate-400 dark:text-slate-500">Click the last field to add a new topic.</p>
+                                    <p className="text-xs text-slate-500">Click the last field to add a new topic.</p>
                                 </div>
                             )}
 
                             <div className="flex justify-end gap-3 pt-4 shrink-0 mt-auto">
-                                <button type="button" disabled={isSaving} onClick={() => setShowModuleModal(false)} className="px-4 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg disabled:opacity-50 transition-colors">Cancel</button>
-                                <button type="submit" disabled={isSaving} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                                <button type="button" disabled={isSaving} onClick={() => setShowModuleModal(false)} className="px-4 py-2 text-[#475569] border border-slate-200/90 hover:bg-[#F8FAFC] rounded-xl disabled:opacity-50 transition-colors cursor-pointer">Cancel</button>
+                                <button type="submit" disabled={isSaving} className="px-4 py-2 bg-[#2572AB] text-white rounded-xl hover:bg-[#1E5E91] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors font-medium cursor-pointer">
                                     {isSaving ? (
                                         <>
-                                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                            <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" />
                                             Saving...
                                         </>
                                     ) : (
@@ -574,24 +580,24 @@ export default function CourseStructureEditor() {
             {/* Topic Modal */}
             {isTopicModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => !isSaving && setIsTopicModalOpen(false)}></div>
-                    <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden p-6 animate-in zoom-in-95 duration-200">
-                        <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-4">{editingTopic ? 'Edit Topic' : 'New Topic'}</h2>
+                    <div className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onClick={() => !isSaving && setIsTopicModalOpen(false)}></div>
+                    <div className="relative w-full max-w-md bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xl overflow-hidden p-6">
+                        <h2 className="text-xl font-semibold text-[#0F172A] mb-4">{editingTopic ? 'Edit Topic' : 'New Topic'}</h2>
                         <form onSubmit={handleSaveTopic} className="space-y-4">
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Topic Title</label>
-                                <input name="title" disabled={isSaving} required defaultValue={editingTopic?.title} className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50 disabled:bg-slate-50 dark:disabled:bg-slate-900" placeholder="e.g. Components & Props" />
+                                <label className="block text-sm font-medium text-[#0F172A] mb-1">Topic Title</label>
+                                <input name="title" disabled={isSaving} required defaultValue={editingTopic?.title} className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 disabled:opacity-50 disabled:bg-[#F8FAFC]" placeholder="e.g. Components & Props" />
                             </div>
                             <div>
-                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Description (Optional)</label>
-                                <textarea name="description" disabled={isSaving} rows={3} defaultValue={editingTopic?.description} className="w-full px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50 disabled:bg-slate-50 dark:disabled:bg-slate-900" placeholder="What will be covered?" />
+                                <label className="block text-sm font-medium text-[#0F172A] mb-1">Description (Optional)</label>
+                                <textarea name="description" disabled={isSaving} rows={3} defaultValue={editingTopic?.description} className="w-full px-4 py-2 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 disabled:opacity-50 disabled:bg-[#F8FAFC]" placeholder="What will be covered?" />
                             </div>
                             <div className="flex justify-end gap-3 pt-4">
-                                <button type="button" disabled={isSaving} onClick={() => setIsTopicModalOpen(false)} className="px-4 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg disabled:opacity-50 transition-colors">Cancel</button>
-                                <button type="submit" disabled={isSaving} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+                                <button type="button" disabled={isSaving} onClick={() => setIsTopicModalOpen(false)} className="px-4 py-2 text-[#475569] border border-slate-200/90 hover:bg-[#F8FAFC] rounded-xl disabled:opacity-50 transition-colors cursor-pointer">Cancel</button>
+                                <button type="submit" disabled={isSaving} className="px-4 py-2 bg-[#2572AB] text-white rounded-xl hover:bg-[#1E5E91] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors font-medium cursor-pointer">
                                     {isSaving ? (
                                         <>
-                                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                            <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" />
                                             Saving...
                                         </>
                                     ) : (
@@ -610,7 +616,7 @@ export default function CourseStructureEditor() {
                     setPendingTopics([''])
                     setShowModuleModal(true)
                 }}
-                className="fixed bottom-8 right-8 w-14 h-14 bg-indigo-600 text-white rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-700 transition-all hover:scale-105 active:scale-95 animate-in fade-in slide-in-from-bottom-4 z-[40]"
+                className="fixed bottom-8 right-8 w-14 h-14 bg-[#0F172A] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#2572AB] transition-colors z-[40] cursor-pointer"
                 title="Add New Module"
             >
                 <Plus size={28} />

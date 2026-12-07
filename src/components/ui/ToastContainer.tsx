@@ -3,17 +3,17 @@ import { useToast, type ToastType } from '../../contexts/ToastContext'
 import { useEffect, useState } from 'react'
 
 const icons = {
-    success: <CheckCircle size={20} className="text-emerald-500" />,
-    error: <AlertCircle size={20} className="text-red-500" />,
-    warning: <AlertTriangle size={20} className="text-amber-500" />,
-    info: <Info size={20} className="text-blue-500" />
+    success: <CheckCircle size={20} className="text-emerald-600" />,
+    error: <AlertCircle size={20} className="text-red-600" />,
+    warning: <AlertTriangle size={20} className="text-amber-600" />,
+    info: <Info size={20} className="text-[#2572AB]" />
 }
 
 const styles = {
-    success: 'bg-emerald-50 border-emerald-100 text-emerald-800',
-    error: 'bg-red-50 border-red-100 text-red-800',
-    warning: 'bg-amber-50 border-amber-100 text-amber-800',
-    info: 'bg-blue-50 border-blue-100 text-blue-800'
+    success: 'bg-[#FFFFFF] border-emerald-200 text-emerald-900',
+    error: 'bg-[#FFFFFF] border-red-200 text-red-900',
+    warning: 'bg-[#FFFFFF] border-amber-200 text-amber-900',
+    info: 'bg-[#FFFFFF] border-slate-200 text-[#0F172A]'
 }
 
 export default function ToastContainer() {
@@ -43,9 +43,9 @@ function ToastItem({ toast, onDismiss }: { toast: any, onDismiss: () => void }) 
     return (
         <div
             className={`
-                pointer-events-auto transform transition-all duration-300 ease-out
+                pointer-events-auto transform transition-[transform,opacity] duration-300 ease-out
                 ${isVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}
-                flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg max-w-sm w-full
+                flex items-start gap-3 px-4 py-3 rounded-xl border shadow-[0_14px_32px_-12px_rgba(15,23,42,0.16)] max-w-sm w-full
                 ${styles[toast.type as ToastType] || styles.info}
             `}
         >

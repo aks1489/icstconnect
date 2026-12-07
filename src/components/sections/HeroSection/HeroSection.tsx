@@ -1,95 +1,476 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { IconAtom as Atom, IconBox as Box, IconFileCode2 as FileCode2, IconWind as Wind, IconArrowRight as ArrowRight, IconPlayerPlay as PlayCircle } from '@tabler/icons-react'
-import InteractiveRobot from '../../common/InteractiveRobot'
+import {
+    IconArrowRight as ArrowRight,
+    IconTerminal2 as Terminal2,
+    IconCheck as Check,
+    IconBrowser,
+    IconComponents,
+    IconCode,
+    IconCpu,
+    IconBolt,
+    IconServer,
+    IconCube,
+    IconApi,
+    IconDatabase,
+    IconStack2,
+    IconPalette,
+    IconFileCode,
+    IconLayout,
+    IconBrush,
+    IconLayoutGrid,
+    IconTemplate,
+    IconDeviceDesktop,
+    IconCalculator,
+    IconFileInvoice,
+    IconFileSpreadsheet,
+    IconDeviceMobile,
+    IconGitBranch,
+    IconCloud,
+    IconChartBar,
+    IconRobot,
+    IconWorld
+} from '@tabler/icons-react'
+import InteractiveRobot, { type HeroTechItem } from '../../common/InteractiveRobot'
+import { revealOnScroll } from '../../../lib/motion'
+import { getTechIconUrl } from '../../../data/techIcons'
+
+const GROUP_SIZE = 8
+
+const shuffleItems = <T,>(items: T[]): T[] => {
+    const arr = [...items]
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[arr[i], arr[j]] = [arr[j], arr[i]]
+    }
+    return arr
+}
+
+const chunkTechGroups = (items: HeroTechItem[]): HeroTechItem[][] => {
+    const groups: HeroTechItem[][] = []
+    for (let i = 0; i < items.length; i += GROUP_SIZE) {
+        groups.push(items.slice(i, i + GROUP_SIZE))
+    }
+    return groups
+}
+
+const HERO_TECHNOLOGIES = [
+    {
+        name: 'React',
+        tag: 'UI Architecture',
+        iconUrl: getTechIconUrl('tech:react'),
+        careerPaths: [
+            { label: 'Frontend Dev', icon: IconBrowser },
+            { label: 'UI Engineer', icon: IconComponents },
+            { label: 'React Dev', icon: IconCode }
+        ],
+        courseTrack: 'Full Stack Web',
+        outcomeSummary: 'Interactive web apps & component systems'
+    },
+    {
+        name: 'Python',
+        tag: 'AI & Scripting',
+        iconUrl: getTechIconUrl('tech:python'),
+        careerPaths: [
+            { label: 'Python Dev', icon: Terminal2 },
+            { label: 'Data & AI', icon: IconCpu },
+            { label: 'Automation', icon: IconBolt }
+        ],
+        courseTrack: 'Python & AI',
+        outcomeSummary: 'Data analysis, automation & AI workflows'
+    },
+    {
+        name: 'Java',
+        tag: 'OOP & Backend',
+        iconUrl: getTechIconUrl('tech:java'),
+        careerPaths: [
+            { label: 'Java Dev', icon: IconCode },
+            { label: 'Backend Eng', icon: IconServer },
+            { label: 'OOP Systems', icon: IconCube }
+        ],
+        courseTrack: 'Java Programming',
+        outcomeSummary: 'Object-oriented systems & backend services'
+    },
+    {
+        name: 'Node.js',
+        tag: 'Server Runtime',
+        iconUrl: getTechIconUrl('tech:nodejs'),
+        careerPaths: [
+            { label: 'Backend API', icon: IconApi },
+            { label: 'Server Dev', icon: IconDatabase },
+            { label: 'Full Stack', icon: IconStack2 }
+        ],
+        courseTrack: 'Full Stack Web',
+        outcomeSummary: 'REST APIs, databases & server architecture'
+    },
+    {
+        name: 'HTML/CSS',
+        tag: 'Web Foundations',
+        iconUrl: getTechIconUrl('tech:html5'),
+        careerPaths: [
+            { label: 'Web Designer', icon: IconPalette },
+            { label: 'UI Markup', icon: IconFileCode },
+            { label: 'Landing Dev', icon: IconLayout }
+        ],
+        courseTrack: 'Web Designing (DWD)',
+        outcomeSummary: 'Semantic layout & responsive web craft'
+    },
+    {
+        name: 'Tailwind',
+        tag: 'Design Tokens',
+        iconUrl: getTechIconUrl('tech:tailwindcss'),
+        careerPaths: [
+            { label: 'UI Designer', icon: IconBrush },
+            { label: 'Design Sys', icon: IconLayoutGrid },
+            { label: 'Frontend Dev', icon: IconBrowser }
+        ],
+        courseTrack: 'Web Designing (DWD)',
+        outcomeSummary: 'Modern token-driven interface design'
+    },
+    {
+        name: 'Bootstrap',
+        tag: 'Responsive Grid',
+        iconUrl: getTechIconUrl('tech:bootstrap'),
+        careerPaths: [
+            { label: 'Web Builder', icon: IconLayoutGrid },
+            { label: 'Theme Dev', icon: IconTemplate },
+            { label: 'Frontend UI', icon: IconDeviceDesktop }
+        ],
+        courseTrack: 'Web Designing (DWD)',
+        outcomeSummary: 'Fast responsive websites & templates'
+    },
+    {
+        name: 'Tally/DCA',
+        tag: 'Office & GST',
+        iconUrl: getTechIconUrl('tech:tally'),
+        careerPaths: [
+            { label: 'Accounts Exec', icon: IconCalculator },
+            { label: 'GST Operator', icon: IconFileInvoice },
+            { label: 'Back Office', icon: IconFileSpreadsheet }
+        ],
+        courseTrack: 'DCA / TallyPrime',
+        outcomeSummary: 'GST compliance, Excel & office workflows'
+    },
+    {
+        name: 'Next.js',
+        tag: 'Full Stack SSR',
+        iconUrl: getTechIconUrl('tech:nextjs'),
+        careerPaths: [
+            { label: 'Full Stack', icon: IconStack2 },
+            { label: 'React Lead', icon: IconBrowser },
+            { label: 'SEO Web Dev', icon: IconWorld }
+        ],
+        courseTrack: 'Full Stack Web',
+        outcomeSummary: 'Production server-rendered React apps'
+    },
+    {
+        name: 'TypeScript',
+        tag: 'Typed JavaScript',
+        iconUrl: getTechIconUrl('tech:typescript'),
+        careerPaths: [
+            { label: 'Frontend Eng', icon: IconCode },
+            { label: 'Full Stack', icon: IconStack2 },
+            { label: 'UI Architect', icon: IconComponents }
+        ],
+        courseTrack: 'Full Stack Web',
+        outcomeSummary: 'Type-safe scalable application engineering'
+    },
+    {
+        name: 'JavaScript',
+        tag: 'Web Core',
+        iconUrl: getTechIconUrl('tech:javascript'),
+        careerPaths: [
+            { label: 'Web Developer', icon: IconWorld },
+            { label: 'Frontend Dev', icon: IconBrowser },
+            { label: 'Script Dev', icon: Terminal2 }
+        ],
+        courseTrack: 'Web Designing (DWD)',
+        outcomeSummary: 'Interactive DOM logic & modern ES6+'
+    },
+    {
+        name: 'MongoDB',
+        tag: 'NoSQL Database',
+        iconUrl: getTechIconUrl('tech:mongodb'),
+        careerPaths: [
+            { label: 'Backend Dev', icon: IconServer },
+            { label: 'DB Engineer', icon: IconDatabase },
+            { label: 'MERN Stack', icon: IconStack2 }
+        ],
+        courseTrack: 'Full Stack Web',
+        outcomeSummary: 'Document schemas, queries & cloud clusters'
+    },
+    {
+        name: 'MySQL',
+        tag: 'Relational SQL',
+        iconUrl: getTechIconUrl('tech:mysql'),
+        careerPaths: [
+            { label: 'SQL Developer', icon: IconDatabase },
+            { label: 'Data Analyst', icon: IconChartBar },
+            { label: 'Backend Eng', icon: IconServer }
+        ],
+        courseTrack: 'SQL & Backend',
+        outcomeSummary: 'Structured database modeling & joins'
+    },
+    {
+        name: 'C++',
+        tag: 'DSA & Systems',
+        iconUrl: getTechIconUrl('tech:cplusplus'),
+        careerPaths: [
+            { label: 'Software Dev', icon: IconCode },
+            { label: 'DSA Trainee', icon: IconCpu },
+            { label: 'System Eng', icon: IconCube }
+        ],
+        courseTrack: 'C & C++ Foundations',
+        outcomeSummary: 'Core algorithms, memory & problem solving'
+    },
+    {
+        name: 'Git',
+        tag: 'Version Control',
+        iconUrl: getTechIconUrl('tech:git'),
+        careerPaths: [
+            { label: 'Software Dev', icon: IconGitBranch },
+            { label: 'Team Coder', icon: IconCode },
+            { label: 'DevOps Trainee', icon: IconCloud }
+        ],
+        courseTrack: 'Developer Workflow',
+        outcomeSummary: 'Branching, merging & collaborative coding'
+    },
+    {
+        name: 'GitHub',
+        tag: 'Code Hosting',
+        iconUrl: getTechIconUrl('tech:github'),
+        careerPaths: [
+            { label: 'Portfolio Dev', icon: IconGitBranch },
+            { label: 'Open Source', icon: IconWorld },
+            { label: 'Web Developer', icon: IconBrowser }
+        ],
+        courseTrack: 'Developer Workflow',
+        outcomeSummary: 'Pull requests & project portfolios'
+    },
+    {
+        name: 'Docker',
+        tag: 'Containers',
+        iconUrl: getTechIconUrl('tech:docker'),
+        careerPaths: [
+            { label: 'DevOps Eng', icon: IconCloud },
+            { label: 'Cloud Dev', icon: IconServer },
+            { label: 'Deploy Lead', icon: IconCube }
+        ],
+        courseTrack: 'Cloud & Backend',
+        outcomeSummary: 'Portable app packaging & deployment'
+    },
+    {
+        name: 'Linux',
+        tag: 'OS & Servers',
+        iconUrl: getTechIconUrl('tech:linux'),
+        careerPaths: [
+            { label: 'Sys Admin', icon: IconServer },
+            { label: 'Cloud Trainee', icon: IconCloud },
+            { label: 'Cyber Ops', icon: Terminal2 }
+        ],
+        courseTrack: 'Linux & Security',
+        outcomeSummary: 'Shell workflows, servers & security basics'
+    },
+    {
+        name: 'Flutter',
+        tag: 'Mobile UI',
+        iconUrl: getTechIconUrl('tech:flutter'),
+        careerPaths: [
+            { label: 'Mobile Dev', icon: IconDeviceMobile },
+            { label: 'App Builder', icon: IconComponents },
+            { label: 'UI Engineer', icon: IconBrush }
+        ],
+        courseTrack: 'Cross-Platform Apps',
+        outcomeSummary: 'Android & iOS apps from one codebase'
+    },
+    {
+        name: 'Django',
+        tag: 'Python Backend',
+        iconUrl: getTechIconUrl('tech:django'),
+        careerPaths: [
+            { label: 'Python Backend', icon: IconServer },
+            { label: 'Web API Dev', icon: IconApi },
+            { label: 'Full Stack', icon: IconStack2 }
+        ],
+        courseTrack: 'Python Programming & AI',
+        outcomeSummary: 'Rapid secure web backends & admin portals'
+    },
+    {
+        name: 'PyTorch',
+        tag: 'Deep Learning',
+        iconUrl: getTechIconUrl('tech:pytorch'),
+        careerPaths: [
+            { label: 'ML Trainee', icon: IconCpu },
+            { label: 'AI Developer', icon: IconRobot },
+            { label: 'Data Sci Prep', icon: IconChartBar }
+        ],
+        courseTrack: 'Python & AI',
+        outcomeSummary: 'Neural nets, tensors & AI model workflows'
+    },
+    {
+        name: 'ChatGPT',
+        tag: 'Applied AI',
+        iconUrl: getTechIconUrl('tech:chatgpt'),
+        careerPaths: [
+            { label: 'Prompt Eng', icon: IconRobot },
+            { label: 'AI Assistant', icon: IconBolt },
+            { label: 'Smart Office', icon: IconFileSpreadsheet }
+        ],
+        courseTrack: 'Applied AI Tools',
+        outcomeSummary: 'Prompt workflows & smart productivity'
+    },
+    {
+        name: 'Gemini AI',
+        tag: 'Multimodal AI',
+        iconUrl: getTechIconUrl('company:googlegemini'),
+        careerPaths: [
+            { label: 'AI Builder', icon: IconRobot },
+            { label: 'Automation', icon: IconBolt },
+            { label: 'Research Ops', icon: IconChartBar }
+        ],
+        courseTrack: 'Applied AI Tools',
+        outcomeSummary: 'Research synthesis & multimodal coding'
+    },
+    {
+        name: 'MS Excel',
+        tag: 'MIS & Data',
+        iconUrl: getTechIconUrl('tech:excel'),
+        careerPaths: [
+            { label: 'MIS Executive', icon: IconChartBar },
+            { label: 'Data Operator', icon: IconFileSpreadsheet },
+            { label: 'Office Admin', icon: IconCalculator }
+        ],
+        courseTrack: 'DCA / ADCA Office',
+        outcomeSummary: 'Pivot tables, formulas & business reports'
+    }
+]
 
 const HeroSection = () => {
-    const technologies = [
-        { name: 'React', color: '#61DAFB', icon: Atom },
-        { name: 'Bootstrap', color: '#7952B3', icon: Box },
-        { name: 'Node.js', color: '#339933', icon: FileCode2 },
-        { name: 'TailwindCSS', color: '#06B6D4', icon: Wind }
-    ]
-
-
-
-    const [currentTechIndex, setCurrentTechIndex] = useState(0)
+    const [techGroups, setTechGroups] = useState<HeroTechItem[][]>(() =>
+        chunkTechGroups(HERO_TECHNOLOGIES)
+    )
+    const [activeSlot, setActiveSlot] = useState({ group: 0, item: 0 })
+    const [isPaused, setIsPaused] = useState(false)
+    const heroContentRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
-        const techInterval = setInterval(() => {
-            setCurrentTechIndex((prev) => (prev + 1) % technologies.length)
-        }, 2000)
-        return () => clearInterval(techInterval)
+        setTechGroups(chunkTechGroups(shuffleItems(HERO_TECHNOLOGIES)))
     }, [])
 
+    useEffect(() => {
+        if (isPaused) return
+        const techInterval = setInterval(() => {
+            setActiveSlot((prev) => {
+                const groupLen = techGroups[prev.group]?.length || GROUP_SIZE
+                if (prev.item + 1 < groupLen) {
+                    return { group: prev.group, item: prev.item + 1 }
+                }
+                return {
+                    group: (prev.group + 1) % techGroups.length,
+                    item: 0
+                }
+            })
+        }, 2400)
+        return () => clearInterval(techInterval)
+    }, [isPaused, techGroups])
 
+    useEffect(() => {
+        if (!heroContentRef.current) return
+        return revealOnScroll(heroContentRef.current, { translateY: 14, duration: 550 })
+    }, [])
 
-    const currentTech = technologies[currentTechIndex]
+    const currentGroup = techGroups[activeSlot.group] || techGroups[0]
+    const activeTech = currentGroup[activeSlot.item] || currentGroup[0]
 
     return (
-        <section className="relative pt-28 pb-12 md:pt-32 md:pb-24 lg:pt-36 bg-slate-50 dark:bg-slate-950 transition-colors duration-300 overflow-hidden">
-            {/* Background Blobs */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <section className="relative pt-28 pb-18 md:pt-34 md:pb-24 lg:pt-38 lg:pb-28 bg-[#FFFFFF] overflow-hidden">
+            {/* Subtle Architectural Grid Backdrop */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
                 <div
-                    className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-200/30 dark:bg-blue-600/10 rounded-full blur-3xl animate-pulse"
-                />
-                <div
-                    className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-200/30 dark:bg-purple-600/10 rounded-full blur-3xl animate-pulse"
-                    style={{ animationDelay: '2s' }}
+                    className="absolute inset-0 opacity-[0.42]"
+                    style={{
+                        backgroundImage:
+                            'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
+                        backgroundSize: '48px 48px',
+                        maskImage: 'radial-gradient(ellipse 85% 75% at 50% 35%, black 30%, transparent 100%)'
+                    }}
                 />
             </div>
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-
-                    {/* Left Side: Text Content */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-12">
+                    {/* Left Column (6 Cols): Editorial Display Typography */}
                     <div
-                        className="w-full lg:w-1/2 text-center lg:text-left order-2 lg:order-1 animate-in fade-in slide-in-from-left-6 duration-700"
+                        ref={heroContentRef}
+                        className="lg:col-span-6 text-center lg:text-left order-2 lg:order-1"
                     >
-                        <div
-                            className="inline-block px-4 py-1.5 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold mb-6 border border-blue-100 dark:border-blue-900/50 shadow-sm"
-                        >
-                            🚀 Start your journey today
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#F8FAFC] text-[#475569] rounded-full text-xs font-medium mb-6 border border-slate-200/90">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2572AB]" aria-hidden="true" />
+                            <span>ICST Chowberia · Career IT Institute</span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 text-slate-900 dark:text-white leading-tight transition-colors">
-                            Master <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Modern</span> Technologies
+
+                        <h1 className="text-4xl sm:text-5xl lg:text-[4.15rem] font-semibold mb-6 text-[#0F172A] leading-[1.06] tracking-[-0.03em]">
+                            Master <span className="text-[#2572AB]">Modern</span> Technologies
                         </h1>
-                        <p className="text-slate-500 dark:text-slate-400 mb-8 text-base md:text-lg lg:text-xl leading-relaxed max-w-xl mx-auto lg:mx-0 transition-colors">
+
+                        <p className="text-[#475569] mb-8 text-base md:text-lg lg:text-[1.18rem] leading-relaxed max-w-xl mx-auto lg:mx-0">
                             Join ICST - Chowberia to become an expert in industry-standard tools and frameworks.
                         </p>
 
-                        <div className="flex items-center justify-center lg:justify-start p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800 mb-10 max-w-md mx-auto lg:mx-0 transform hover:-translate-y-1 transition-all duration-300">
-                            <div
-                                key={currentTech.name}
-                                className="flex items-center gap-5 w-full animate-in fade-in slide-in-from-bottom-2 duration-300"
+                        {/* Primary CTA */}
+                        <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start mb-10">
+                            <Link
+                                to="/courses"
+                                className="group px-7 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 no-underline"
                             >
-                                <div className="w-16 h-16 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center shadow-inner transition-colors">
-                                    <currentTech.icon size={40} style={{ color: currentTech.color }} />
-                                </div>
-                                <div className="flex flex-col text-left">
-                                    <span className="text-sm text-slate-400 dark:text-slate-500 font-medium uppercase tracking-wider">Learning</span>
-                                    <span className="text-3xl font-bold" style={{ color: currentTech.color }}>
-                                        {currentTech.name}
-                                    </span>
-                                </div>
-                            </div>
+                                <span>Explore Courses</span>
+                                <ArrowRight size={18} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-150" />
+                            </Link>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <Link to="/courses" className="px-8 py-4 rounded-xl bg-slate-900 dark:bg-sky-600 text-white font-semibold shadow-lg shadow-slate-900/20 hover:bg-slate-800 dark:hover:bg-sky-500 hover:-translate-y-1 transition-all flex items-center justify-center gap-2 no-underline">
-                                Explore Courses <ArrowRight />
-                            </Link>
-                            <button className="px-8 py-4 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold border border-slate-200 dark:border-slate-700 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                                <PlayCircle /> Watch Demo
-                            </button>
+                        {/* Editorial Credential Strip */}
+                        <div className="pt-6 border-t border-slate-200/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-xs font-medium text-slate-600">
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="w-4 h-4 rounded-full bg-[#2572AB]/10 text-[#2572AB] inline-flex items-center justify-center">
+                                    <Check size={10} strokeWidth={2.5} aria-hidden="true" />
+                                </span>
+                                Certified Courses
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="w-4 h-4 rounded-full bg-[#2572AB]/10 text-[#2572AB] inline-flex items-center justify-center">
+                                    <Check size={10} strokeWidth={2.5} aria-hidden="true" />
+                                </span>
+                                Hands-on Training
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                                <span className="w-4 h-4 rounded-full bg-[#2572AB]/10 text-[#2572AB] inline-flex items-center justify-center">
+                                    <Check size={10} strokeWidth={2.5} aria-hidden="true" />
+                                </span>
+                                Expert Mentors
+                            </span>
                         </div>
                     </div>
 
-                    {/* Right Side: Interactive Robot */}
+                    {/* Right Column (6 Cols): Frosted Aura Bot & Curriculum Dock */}
                     <div
-                        className="w-full lg:w-1/2 order-1 lg:order-2 flex justify-center animate-in fade-in zoom-in-95 duration-700"
+                        className="lg:col-span-6 order-1 lg:order-2 flex justify-center"
+                        onMouseEnter={() => setIsPaused(true)}
+                        onMouseLeave={() => setIsPaused(false)}
+                        onFocus={() => setIsPaused(true)}
+                        onBlur={() => setIsPaused(false)}
                     >
-                        <InteractiveRobot />
+                        <div className="w-full max-w-md lg:max-w-[500px] relative">
+                            <InteractiveRobot
+                                activeTech={activeTech}
+                                technologies={currentGroup}
+                                activeIndex={activeSlot.item}
+                                onSelectTech={(idx) => setActiveSlot((prev) => ({ ...prev, item: idx }))}
+                                groupIndex={activeSlot.group}
+                                groupCount={techGroups.length}
+                                onSelectGroup={(groupIdx) => setActiveSlot({ group: groupIdx, item: 0 })}
+                                isAutoRotatePaused={isPaused}
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
@@ -98,5 +479,3 @@ const HeroSection = () => {
 }
 
 export default HeroSection
-
-

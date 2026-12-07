@@ -22,6 +22,7 @@ import {
     IconEyeOff,
     IconShieldCheck
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { animate, stagger } from 'animejs'
 import {
     fetchMailbox,
@@ -38,12 +39,12 @@ import SEOHead from '../../components/common/SEOHead'
 // Curated Institutional Tonal Avatar Palette
 const getAvatarStyle = (str: string = '') => {
     const styles = [
-        'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-        'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-        'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
-        'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
-        'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20',
-        'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
+        'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90',
+        'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'bg-sky-50 text-sky-700 border-sky-200',
+        'bg-amber-50 text-amber-700 border-amber-200',
+        'bg-slate-100 text-[#475569] border-slate-200',
+        'bg-[#EFF6FF] text-[#1E5E91] border-[#BFDBFE]/90'
     ]
     let hash = 0
     for (let i = 0; i < str.length; i++) {
@@ -913,14 +914,14 @@ export default function AdminMailbox() {
                         <strong style="color: #0f172a;">ICST Chowberia</strong><br/>
                         Institute of Computer Science and Technology<br/>
                         Vill & P.O. Chowberia, North 24 Parganas, WB 743273<br/>
-                        Email: <a href="mailto:info@icstconnect.in" style="color: #2563eb; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2563eb; text-decoration: none;">https://icstconnect.in</a>
+                        Email: <a href="mailto:info@icstconnect.in" style="color: #2572ab; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2572ab; text-decoration: none;">https://icstconnect.in</a>
                     </div>
                 </div>`,
                 text: `${composeBody}\n\n--\nICST Chowberia\nInstitute of Computer Science and Technology\nVill & P.O. Chowberia, North 24 Parganas, WB 743273\ninfo@icstconnect.in`
             })
 
             if (res.success) {
-                showToast('Email sent successfully!', 'success')
+                showToast('Email sent successfully', 'success')
                 closeComposeModal(() => {
                     setComposeTo('')
                     setComposeSubject('')
@@ -938,7 +939,7 @@ export default function AdminMailbox() {
     }
 
     return (
-        <div className="w-full h-full flex flex-col bg-slate-50 dark:bg-slate-950 overflow-hidden font-sans">
+        <div className="w-full h-full flex flex-col bg-[#F8FAFC] overflow-hidden font-sans">
             <SEOHead
                 title="Institution Mailbox - ICST Connect"
                 description="Institution email and communications center."
@@ -951,19 +952,19 @@ export default function AdminMailbox() {
                 {/* ========================================================= */}
                 {/* 1. FOLDERS SIDEBAR                                        */}
                 {/* ========================================================= */}
-                <aside className="w-56 bg-white dark:bg-slate-900/90 border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between p-3 shrink-0 hidden md:flex">
+                <aside className="w-56 bg-[#FFFFFF] border-r border-slate-200/90 flex flex-col justify-between p-3 shrink-0 hidden md:flex">
                     <div className="space-y-1">
                         {/* Compose CTA Button */}
                         <button
                             onClick={() => setIsComposeOpen(true)}
-                            className="w-full h-9 px-3.5 mb-3 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-xs flex items-center justify-between shadow-sm shadow-blue-600/20 active:scale-98 transition-all cursor-pointer"
+                            className="w-full h-9 px-3.5 mb-3 rounded-lg bg-[#0F172A] hover:bg-[#2572AB] text-white font-medium text-xs flex items-center justify-between shadow-xs active:scale-98 transition-[background-color,transform] duration-150 cursor-pointer"
                             title="Compose New Email (c)"
                         >
                             <div className="flex items-center gap-2">
                                 <IconPencil size={14} />
                                 <span>Compose</span>
                             </div>
-                            <kbd className="text-[10px] bg-blue-700/60 px-1.5 py-0.2 rounded font-mono text-blue-100">
+                            <kbd className="text-[10px] bg-white/15 px-1.5 py-0.2 rounded font-mono text-white/90">
                                 c
                             </kbd>
                         </button>
@@ -982,16 +983,16 @@ export default function AdminMailbox() {
                                     onClick={() => { setFolder(item.id as any); setSelectedMessage(null); }}
                                     className={`w-full h-8 flex items-center justify-between px-2.5 rounded-lg text-xs transition-colors cursor-pointer group ${
                                         isActive
-                                            ? 'bg-blue-50/80 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-semibold'
-                                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white font-medium'
+                                            ? 'bg-[#EFF6FF] text-[#2572AB] font-semibold'
+                                            : 'text-[#475569] hover:bg-slate-100 hover:text-[#0F172A] font-medium'
                                     }`}
                                 >
                                     <div className="flex items-center gap-2.5">
-                                        <item.icon size={15} className={isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200'} />
+                                        <item.icon size={15} className={isActive ? 'text-[#2572AB]' : 'text-slate-500 group-hover:text-[#0F172A]'} />
                                         <span>{item.label}</span>
                                     </div>
                                     {item.badge && item.badge > 0 ? (
-                                        <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-semibold bg-blue-600 text-white">
+                                        <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-semibold bg-[#2572AB] text-white tabular-nums">
                                             {item.badge}
                                         </span>
                                     ) : null}
@@ -1001,16 +1002,16 @@ export default function AdminMailbox() {
                     </div>
 
                     {/* Bottom Status & Mailbox Identity */}
-                    <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2">
-                        <div className="flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300 px-1">
+                    <div className="pt-3 border-t border-slate-200/80 space-y-2">
+                        <div className="flex items-center justify-between text-[11px] text-[#475569] px-1">
                             <span className="flex items-center gap-1.5 font-medium">
-                                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block shadow-xs shadow-emerald-500/50"></span>
+                                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
                                 <span>Live • {lastSyncText}</span>
                             </span>
                             <div className="flex items-center gap-1">
                                 <button
                                     onClick={() => setIsShortcutsOpen(true)}
-                                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer active:scale-95"
+                                    className="p-1 rounded text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer active:scale-95"
                                     title="Keyboard Shortcuts (?)"
                                 >
                                     <IconKeyboard size={13} />
@@ -1019,14 +1020,14 @@ export default function AdminMailbox() {
                                     ref={syncButtonRef}
                                     onClick={handleManualSync}
                                     disabled={isSyncing}
-                                    className="p-1 rounded text-slate-400 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50 active:scale-95"
+                                    className="p-1 rounded text-slate-400 hover:text-[#2572AB] hover:bg-slate-100 transition-colors cursor-pointer disabled:opacity-50 active:scale-95"
                                     title="Sync with Google Workspace"
                                 >
-                                    <IconRefresh size={13} className={`sync-icon inline-block origin-center ${isSyncing ? 'text-blue-500' : ''}`} />
+                                    <IconRefresh size={13} className={`sync-icon inline-block origin-center ${isSyncing ? 'text-[#2572AB]' : ''}`} />
                                 </button>
                             </div>
                         </div>
-                        <div className="px-1 text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                        <div className="px-1 text-[11px] text-[#64748B] font-mono truncate">
                             info@icstconnect.in
                         </div>
                     </div>
@@ -1035,11 +1036,11 @@ export default function AdminMailbox() {
                 {/* ========================================================= */}
                 {/* 2. MESSAGE LIST COLUMN                                    */}
                 {/* ========================================================= */}
-                <div className={`w-full md:w-80 lg:w-96 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800/80 shrink-0 h-full overflow-hidden ${
+                <div className={`w-full md:w-80 lg:w-96 flex flex-col bg-[#FFFFFF] border-r border-slate-200/90 shrink-0 h-full overflow-hidden ${
                     selectedMessage ? 'hidden md:flex' : 'flex'
                 }`}>
                     {/* Fixed 48px Header */}
-                    <div className="h-12 px-3 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-slate-950/40 shrink-0">
+                    <div className="h-12 px-3 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-[#F8FAFC] shrink-0">
                         <div className="relative flex-1">
                             <IconSearch size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input
@@ -1049,12 +1050,12 @@ export default function AdminMailbox() {
                                 value={searchQuery}
                                 onChange={e => setSearchQuery(e.target.value)}
                                 onKeyDown={e => e.key === 'Enter' && loadMessages(folder, searchQuery)}
-                                className="w-full pl-7 pr-7 py-1.5 bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 rounded-md text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors"
+                                className="w-full pl-7 pr-7 py-1.5 bg-[#FFFFFF] border border-slate-200 rounded-md text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2572AB] transition-colors"
                             />
                             {searchQuery && (
                                 <button
                                     onClick={() => { setSearchQuery(''); loadMessages(folder, ''); }}
-                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
                                 >
                                     <IconX size={12} />
                                 </button>
@@ -1066,8 +1067,8 @@ export default function AdminMailbox() {
                             onClick={() => setFilterUnreadOnly(!filterUnreadOnly)}
                             className={`cursor-pointer transition-colors px-2 py-1 rounded text-[11px] font-medium shrink-0 ${
                                 filterUnreadOnly
-                                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 font-semibold'
-                                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                                    ? 'bg-[#EFF6FF] text-[#2572AB] font-semibold'
+                                    : 'text-[#475569] hover:text-[#0F172A]'
                             }`}
                         >
                             {filterUnreadOnly ? 'Unread' : 'All'}
@@ -1075,15 +1076,15 @@ export default function AdminMailbox() {
                     </div>
 
                     {/* Sub-header: Count and Batch Actions */}
-                    <div className="px-3 py-1.5 bg-slate-50/40 dark:bg-slate-950/20 border-b border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between text-[11px] text-slate-600 dark:text-slate-300 shrink-0">
+                    <div className="px-3 py-1.5 bg-[#F8FAFC]/70 border-b border-slate-200/70 flex items-center justify-between text-[11px] text-[#475569] shrink-0">
                         <label className="flex items-center gap-2 cursor-pointer select-none">
                             <input
                                 type="checkbox"
                                 checked={filteredMessages.length > 0 && selectedIds.size === filteredMessages.length}
                                 onChange={handleSelectAll}
-                                className="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+                                className="w-3.5 h-3.5 rounded border-slate-300 text-[#2572AB] focus:ring-[#2572AB] cursor-pointer accent-[#2572AB]"
                             />
-                            <span className="font-medium capitalize text-slate-800 dark:text-slate-200">
+                            <span className="font-medium capitalize text-[#0F172A] tabular-nums">
                                 {folder} • {filteredMessages.length}
                             </span>
                         </label>
@@ -1091,7 +1092,7 @@ export default function AdminMailbox() {
                         {folder === 'trash' && messages.length > 0 && (
                             <button
                                 onClick={handleEmptyTrash}
-                                className="text-red-500 hover:text-red-600 dark:text-red-400 font-semibold cursor-pointer transition-colors"
+                                className="text-red-600 hover:text-red-700 font-semibold cursor-pointer transition-colors"
                             >
                                 Empty Trash
                             </button>
@@ -1102,36 +1103,36 @@ export default function AdminMailbox() {
                     {selectedIds.size > 0 && (
                         <div
                             ref={batchBarRef}
-                            className="px-3 py-1.5 bg-blue-50/80 dark:bg-blue-950/50 border-b border-blue-200 dark:border-blue-900/60 flex items-center justify-between text-xs shrink-0"
+                            className="px-3 py-1.5 bg-[#EFF6FF] border-b border-[#BFDBFE] flex items-center justify-between text-xs shrink-0"
                         >
-                            <span className="font-mono text-[11px] font-medium text-blue-700 dark:text-blue-200">
+                            <span className="font-mono text-[11px] font-medium text-[#2572AB] tabular-nums">
                                 {selectedIds.size} selected
                             </span>
                             <div className="flex items-center gap-1">
                                 <button
                                     onClick={() => handleBatchMarkRead(true)}
-                                    className="p-1 rounded text-slate-600 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer"
+                                    className="p-1 rounded text-[#475569] hover:bg-[#BFDBFE]/50 hover:text-[#0F172A] transition-colors cursor-pointer"
                                     title="Mark as read (e)"
                                 >
                                     <IconMailOpened size={13} />
                                 </button>
                                 <button
                                     onClick={handleBatchToggleStar}
-                                    className="p-1 rounded text-slate-600 dark:text-slate-200 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors cursor-pointer"
+                                    className="p-1 rounded text-[#475569] hover:bg-[#BFDBFE]/50 hover:text-[#0F172A] transition-colors cursor-pointer"
                                     title="Star (s)"
                                 >
                                     <IconStar size={13} />
                                 </button>
                                 <button
                                     onClick={handleBatchTrash}
-                                    className="p-1 rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60 transition-colors cursor-pointer"
+                                    className="p-1 rounded text-red-600 hover:bg-red-100 transition-colors cursor-pointer"
                                     title={folder === 'trash' ? 'Delete Permanently (#)' : 'Move to Trash (#)'}
                                 >
                                     <IconTrash size={13} />
                                 </button>
                                 <button
                                     onClick={() => setSelectedIds(new Set())}
-                                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer ml-1"
+                                    className="p-1 rounded text-slate-400 hover:text-[#0F172A] cursor-pointer ml-1"
                                     title="Clear selection (Esc)"
                                 >
                                     <IconX size={13} />
@@ -1141,17 +1142,17 @@ export default function AdminMailbox() {
                     )}
 
                     {/* Message List */}
-                    <div ref={listContainerRef} className="flex-1 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 select-text">
+                    <div ref={listContainerRef} className="flex-1 overflow-y-auto divide-y divide-slate-100 select-text">
                         {loading ? (
-                            <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
-                                <IconRefresh size={18} className="animate-spin mx-auto mb-2 text-blue-500" />
+                            <div className="p-8 flex flex-col items-center justify-center gap-2 text-[#475569] text-xs">
+                                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
                                 <span>Loading messages...</span>
                             </div>
                         ) : filteredMessages.length === 0 ? (
-                            <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs space-y-1.5">
-                                <IconMail size={24} className="mx-auto text-slate-400 dark:text-slate-500 stroke-1" />
-                                <p className="font-medium text-slate-800 dark:text-slate-200">No messages in {folder}</p>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400">All messages in this folder are cleared.</p>
+                            <div className="p-12 text-center text-[#64748B] text-xs space-y-1.5">
+                                <IconMail size={24} className="mx-auto text-slate-400 stroke-1" />
+                                <p className="font-medium text-[#0F172A]">No messages in {folder}</p>
+                                <p className="text-[11px] text-[#64748B]">All messages in this folder are cleared.</p>
                             </div>
                         ) : (
                             filteredMessages.map(msg => {
@@ -1167,17 +1168,17 @@ export default function AdminMailbox() {
                                         onClick={() => handleSelectMessage(msg)}
                                         className={`mailbox-msg-card group px-3.5 py-2.5 transition-colors cursor-pointer relative flex gap-2.5 items-start ${
                                             isSelected
-                                                ? 'bg-blue-50/60 dark:bg-blue-950/30 border-l-2 border-l-blue-600 dark:border-l-blue-500'
+                                                ? 'bg-[#EFF6FF] border-l-2 border-l-[#2572AB]'
                                                 : isChecked
-                                                ? 'bg-blue-50/30 dark:bg-blue-950/20 border-l-2 border-l-transparent'
-                                                : 'border-l-2 border-l-transparent hover:bg-slate-50/80 dark:hover:bg-slate-800/40'
+                                                ? 'bg-[#EFF6FF]/45 border-l-2 border-l-transparent'
+                                                : 'border-l-2 border-l-transparent hover:bg-[#F8FAFC]'
                                         }`}
                                     >
                                         {/* Avatar & Checkbox Column */}
                                         <div className="relative shrink-0 mt-0.5">
                                             <div
                                                 onClick={(e) => handleToggleSelectId(msg.message_id, e)}
-                                                className={`absolute inset-0 rounded-full flex items-center justify-center bg-white dark:bg-slate-800 border transition-opacity cursor-pointer ${
+                                                className={`absolute inset-0 rounded-full flex items-center justify-center bg-[#FFFFFF] border border-slate-200 transition-opacity cursor-pointer ${
                                                     isChecked || selectedIds.size > 0
                                                         ? 'opacity-100 z-10'
                                                         : 'opacity-0 group-hover:opacity-100 z-10'
@@ -1187,7 +1188,7 @@ export default function AdminMailbox() {
                                                     type="checkbox"
                                                     checked={isChecked}
                                                     onChange={() => {}}
-                                                    className="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 cursor-pointer accent-blue-600"
+                                                    className="w-3.5 h-3.5 rounded border-slate-300 text-[#2572AB] focus:ring-[#2572AB] cursor-pointer accent-[#2572AB]"
                                                 />
                                             </div>
                                             <div className={`w-7 h-7 rounded-full border ${avatarStyle} text-[11px] font-semibold flex items-center justify-center`}>
@@ -1199,12 +1200,12 @@ export default function AdminMailbox() {
                                         <div className="flex-1 min-w-0">
                                             {/* Line 1: Sender & Date / Hover Action Bar */}
                                             <div className="flex items-center justify-between gap-1 mb-0.5">
-                                                <span className={`text-[13px] truncate ${!msg.is_read ? 'text-slate-900 dark:text-white font-bold' : 'text-slate-800 dark:text-slate-200 font-semibold'}`}>
+                                                <span className={`text-[13px] truncate ${!msg.is_read ? 'text-[#0F172A] font-semibold' : 'text-[#475569] font-medium'}`}>
                                                     {msg.from_name || msg.from_email}
                                                 </span>
 
                                                 {/* Timestamp (Normal state) */}
-                                                <span className="text-[11px] text-slate-500 dark:text-slate-400 group-hover:hidden shrink-0 tabular-nums">
+                                                <span className="text-[11px] text-[#64748B] group-hover:hidden shrink-0 tabular-nums">
                                                     {formatEmailTime(msg.received_at)}
                                                 </span>
 
@@ -1228,13 +1229,13 @@ export default function AdminMailbox() {
                                             </div>
 
                                             {/* Line 2: Subject */}
-                                            <p className={`text-xs truncate mb-0.5 ${!msg.is_read ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-700 dark:text-slate-300 font-normal'}`}>
+                                            <p className={`text-xs truncate mb-0.5 ${!msg.is_read ? 'text-[#0F172A] font-semibold' : 'text-[#475569] font-normal'}`}>
                                                 {msg.subject || '(No Subject)'}
                                             </p>
 
                                             {/* Line 3: Snippet & Attachment */}
                                             <div className="flex items-center justify-between gap-2">
-                                                <p className="text-[11px] text-slate-500 dark:text-slate-300 truncate font-normal flex-1">
+                                                <p className="text-[11px] text-[#64748B] truncate font-normal flex-1">
                                                     {msg.snippet || 'No preview text.'}
                                                 </p>
                                                 {msg.has_attachments && (
@@ -1252,17 +1253,17 @@ export default function AdminMailbox() {
                 {/* ========================================================= */}
                 {/* 3. READING PANE (Continuous Document Canvas)               */}
                 {/* ========================================================= */}
-                <main className={`flex-1 flex flex-col bg-slate-50/50 dark:bg-slate-950 overflow-hidden h-full ${
+                <main className={`flex-1 flex flex-col bg-[#F8FAFC] overflow-hidden h-full ${
                     !selectedMessage ? 'hidden md:flex' : 'flex'
                 }`}>
                     {selectedMessage ? (
                         <div ref={readerRef} className="flex-1 flex flex-col h-full overflow-hidden">
                             {/* Fixed 48px Header Toolbar */}
-                            <div className="h-12 px-6 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between shrink-0 bg-white dark:bg-slate-900">
+                            <div className="h-12 px-6 border-b border-slate-200/90 flex items-center justify-between shrink-0 bg-[#FFFFFF]">
                                 <div className="flex items-center gap-1.5">
                                     <button
                                         onClick={() => setSelectedMessage(null)}
-                                        className="md:hidden p-1.5 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer mr-1"
+                                        className="md:hidden p-1.5 rounded-md text-[#475569] hover:bg-slate-100 cursor-pointer mr-1"
                                         title="Back to list"
                                     >
                                         <IconX size={16} />
@@ -1292,29 +1293,29 @@ export default function AdminMailbox() {
                                                     setIsReplying(true)
                                                     setTimeout(() => replyTextareaRef.current?.focus(), 50)
                                                 }}
-                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-xs shadow-xs transition-colors cursor-pointer active:scale-98"
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2572AB] hover:bg-[#1E5E91] text-white font-medium text-xs shadow-xs transition-colors cursor-pointer active:scale-98"
                                             >
                                                 <IconArrowBackUp size={14} />
                                                 <span>Reply</span>
-                                                <kbd className="hidden lg:inline-block ml-0.5 text-[9px] font-mono text-blue-200">r</kbd>
+                                                <kbd className="hidden lg:inline-block ml-0.5 text-[9px] font-mono text-white/80">r</kbd>
                                             </button>
                                             <button
                                                 onClick={() => handleToggleRead(selectedMessage)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                                className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                                                 title={selectedMessage.is_read ? 'Mark as unread (e)' : 'Mark as read (e)'}
                                             >
                                                 {selectedMessage.is_read ? <IconEyeOff size={15} /> : <IconEye size={15} />}
                                             </button>
                                             <button
                                                 onClick={(e) => handleToggleStar(selectedMessage, e)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                                className="p-1.5 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-slate-100 transition-colors cursor-pointer"
                                                 title={selectedMessage.is_starred ? 'Unstar (s)' : 'Star (s)'}
                                             >
                                                 {selectedMessage.is_starred ? <IconStarFilled size={15} className="text-amber-500" /> : <IconStar size={15} />}
                                             </button>
                                             <button
                                                 onClick={() => handleTrash(selectedMessage)}
-                                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-slate-100 transition-colors cursor-pointer"
                                                 title="Move to trash (#)"
                                             >
                                                 <IconTrash size={15} />
@@ -1323,59 +1324,59 @@ export default function AdminMailbox() {
                                     )}
                                 </div>
 
-                                <div className="text-[11px] text-slate-500 dark:text-slate-300 font-mono flex items-center gap-2">
-                                    <span className="capitalize px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium text-[10px]">
+                                <div className="text-[11px] text-[#64748B] font-mono flex items-center gap-2">
+                                    <span className="capitalize px-2 py-0.5 rounded bg-slate-100 text-[#475569] font-medium text-[10px]">
                                         {selectedMessage.folder}
                                     </span>
-                                    <span>{new Date(selectedMessage.received_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                                    <span className="tabular-nums">{new Date(selectedMessage.received_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                 </div>
                             </div>
 
                             {/* Elevated Document Reader Canvas */}
                             <div className="flex-1 overflow-y-auto p-4 lg:p-8 select-text">
-                                <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl shadow-sm p-6 lg:p-8 space-y-6">
+                                <div className="max-w-4xl mx-auto bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xs p-6 lg:p-8 space-y-6">
                                     {/* Subject Title */}
-                                    <h1 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white tracking-tight leading-snug">
+                                    <h1 className="text-xl lg:text-2xl font-semibold text-[#0F172A] tracking-tight leading-snug">
                                         {selectedMessage.subject || '(No Subject)'}
                                     </h1>
 
                                     {/* Sender & Recipient Metadata */}
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200/80 dark:border-slate-800/80 gap-3">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200/80 gap-3">
                                         <div className="flex items-center gap-3">
                                             <div className={`w-10 h-10 rounded-full border ${getAvatarStyle(selectedMessage.from_email || selectedMessage.from_name)} font-semibold text-sm flex items-center justify-center shrink-0`}>
                                                 {selectedMessage.from_name ? selectedMessage.from_name[0].toUpperCase() : 'U'}
                                             </div>
                                             <div>
                                                 <div className="flex items-center gap-2 flex-wrap">
-                                                    <span className="font-semibold text-slate-900 dark:text-white text-sm">
+                                                    <span className="font-semibold text-[#0F172A] text-sm">
                                                         {selectedMessage.from_name || selectedMessage.from_email}
                                                     </span>
                                                     {selectedMessage.from_email?.toLowerCase().includes('icstconnect.in') ? (
-                                                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                                                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                             <IconShieldCheck size={11} /> Institutional
                                                         </span>
                                                     ) : (
-                                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-[#475569] bg-slate-100 border border-slate-200">
                                                             External
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 font-mono mt-0.5">
+                                                <div className="flex items-center gap-1.5 text-xs text-[#475569] font-mono mt-0.5">
                                                     <span>&lt;{selectedMessage.from_email}&gt;</span>
                                                     <button
                                                         onClick={() => handleCopyEmail(selectedMessage.from_email)}
-                                                        className="text-slate-400 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors cursor-pointer p-0.5"
+                                                        className="text-slate-400 hover:text-[#2572AB] transition-colors cursor-pointer p-0.5"
                                                         title="Copy address"
                                                     >
-                                                        {copiedEmail ? <IconCheck size={12} className="text-emerald-500" /> : <IconCopy size={12} />}
+                                                        {copiedEmail ? <IconCheck size={12} className="text-emerald-600" /> : <IconCopy size={12} />}
                                                     </button>
                                                 </div>
                                             </div>
                                         </div>
 
-                                        <div className="flex flex-col sm:items-end text-xs text-slate-500 dark:text-slate-300 font-mono space-y-1">
+                                        <div className="flex flex-col sm:items-end text-xs text-[#64748B] font-mono space-y-1">
                                             <div className="flex items-center gap-1.5">
-                                                <IconClock size={12} className="text-slate-400 dark:text-slate-400" />
+                                                <IconClock size={12} className="text-slate-400" />
                                                 <span>
                                                     {new Date(selectedMessage.received_at).toLocaleDateString([], {
                                                         weekday: 'short',
@@ -1385,21 +1386,21 @@ export default function AdminMailbox() {
                                                     })}
                                                 </span>
                                             </div>
-                                            <div className="text-slate-500 dark:text-slate-400">
-                                                to: <span className="text-slate-800 dark:text-slate-100 font-medium">{selectedMessage.to_email || 'info@icstconnect.in'}</span>
+                                            <div className="text-[#64748B]">
+                                                to: <span className="text-[#0F172A] font-medium">{selectedMessage.to_email || 'info@icstconnect.in'}</span>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Email Message Content */}
-                                    <div className="email-body-content text-slate-900 dark:text-slate-100 text-sm leading-relaxed overflow-x-auto min-h-[140px]">
+                                    <div className="email-body-content text-[#0F172A] text-sm leading-relaxed overflow-x-auto min-h-[140px]">
                                         {selectedMessage.body_html ? (
                                             <div
                                                 dangerouslySetInnerHTML={{ __html: formatEmailBodyForDisplay(selectedMessage.body_html) }}
-                                                className="prose dark:prose-invert max-w-none text-sm text-slate-900 dark:text-slate-100 font-sans leading-relaxed [&_*]:!text-inherit [&_a]:!text-blue-600 dark:[&_a]:!text-blue-400 [&_a]:underline"
+                                                className="prose max-w-none text-sm text-[#0F172A] font-sans leading-relaxed [&_a]:text-[#2572AB] [&_a]:underline"
                                             />
                                         ) : (
-                                            <pre className="whitespace-pre-wrap font-sans text-sm text-slate-900 dark:text-slate-100 leading-relaxed">
+                                            <pre className="whitespace-pre-wrap font-sans text-sm text-[#0F172A] leading-relaxed">
                                                 {selectedMessage.body_text || selectedMessage.snippet}
                                             </pre>
                                         )}
@@ -1407,16 +1408,16 @@ export default function AdminMailbox() {
 
                                     {/* Attachments */}
                                     {selectedMessage.attachments && selectedMessage.attachments.length > 0 && (
-                                        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 space-y-2">
-                                            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                        <div className="pt-4 border-t border-slate-200/80 space-y-2">
+                                            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#475569]">
                                                 <IconPaperclip size={13} />
                                                 <span>Attachments ({selectedMessage.attachments.length})</span>
                                             </div>
                                             <div className="flex flex-wrap gap-2">
                                                 {selectedMessage.attachments.map((att, idx) => (
-                                                    <div key={idx} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                                    <div key={idx} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F8FAFC] text-xs font-medium text-[#0F172A] border border-slate-200">
                                                         <span className="truncate max-w-[200px]">{att.filename}</span>
-                                                        {att.size && <span className="text-[10px] text-slate-400 font-mono">({Math.round(att.size / 1024)} KB)</span>}
+                                                        {att.size && <span className="text-[10px] text-[#64748B] font-mono tabular-nums">({Math.round(att.size / 1024)} KB)</span>}
                                                     </div>
                                                 ))}
                                             </div>
@@ -1428,17 +1429,17 @@ export default function AdminMailbox() {
                                         <form
                                             ref={replyBoxRef}
                                             onSubmit={handleSendReply}
-                                            className="pt-5 border-t border-slate-200/80 dark:border-slate-800/80 space-y-3"
+                                            className="pt-5 border-t border-slate-200/80 space-y-3"
                                         >
                                             <div className="flex items-center justify-between">
-                                                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                                                <span className="text-xs font-semibold text-[#2572AB] flex items-center gap-1.5">
                                                     <IconArrowBackUp size={14} />
                                                     Replying to {selectedMessage.from_name || selectedMessage.from_email}
                                                 </span>
                                                 <button
                                                     type="button"
                                                     onClick={() => setIsReplying(false)}
-                                                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs cursor-pointer"
+                                                    className="text-[#64748B] hover:text-[#0F172A] text-xs cursor-pointer"
                                                 >
                                                     Cancel (Esc)
                                                 </button>
@@ -1451,7 +1452,7 @@ export default function AdminMailbox() {
                                                         key={idx}
                                                         type="button"
                                                         onClick={() => setReplyBody(tmpl.text)}
-                                                        className="px-2.5 py-1 rounded-md text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer border border-slate-200/60 dark:border-slate-700"
+                                                        className="px-2.5 py-1 rounded-md text-[11px] font-medium text-[#475569] bg-slate-100 hover:bg-[#EFF6FF] hover:text-[#2572AB] transition-colors cursor-pointer border border-slate-200/70"
                                                     >
                                                         {tmpl.label}
                                                     </button>
@@ -1465,17 +1466,17 @@ export default function AdminMailbox() {
                                                 value={replyBody}
                                                 onChange={e => setReplyBody(e.target.value)}
                                                 required
-                                                className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 leading-relaxed font-sans"
+                                                className="w-full p-3.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] leading-relaxed font-sans"
                                             />
 
                                             <div className="flex items-center justify-between pt-1">
-                                                <span className="text-[11px] text-slate-500 dark:text-slate-300 font-mono">
-                                                    Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-200">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px] text-slate-700 dark:text-slate-200">Enter</kbd> to send
+                                                <span className="text-[11px] text-[#64748B] font-mono">
+                                                    Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-[#0F172A]">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[10px] text-[#0F172A]">Enter</kbd> to send
                                                 </span>
                                                 <button
                                                     type="submit"
                                                     disabled={isSendingReply}
-                                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-medium text-xs shadow-sm shadow-blue-600/20 transition-all cursor-pointer active:scale-98 disabled:opacity-50"
+                                                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] text-white font-medium text-xs shadow-xs transition-colors cursor-pointer active:scale-98 disabled:opacity-50"
                                                 >
                                                     <IconSend size={14} />
                                                     <span>{isSendingReply ? 'Sending...' : 'Send Reply'}</span>
@@ -1483,21 +1484,21 @@ export default function AdminMailbox() {
                                             </div>
                                         </form>
                                     ) : (
-                                        <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
+                                        <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
                                             <button
                                                 onClick={() => {
                                                     setIsReplying(true)
                                                     setTimeout(() => replyTextareaRef.current?.focus(), 50)
                                                 }}
-                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-medium text-xs transition-colors cursor-pointer active:scale-98"
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 hover:border-[#2572AB]/45 bg-[#FFFFFF] text-[#0F172A] font-medium text-xs transition-colors cursor-pointer active:scale-98"
                                             >
-                                                <IconArrowBackUp size={15} className="text-blue-600 dark:text-blue-400" />
+                                                <IconArrowBackUp size={15} className="text-[#2572AB]" />
                                                 <span>Click here to reply (r)</span>
                                             </button>
 
                                             <button
                                                 onClick={() => setIsShortcutsOpen(true)}
-                                                className="text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white text-xs flex items-center gap-1.5 cursor-pointer"
+                                                className="text-[#64748B] hover:text-[#0F172A] text-xs flex items-center gap-1.5 cursor-pointer"
                                             >
                                                 <IconKeyboard size={14} />
                                                 <span>Shortcuts (?)</span>
@@ -1509,27 +1510,27 @@ export default function AdminMailbox() {
                         </div>
                     ) : (
                         /* Empty State when no message selected */
-                        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-400">
-                            <div className="w-16 h-16 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center mb-4 shadow-sm">
-                                <IconMail size={28} className="text-slate-400 dark:text-slate-500" />
+                        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#64748B]">
+                            <div className="w-16 h-16 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center mb-4 shadow-xs">
+                                <IconMail size={28} className="text-[#2572AB]" />
                             </div>
-                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-1">
+                            <h3 className="text-sm font-semibold text-[#0F172A] mb-1">
                                 No message selected
                             </h3>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 max-w-xs mb-4">
+                            <p className="text-xs text-[#475569] max-w-xs mb-4">
                                 Select an email from the list or use keyboard shortcuts to triage quickly.
                             </p>
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setIsShortcutsOpen(true)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-slate-200 text-[#0F172A] text-xs font-medium hover:bg-slate-100 transition-colors cursor-pointer"
                                 >
                                     <IconKeyboard size={13} />
                                     <span>Keyboard Shortcuts (?)</span>
                                 </button>
                                 <button
                                     onClick={() => setIsComposeOpen(true)}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#2572AB] text-white text-xs font-medium transition-colors cursor-pointer"
                                 >
                                     <IconPencil size={13} />
                                     <span>Compose (c)</span>
@@ -1546,22 +1547,22 @@ export default function AdminMailbox() {
                 <div
                     ref={modalBackdropRef}
                     onClick={() => closeComposeModal()}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 backdrop-blur-xs"
                 >
                     <div
                         ref={modalContentRef}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden flex flex-col"
+                        className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-lg w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] overflow-hidden flex flex-col"
                     >
-                        <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/50 dark:bg-slate-950/40">
-                            <span className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                                <IconPencil size={15} className="text-blue-600" />
+                        <div className="px-5 py-3.5 border-b border-slate-200/80 flex items-center justify-between bg-[#F8FAFC]">
+                            <span className="text-sm font-semibold text-[#0F172A] flex items-center gap-2">
+                                <IconPencil size={15} className="text-[#2572AB]" />
                                 New Message
                             </span>
                             <button
                                 type="button"
                                 onClick={() => closeComposeModal()}
-                                className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                className="p-1 rounded text-slate-400 hover:text-[#0F172A] cursor-pointer"
                                 title="Close (Esc)"
                             >
                                 <IconX size={16} />
@@ -1570,7 +1571,7 @@ export default function AdminMailbox() {
 
                         <form onSubmit={handleSendCompose} className="p-5 space-y-3.5">
                             <div>
-                                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-[11px] font-semibold text-[#0F172A] mb-1">
                                     To
                                 </label>
                                 <input
@@ -1579,12 +1580,12 @@ export default function AdminMailbox() {
                                     placeholder="student@example.com..."
                                     value={composeTo}
                                     onChange={e => setComposeTo(e.target.value)}
-                                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-slate-200 rounded-lg text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-[11px] font-semibold text-[#0F172A] mb-1">
                                     Subject
                                 </label>
                                 <input
@@ -1593,12 +1594,12 @@ export default function AdminMailbox() {
                                     placeholder="Subject..."
                                     value={composeSubject}
                                     onChange={e => setComposeSubject(e.target.value)}
-                                    className="w-full px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                                    className="w-full px-3 py-2 bg-[#FFFFFF] border border-slate-200 rounded-lg text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-[11px] font-semibold text-[#0F172A] mb-1">
                                     Message
                                 </label>
                                 <textarea
@@ -1607,26 +1608,26 @@ export default function AdminMailbox() {
                                     placeholder="Type your message here..."
                                     value={composeBody}
                                     onChange={e => setComposeBody(e.target.value)}
-                                    className="w-full p-3.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-blue-500 leading-relaxed font-sans"
+                                    className="w-full p-3.5 bg-[#FFFFFF] border border-slate-200 rounded-lg text-xs text-[#0F172A] placeholder:text-slate-400 focus:outline-none focus:border-[#2572AB] leading-relaxed font-sans"
                                 />
                             </div>
 
-                            <div className="flex items-center justify-between pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
-                                <span className="text-[11px] text-slate-500 dark:text-slate-300 font-mono">
+                            <div className="flex items-center justify-between pt-3 border-t border-slate-200/80">
+                                <span className="text-[11px] text-[#64748B] font-mono">
                                     From: info@icstconnect.in
                                 </span>
                                 <div className="flex items-center gap-2">
                                     <button
                                         type="button"
                                         onClick={() => closeComposeModal()}
-                                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                                        className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#475569] hover:bg-slate-100 transition-colors cursor-pointer"
                                     >
                                         Discard
                                     </button>
                                     <button
                                         type="submit"
                                         disabled={isSendingCompose}
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm shadow-blue-600/20 transition-all cursor-pointer active:scale-98 disabled:opacity-50"
+                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2572AB] hover:bg-[#1E5E91] text-white font-medium text-xs shadow-xs transition-colors cursor-pointer active:scale-98 disabled:opacity-50"
                                     >
                                         <IconSend size={13} />
                                         <span>{isSendingCompose ? 'Sending...' : 'Send'}</span>
@@ -1643,21 +1644,21 @@ export default function AdminMailbox() {
                 <div
                     ref={shortcutsBackdropRef}
                     onClick={closeShortcutsModal}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 backdrop-blur-xs"
                 >
                     <div
                         ref={shortcutsContentRef}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden p-6 flex flex-col"
+                        className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-md w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] overflow-hidden p-6 flex flex-col"
                     >
-                        <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80 dark:border-slate-800/80">
-                            <div className="flex items-center gap-2 text-slate-900 dark:text-white font-semibold text-sm">
-                                <IconKeyboard size={16} className="text-blue-600" />
+                        <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/80">
+                            <div className="flex items-center gap-2 text-[#0F172A] font-semibold text-sm">
+                                <IconKeyboard size={16} className="text-[#2572AB]" />
                                 <span>Keyboard Shortcuts</span>
                             </div>
                             <button
                                 onClick={closeShortcutsModal}
-                                className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                                className="p-1 rounded text-slate-400 hover:text-[#0F172A] cursor-pointer"
                             >
                                 <IconX size={15} />
                             </button>
@@ -1665,65 +1666,65 @@ export default function AdminMailbox() {
 
                         <div className="py-4 space-y-4 text-xs">
                             <div>
-                                <h4 className="text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
+                                <h4 className="text-[11px] font-semibold text-[#64748B] mb-2.5">
                                     Navigation
                                 </h4>
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Next message</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">j / ↓</kbd>
+                                        <span className="text-[#0F172A]">Next message</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">j / ↓</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Previous message</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">k / ↑</kbd>
+                                        <span className="text-[#0F172A]">Previous message</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">k / ↑</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Focus search</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">/</kbd>
+                                        <span className="text-[#0F172A]">Focus search</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">/</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Close / Deselect</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">Esc</kbd>
+                                        <span className="text-[#0F172A]">Close / Deselect</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">Esc</kbd>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
-                                <h4 className="text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
+                            <div className="pt-3 border-t border-slate-200/80">
+                                <h4 className="text-[11px] font-semibold text-[#64748B] mb-2.5">
                                     Actions
                                 </h4>
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Compose new email</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">c</kbd>
+                                        <span className="text-[#0F172A]">Compose new email</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">c</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Quick reply to selected</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">r</kbd>
+                                        <span className="text-[#0F172A]">Quick reply to selected</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">r</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Toggle read / unread</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">e</kbd>
+                                        <span className="text-[#0F172A]">Toggle read / unread</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">e</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Toggle star</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">s</kbd>
+                                        <span className="text-[#0F172A]">Toggle star</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">s</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Move to trash / Delete</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200"># / Del</kbd>
+                                        <span className="text-[#0F172A]">Move to trash / Delete</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]"># / Del</kbd>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-slate-800 dark:text-slate-200">Select checkbox</span>
-                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded text-slate-800 dark:text-slate-200">x</kbd>
+                                        <span className="text-[#0F172A]">Select checkbox</span>
+                                        <kbd className="px-2 py-0.5 text-[11px] font-mono bg-slate-100 border border-slate-200 rounded text-[#0F172A]">x</kbd>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800/80 text-center">
-                            <span className="text-[11px] text-slate-500 dark:text-slate-300">
-                                Press <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">?</kbd> anywhere to toggle this guide
+                        <div className="pt-3 border-t border-slate-200/80 text-center">
+                            <span className="text-[11px] text-[#64748B]">
+                                Press <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 rounded border border-slate-200 text-[#0F172A]">?</kbd> anywhere to toggle this guide
                             </span>
                         </div>
                     </div>
@@ -1735,32 +1736,32 @@ export default function AdminMailbox() {
                 <div
                     ref={confirmBackdropRef}
                     onClick={() => closeConfirmModal()}
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 backdrop-blur-xs"
                 >
                     <div
                         ref={confirmCardRef}
                         onClick={e => e.stopPropagation()}
-                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden p-6 flex flex-col"
+                        className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl max-w-sm w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] overflow-hidden p-6 flex flex-col"
                     >
                         <div className="flex items-start gap-4 mb-3">
-                            <div className="w-10 h-10 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 border border-red-500/20">
+                            <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-200">
                                 <IconAlertTriangle size={20} />
                             </div>
                             <div>
-                                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                                <h3 className="text-sm font-semibold text-[#0F172A]">
                                     {confirmDialog.title}
                                 </h3>
-                                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                <p className="text-xs text-[#475569] mt-1 leading-relaxed">
                                     {confirmDialog.message}
                                 </p>
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 dark:border-slate-800 mt-3">
+                        <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 mt-3">
                             <button
                                 type="button"
                                 onClick={() => closeConfirmModal()}
-                                className="px-4 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer active:scale-98"
+                                className="px-4 py-2 rounded-lg text-xs font-medium text-[#475569] hover:bg-slate-100 transition-colors cursor-pointer active:scale-98"
                             >
                                 Cancel
                             </button>
@@ -1770,7 +1771,7 @@ export default function AdminMailbox() {
                                     const action = confirmDialog.onConfirm
                                     closeConfirmModal(action)
                                 }}
-                                className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-red-600 hover:bg-red-700 shadow-sm shadow-red-500/20 transition-all cursor-pointer active:scale-98"
+                                className="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-red-600 hover:bg-red-700 shadow-xs transition-colors cursor-pointer active:scale-98"
                             >
                                 {confirmDialog.confirmLabel || 'Confirm'}
                             </button>
