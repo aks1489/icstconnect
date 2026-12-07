@@ -1,5 +1,6 @@
 import React from 'react'
 import { ThinkingOrb, type OrbSize, type OrbState } from 'thinking-orbs'
+import logo from '../../assets/logo.jpg'
 
 interface OrbSectionLoaderProps {
     state?: OrbState
@@ -61,9 +62,13 @@ const HomePageSkeleton: React.FC<HomePageSkeletonProps> = ({ showNavShell = fals
                 <div className="fixed top-0 left-0 right-0 z-[1040] bg-white/90 backdrop-blur-xl border-b border-slate-200/80 py-3">
                     <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-xl bg-[#2572AB] text-white font-semibold flex items-center justify-center text-sm">
-                                I
-                            </div>
+                            <img
+                                src={logo}
+                                alt="ICST Chowberia Official Institute Logo"
+                                width={36}
+                                height={36}
+                                className="w-9 h-9 rounded-xl object-cover border border-slate-200/80"
+                            />
                             <div className="flex flex-col">
                                 <span className="font-semibold text-[#0F172A] text-base leading-none">ICST</span>
                                 <span className="text-[10px] font-medium text-slate-500">Chowberia</span>

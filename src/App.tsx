@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
-import { Suspense, lazy, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { IconAlertCircle as AlertCircle, IconX as X } from '@tabler/icons-react'
 import MainLayout from './components/layout/MainLayout'
 import { isAdminSubdomain, isMainProductionDomain } from './utils/subdomain'
@@ -10,7 +10,7 @@ import PageSkeleton from './components/ui/PageSkeleton'
 import HomePageSkeleton from './components/ui/HomePageSkeleton'
 
 // Lazy load pages
-import Home from './pages/Home'
+const Home = lazy(() => import('./pages/Home'))
 const CoursesPage = lazy(() => import('./pages/Courses'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Gallery = lazy(() => import('./pages/Gallery'))
@@ -127,7 +127,7 @@ const ErrorToast = () => {
 const RouteAwareSuspenseFallback = ({ onAdminSubdomain }: { onAdminSubdomain: boolean }) => {
   const location = useLocation()
   const isHomeRoute = !onAdminSubdomain && location.pathname === '/'
-  return isHomeRoute ? <HomePageSkeleton showNavShell /> : <PageSkeleton />
+  return isHomeRoute ? <HomePageSkeleton /> : <PageSkeleton />
 }
 
 import { ToastProvider } from './contexts/ToastContext'
@@ -141,6 +141,17 @@ import CookieConsent from './components/common/CookieConsent'
 function App() {
   const onAdminSubdomain = isAdminSubdomain()
   const inMainProduction = isMainProductionDomain()
+
+  useEffect(() => {
+    const bootOrb = document.getElementById('icst-boot-orb')
+    if (!bootOrb) return
+    bootOrb.style.opacity = '0'
+    bootOrb.style.pointerEvents = 'none'
+    const timer = window.setTimeout(() => {
+      bootOrb.remove()
+    }, 200)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const renderAdminChildRoutes = () => (
     <>
@@ -368,7 +379,11 @@ function App() {
                         <MainLayout><Outlet /></MainLayout>
                       </AppErrorBoundary>
                     }>
-                      <Route path="/" element={<Home />} />
+                      <Route path="/" element={
+                        <Suspense fallback={<HomePageSkeleton />}>
+                          <Home />
+                        </Suspense>
+                      } />
                       <Route path="/courses/:courseId?" element={<CoursesPage />} />
                       <Route path="/enroll/:courseId" element={
                         <Suspense fallback={<PageSkeleton />}>
