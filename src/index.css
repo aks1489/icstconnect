@@ -41,6 +41,7 @@
 
     /* Semantic Color Utilities mapped to dynamic theme CSS variables */
     --color-primary: var(--brand-primary);
+    --color-primary-strong: var(--brand-primary-strong);
     --color-primary-hover: var(--brand-primary-hover);
     --color-primary-active: var(--brand-primary-active);
     --color-primary-soft: var(--brand-primary-soft);
@@ -86,68 +87,69 @@ html.light,
 [data-theme="light"] {
     color-scheme: light;
 
-    /* --- BRAND PILLARS --- */
+    /* --- BRAND PILLARS (ICST Institutional Editorial) --- */
     --brand-navy: #0A192F;
-    --brand-primary: #2563EB;              /* Royal Blue 600 */
-    --brand-primary-hover: #1D4ED8;        /* Royal Blue 700 */
-    --brand-primary-active: #1E40AF;       /* Royal Blue 800 */
-    --brand-primary-soft: #EFF6FF;         /* Light Royal Tint */
+    --brand-primary: #2572AB;              /* ICST Institutional Royal Blue */
+    --brand-primary-strong: #1E5E91;       /* Strong hover Royal Blue */
+    --brand-primary-hover: #1E5E91;
+    --brand-primary-active: #184F7B;
+    --brand-primary-soft: #EFF6FF;         /* Subtle ICST Blue Tint */
     
-    --brand-accent: #0A192F;               /* Institutional Deep Navy anchor in light */
-    --brand-accent-hover: #0F2440;
+    --brand-accent: #0F172A;               /* Slate Ink primary dark accent */
+    --brand-accent-hover: #2572AB;
     
-    --brand-cyan: #06B6D4;                 /* Tech Cyan 500 */
-    --brand-cyan-glow: #0EA5E9;            /* Sky 500 */
-    --brand-cyan-accessible: #0284C7;      /* Sky 600 - WCAG AA compliant on white */
-    --brand-cyan-soft: rgba(6, 182, 212, 0.10);
+    --brand-cyan: #2572AB;                 /* Unified ICST Accent */
+    --brand-cyan-glow: #0EA5E9;
+    --brand-cyan-accessible: #2572AB;
+    --brand-cyan-soft: rgba(37, 114, 171, 0.10);
     
     --brand-charcoal: #0F172A;             /* Slate 900 */
 
     /* --- SURFACES & CANVAS --- */
     --surface: #FFFFFF;                    /* Pure Crisp White */
-    --surface-subtle: #F8FAFC;             /* Slate 50 Soft Canvas */
+    --surface-subtle: #F8FAFC;             /* Clean Editorial Paper Canvas */
     --surface-elevated: #FFFFFF;           /* Card Surface */
-    --surface-glass: rgba(255, 255, 255, 0.85);
-    --surface-overlay: rgba(15, 23, 42, 0.60);
-    --surface-nav: rgba(255, 255, 255, 0.85);
+    --surface-glass: rgba(255, 255, 255, 0.88);
+    --surface-overlay: rgba(15, 23, 42, 0.55);
+    --surface-nav: rgba(255, 255, 255, 0.88);
 
     /* --- TYPOGRAPHY & FOREGROUND --- */
-    --foreground: #0F172A;                 /* Dark Charcoal / Slate 900 (17.8:1 AAA) */
-    --foreground-muted: #475569;           /* Charcoal / Slate 600 (5.3:1 AA) */
-    --foreground-subtle: #64748B;          /* Slate 500 (4.0:1 UI) */
-    --foreground-inverse: #FFFFFF;         /* White text on dark elements */
-    --foreground-on-accent: #FFFFFF;       /* White text on royal blue buttons */
-    --foreground-on-cyan: #0A192F;         /* Deep Navy text on tech cyan (7.3:1 AAA) */
+    --foreground: #0F172A;                 /* Primary Slate Ink */
+    --foreground-muted: #475569;           /* Secondary Copy */
+    --foreground-subtle: #64748B;          /* Muted Caption */
+    --foreground-inverse: #FFFFFF;
+    --foreground-on-accent: #FFFFFF;
+    --foreground-on-cyan: #FFFFFF;
 
     /* --- BORDERS & SEPARATORS --- */
-    --border: #E2E8F0;                     /* Slate 200 standard border */
-    --border-subtle: #F1F5F9;              /* Slate 100 soft separator */
-    --border-brand: #2563EB;               /* Royal Blue focus / active */
-    --border-cyan: #0891B2;                /* Cyan 600 high contrast */
-    --border-glass: rgba(226, 232, 240, 0.80);
-    --focus-ring: #2563EB;
+    --border: #E2E8F0;                     /* Hairline Slate Border */
+    --border-subtle: #F1F5F9;
+    --border-brand: #2572AB;               /* ICST Royal Focus / Active */
+    --border-cyan: #2572AB;
+    --border-glass: rgba(226, 232, 240, 0.85);
+    --focus-ring: #2572AB;
 
     /* --- STATUS ACCENTS --- */
-    --success: #059669;                    /* Emerald 600 */
+    --success: #059669;
     --success-soft: #ECFDF5;
-    --warning: #D97706;                    /* Amber 600 */
+    --warning: #D97706;
     --warning-soft: #FFFBEB;
-    --danger: #DC2626;                     /* Red 600 */
+    --danger: #DC2626;
     --danger-soft: #FEF2F2;
-    --info: #0284C7;                       /* Sky 600 */
-    --info-soft: #F0F9FF;
+    --info: #2572AB;
+    --info-soft: #EFF6FF;
 
     /* --- GLASSMORPHISM & SHADOWS --- */
-    --glass-bg: rgba(255, 255, 255, 0.80);
-    --glass-border: rgba(226, 232, 240, 0.80);
-    --glass-highlight: rgba(255, 255, 255, 0.90);
-    --glass-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.08), 0 4px 12px -2px rgba(10, 25, 47, 0.04);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(226, 232, 240, 0.85);
+    --glass-highlight: rgba(255, 255, 255, 0.92);
+    --glass-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
     --glass-blur: 16px;
     --glass-blur-sm: 8px;
     --glass-blur-lg: 24px;
 
-    --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
-    --elevated-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.10), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+    --card-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.03);
+    --elevated-shadow: 0 22px 48px -18px rgba(15, 23, 42, 0.14), 0 8px 18px -6px rgba(15, 23, 42, 0.05);
 }
 
 html.dark,
@@ -332,9 +334,9 @@ html.theme-transitioning *::after {
 }
 
 .glass-card:hover {
-    border-color: rgba(6, 182, 212, 0.40);
+    border-color: rgba(37, 114, 171, 0.35);
     transform: translateY(-2px) translateZ(0);
-    box-shadow: var(--glass-shadow), 0 0 20px -4px rgba(6, 182, 212, 0.20);
+    box-shadow: var(--elevated-shadow);
 }
 
 /* Static Glass Panel (Modals, Dropdowns, Sidebars) */
@@ -360,7 +362,11 @@ html.theme-transitioning *::after {
     justify-content: center;
     font-weight: 500;
     border-radius: 0.75rem;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     user-select: none;
     outline: none;
     position: relative;
@@ -378,16 +384,16 @@ html.theme-transitioning *::after {
     pointer-events: none;
 }
 
-/* Primary CTA Button: Royal Blue */
+/* Primary CTA Button: ICST Royal Blue */
 .btn-primary {
     background-color: var(--brand-primary);
     color: var(--foreground-on-accent);
-    box-shadow: 0 2px 10px -1px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.22);
 }
 
 .btn-primary:hover {
     background-color: var(--brand-primary-hover);
-    box-shadow: 0 4px 18px -2px rgba(37, 99, 235, 0.50);
+    box-shadow: 0 14px 28px -10px rgba(37, 114, 171, 0.35);
     transform: translateY(-1px) translateZ(0);
 }
 
@@ -396,18 +402,18 @@ html.theme-transitioning *::after {
     transform: translateY(0) translateZ(0);
 }
 
-/* Tech Cyan CTA Button */
+/* Secondary Ink CTA Button */
 .btn-tech-cyan {
-    background: linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%);
-    color: var(--foreground-on-cyan);
+    background-color: #0F172A;
+    color: #FFFFFF;
     font-weight: 600;
-    box-shadow: 0 0 20px -3px rgba(6, 182, 212, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.26);
+    border: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 .btn-tech-cyan:hover {
-    background: linear-gradient(135deg, #22D3EE 0%, #38BDF8 100%);
-    box-shadow: 0 0 28px -2px rgba(6, 182, 212, 0.65);
+    background-color: #2572AB;
+    border-color: #2572AB;
     transform: translateY(-1px) translateZ(0);
 }
 
@@ -416,7 +422,7 @@ html.theme-transitioning *::after {
 }
 
 /* ==============================================================================
-   BADGES, GRADIENTS & LUMINOUS GLOW UTILITIES
+   BADGES & ACCENT UTILITIES
    ============================================================================== */
 
 /* Brand Badge */
@@ -430,10 +436,10 @@ html.theme-transitioning *::after {
     line-height: 1rem;
     background-color: var(--brand-primary-soft);
     color: var(--brand-primary);
-    border: 1px solid rgba(37, 99, 235, 0.20);
+    border: 1px solid rgba(37, 114, 171, 0.22);
 }
 
-/* Tech Cyan Badge */
+/* Secondary Accent Badge */
 .badge-tech {
     display: inline-flex;
     align-items: center;
@@ -442,34 +448,26 @@ html.theme-transitioning *::after {
     border-radius: 9999px;
     padding: 0.25rem 0.75rem;
     font-size: 0.75rem;
-    background-color: var(--brand-cyan-soft);
-    color: var(--brand-cyan-accessible);
-    border: 1px solid rgba(6, 182, 212, 0.30);
-    box-shadow: 0 0 12px -3px rgba(6, 182, 212, 0.25);
+    background-color: #F8FAFC;
+    color: #2572AB;
+    border: 1px solid rgba(226, 232, 240, 0.90);
 }
 
-/* Brand Gradient Hero (Navy -> Royal -> Cyan) */
+/* Institutional Hero Surface (Deep Navy -> ICST Royal) */
 .gradient-brand {
-    background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #2563EB 100%);
+    background: linear-gradient(135deg, #0A192F 0%, #1E4976 55%, #2572AB 100%);
 }
 
-/* Subtle Gradient for Cards / Highlights */
+/* Subtle Surface Gradient */
 .gradient-brand-subtle {
-    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-subtle) 100%);
+    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
 }
 
-/* Tech Energy Gradient Text */
-.gradient-text-tech {
-    background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
+/* Solid Brand Text Accent (No gradient clipping) */
+.gradient-text-tech,
 html.dark .gradient-text-tech,
 [data-theme="dark"] .gradient-text-tech {
-    background: linear-gradient(135deg, #38BDF8 0%, #22D3EE 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #2572AB;
 }
 
 /* Glow Utilities */

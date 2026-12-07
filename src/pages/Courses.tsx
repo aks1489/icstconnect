@@ -1,9 +1,9 @@
 import { useState, useEffect, useMemo } from 'react'
 import { IconSearch as Search, IconHash as Hash, IconX as X } from '@tabler/icons-react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
+import { ThinkingOrb } from 'thinking-orbs'
 import { getIcon } from '../utils/iconMapper'
 import CourseDetailsModal from '../components/courses/CourseDetailsModal'
-import Skeleton from '../components/ui/Skeleton'
 import SEOHead from '../components/common/SEOHead'
 import { courseService } from '../services/courseService'
 import type { Course } from '../types/course'
@@ -133,7 +133,7 @@ const CoursesPage = () => {
     }
 
     return (
-        <div className="pt-24 pb-20 min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
+        <div className="pt-24 pb-20 min-h-screen bg-[#F8FAFC] text-[#0F172A]">
             <SEOHead
                 title={pageTitle}
                 description={pageDescription}
@@ -144,32 +144,32 @@ const CoursesPage = () => {
 
             <div className="container mx-auto px-4 md:px-6">
                 {/* Visual Breadcrumb Navigation */}
-                <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <Link to="/" className="hover:text-blue-600 dark:hover:text-sky-400 no-underline transition-colors">
+                <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#64748B]">
+                    <Link to="/" className="hover:text-[#2572AB] no-underline transition-colors">
                         Home
                     </Link>
                     <span>/</span>
                     {selectedCourse ? (
                         <>
-                            <Link to="/courses" className="hover:text-blue-600 dark:hover:text-sky-400 no-underline transition-colors">
+                            <Link to="/courses" className="hover:text-[#2572AB] no-underline transition-colors">
                                 Courses
                             </Link>
                             <span>/</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-medium truncate max-w-xs">
+                            <span className="text-[#0F172A] font-medium truncate max-w-xs">
                                 {selectedCourse.title || selectedCourse.course_name}
                             </span>
                         </>
                     ) : (
-                        <span className="text-slate-800 dark:text-slate-200 font-medium">Courses</span>
+                        <span className="text-[#0F172A] font-medium">Courses</span>
                     )}
                 </nav>
 
                 {/* Header */}
                 <div className="text-center mb-8">
-                    <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4 font-outfit transition-colors">
-                        Explore Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Courses</span>
+                    <h1 className="text-4xl md:text-5xl font-semibold text-[#0F172A] mb-4 tracking-[-0.025em]">
+                        Explore Our <span className="text-[#2572AB]">Courses</span>
                     </h1>
-                    <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto text-lg transition-colors">
+                    <p className="text-[#475569] max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
                         Choose from a wide range of industry-relevant courses designed to boost your career.
                     </p>
                 </div>
@@ -178,39 +178,40 @@ const CoursesPage = () => {
                 <div className="max-w-2xl mx-auto mb-10 relative">
                     <div className="relative group">
                         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <Search className="h-5 w-5 text-slate-400 dark:text-slate-500 group-focus-within:text-blue-600 transition-colors" />
+                            <Search className="h-5 w-5 text-slate-400 group-focus-within:text-[#2572AB] transition-colors" aria-hidden="true" />
                         </div>
                         <input
                             id="course-search"
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="block w-full pl-12 pr-12 py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl leading-5 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/30 focus:border-blue-400 transition-all shadow-sm hover:shadow-md text-lg"
+                            className="block w-full pl-12 pr-12 py-4 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl leading-5 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] duration-200 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] text-base md:text-lg"
                             placeholder="Search courses, skills, or keywords..."
                         />
                         {searchQuery && (
                             <button
                                 onClick={() => setSearchQuery('')}
-                                className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 transition-colors cursor-pointer"
+                                aria-label="Clear search"
+                                className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer"
                             >
-                                <X size={20} />
+                                <X size={20} aria-hidden="true" />
                             </button>
                         )}
                     </div>
-                    <div className="mt-2 text-center text-xs text-slate-400 dark:text-slate-500">
+                    <div className="mt-2 text-center text-xs text-[#64748B]">
                         Press any key to start searching
                     </div>
                 </div>
 
                 {/* Filter Tabs */}
-                <div className="flex flex-wrap justify-center gap-3 mb-12">
+                <div className="flex flex-wrap justify-center gap-2.5 mb-12">
                     {['All', '3 Months', '6 Months', '12 Months', '18 Months'].map((filter) => (
                         <button
                             key={filter}
                             onClick={() => setActiveFilter(filter as Duration)}
-                            className={`px-6 py-2.5 rounded-full font-medium transition-all duration-300 cursor-pointer ${activeFilter === filter
-                                ? 'bg-slate-900 dark:bg-sky-600 text-white shadow-lg shadow-slate-900/20 transform -translate-y-0.5'
-                                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
+                            className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer ${activeFilter === filter
+                                ? 'bg-[#0F172A] text-white shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)]'
+                                : 'bg-[#FFFFFF] text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB] border border-slate-200/90 hover:border-[#BFDBFE]/80'
                                 }`}
                         >
                             {filter}
@@ -219,90 +220,76 @@ const CoursesPage = () => {
                 </div>
 
                 {/* Course Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                    {loading ? (
-                        // Skeleton Loading State
-                        [1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                            <div key={i} className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800 h-[450px] flex flex-col">
-                                <Skeleton className="w-full h-48" />
-                                <div className="p-6 flex-grow flex flex-col">
-                                    <div className="flex justify-between items-start mb-4">
-                                        <Skeleton className="h-6 w-24" />
-                                        <Skeleton className="h-6 w-16 rounded-full" />
-                                    </div>
-                                    <Skeleton className="h-8 w-3/4 mb-4" />
-                                    <Skeleton className="h-4 w-full mb-2" />
-                                    <Skeleton className="h-4 w-5/6 mb-6" />
-                                    <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
-                                        <Skeleton className="h-5 w-24" />
-                                        <Skeleton className="h-10 w-32 rounded-xl" />
-                                    </div>
-                                </div>
-                            </div>
-                        ))
-                    ) : filteredCourses.length === 0 ? (
-                        <div className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 flex flex-col items-center justify-center py-20 text-center">
-                            <div className="w-24 h-24 bg-blue-50 dark:bg-blue-950/50 rounded-full flex items-center justify-center mb-6">
-                                <Search className="text-blue-600 dark:text-blue-400" size={40} />
-                            </div>
-                            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">No courses found</h3>
-                            <p className="text-slate-500 dark:text-slate-400 max-w-md">
-                                We couldn't find any courses matching "{searchQuery}" with the selected filter. Try correcting the spelling or use different keywords.
-                            </p>
-                            <button
-                                onClick={() => { setSearchQuery(''); setActiveFilter('All'); }}
-                                className="mt-6 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium cursor-pointer"
-                            >
-                                Clear all filters
-                            </button>
+                {loading ? (
+                    <div className="bg-[#FFFFFF] rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] p-16 flex flex-col items-center justify-center gap-3">
+                        <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading courses" />
+                        <p className="text-sm font-medium text-[#64748B]">Loading course catalog...</p>
+                    </div>
+                ) : filteredCourses.length === 0 ? (
+                    <div className="bg-[#FFFFFF] rounded-3xl border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] flex flex-col items-center justify-center py-20 px-4 text-center">
+                        <div className="w-16 h-16 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center mb-5">
+                            <Search className="text-[#2572AB]" size={30} aria-hidden="true" />
                         </div>
-                    ) : (
-                        filteredCourses.map((course) => (
+                        <h2 className="text-2xl font-semibold text-[#0F172A] mb-2">No courses found</h2>
+                        <p className="text-[#475569] max-w-md text-sm md:text-base">
+                            We couldn't find any courses matching "{searchQuery}" with the selected filter. Try correcting the spelling or use different keywords.
+                        </p>
+                        <button
+                            onClick={() => { setSearchQuery(''); setActiveFilter('All'); }}
+                            className="mt-6 px-6 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white rounded-xl transition-[background-color] duration-200 font-semibold text-sm cursor-pointer"
+                        >
+                            Clear all filters
+                        </button>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+                        {filteredCourses.map((course) => (
                             <Link
                                 key={course.id}
                                 to={`/courses/${course.id}`}
-                                className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-100 dark:border-slate-800 flex flex-col h-full cursor-pointer no-underline text-inherit"
+                                className="bg-[#FFFFFF] rounded-2xl overflow-hidden shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] hover:border-[#2572AB]/45 hover:-translate-y-0.5 transition-[border-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group border border-slate-200/90 flex flex-col h-full cursor-pointer no-underline text-inherit"
                             >
-                                <div className={`h-32 ${course.color} dark:!bg-slate-800/80 dark:border-b dark:border-slate-800/60 flex items-center justify-center relative overflow-hidden`}>
+                                <div className={`h-32 ${course.color} border-b border-slate-200/70 flex items-center justify-center relative overflow-hidden`}>
                                     <div className="absolute inset-0 opacity-10 pattern-dots"></div>
                                     {(() => {
                                         const Icon = getIcon(course.icon)
                                         return (
                                             <Icon
-                                                size={64}
-                                                className="relative z-10 transform transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                                                size={56}
+                                                aria-hidden="true"
+                                                className="relative z-10 transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                                             />
                                         )
                                     })()}
-                                    <div className="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-slate-800 dark:text-slate-200 shadow-sm border border-transparent dark:border-slate-700/60">
+                                    <div className="absolute top-3 right-3 bg-[#FFFFFF]/95 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-[#0F172A] border border-slate-200/90 shadow-xs tabular-nums">
                                         {course.duration}
                                     </div>
                                 </div>
                                 <div className="p-6 flex flex-col flex-grow">
                                     <div className="mb-3 flex flex-wrap gap-1.5">
                                         {course.tags?.slice(0, 3).map((tag, idx) => (
-                                            <span key={idx} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-semibold uppercase tracking-wider">
-                                                <Hash size={10} /> {tag}
+                                            <span key={idx} className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-[#475569] text-[11px] font-medium">
+                                                <Hash size={10} aria-hidden="true" className="text-[#2572AB]" /> {tag}
                                             </span>
                                         ))}
                                     </div>
-                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                    <h2 className="text-lg font-semibold text-[#0F172A] mb-2 line-clamp-2 group-hover:text-[#2572AB] transition-colors">
                                         {course.title}
-                                    </h3>
-                                    <p className="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-3 flex-grow">
+                                    </h2>
+                                    <p className="text-[#475569] text-sm mb-4 line-clamp-3 flex-grow leading-relaxed">
                                         {course.description}
                                     </p>
-                                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
-                                        <span className="text-slate-900 dark:text-white font-bold">{course.price}</span>
-                                        <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm group-hover:underline inline-flex items-center gap-1">
+                                    <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100">
+                                        <span className="text-[#0F172A] font-semibold tabular-nums">{course.price}</span>
+                                        <span className="text-[#2572AB] font-semibold text-sm group-hover:underline inline-flex items-center gap-1">
                                             View Details →
                                         </span>
                                     </div>
                                 </div>
                             </Link>
-                        ))
-                    )}
-                </div>
+                        ))}
+                    </div>
+                )}
             </div>
 
             {/* Course Details Modal */}

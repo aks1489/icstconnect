@@ -129,7 +129,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                     subject: 'Verify your ICST Connect Account',
                     html: `
                         <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                            <div style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 28px 24px; text-align: center; color: #ffffff;">
+                            <div style="background: linear-gradient(135deg, #0a192f 0%, #2572ab 100%); padding: 28px 24px; text-align: center; color: #ffffff;">
                                 <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">ICST Connect</h1>
                                 <p style="margin: 6px 0 0 0; font-size: 13px; opacity: 0.9;">Institute of Computer Science & Technology</p>
                             </div>
@@ -139,7 +139,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                                 <p style="margin: 0 0 20px 0; color: #475569; font-size: 14px; line-height: 1.5;">Here is your verification code to join ICST Connect:</p>
                                 
                                 <div style="text-align: center; margin: 24px 0;">
-                                    <div style="display: inline-block; font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #4f46e5; background: #f1f5f9; padding: 14px 28px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: monospace;">
+                                    <div style="display: inline-block; font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #2572ab; background: #eff6ff; padding: 14px 28px; border-radius: 12px; border: 1px solid #bfdbfe; font-family: monospace;">
                                         ${newOtp}
                                     </div>
                                 </div>
@@ -282,7 +282,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                     subject: 'Verify your ICST Connect Account',
                     html: `
                         <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                            <div style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 28px 24px; text-align: center; color: #ffffff;">
+                            <div style="background: linear-gradient(135deg, #0a192f 0%, #2572ab 100%); padding: 28px 24px; text-align: center; color: #ffffff;">
                                 <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">ICST Connect</h1>
                                 <p style="margin: 6px 0 0 0; font-size: 13px; opacity: 0.9;">Institute of Computer Science & Technology</p>
                             </div>
@@ -292,7 +292,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                                 <p style="margin: 0 0 20px 0; color: #475569; font-size: 14px; line-height: 1.5;">Your 4-digit verification code to join ICST Connect is:</p>
                                 
                                 <div style="text-align: center; margin: 24px 0;">
-                                    <div style="display: inline-block; font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #4f46e5; background: #f1f5f9; padding: 14px 28px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: monospace;">
+                                    <div style="display: inline-block; font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #2572ab; background: #eff6ff; padding: 14px 28px; border-radius: 12px; border: 1px solid #bfdbfe; font-family: monospace;">
                                         ${newOtp}
                                     </div>
                                 </div>
@@ -336,12 +336,12 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         <div className="fixed inset-0 z-[1050] flex items-center justify-center">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
+                className="absolute inset-0 bg-[#0F172A]/45 backdrop-blur-xs transition-opacity duration-300"
                 onClick={onClose}
             ></div>
 
             {/* Modal Card */}
-            <div className="relative bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl w-full max-w-md p-0 overflow-hidden animate-in fade-in zoom-in duration-300 mx-4">
+            <div className="relative bg-[#FFFFFF] border border-slate-200/90 rounded-3xl shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] w-full max-w-md p-0 overflow-hidden animate-in fade-in zoom-in duration-300 mx-4">
 
                 <AuthHeader isLogin={isLogin} onClose={onClose} />
 
@@ -390,8 +390,8 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                         )}
 
                         {error && (
-                            <div className={`flex items-start gap-2 p-3 rounded-xl text-sm ${error.includes('sent') ? 'bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-rose-950/40 text-red-600 dark:text-rose-400 border border-red-200 dark:border-rose-900/50'}`}>
-                                {error.includes('sent') ? <CheckCircle className="mt-0.5" size={16} /> : <AlertCircle className="mt-0.5" size={16} />}
+                            <div className={`flex items-start gap-2 p-3 rounded-xl text-sm ${error.includes('sent') ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
+                                {error.includes('sent') ? <CheckCircle className="mt-0.5 shrink-0" size={16} /> : <AlertCircle className="mt-0.5 shrink-0" size={16} />}
                                 <span>{error}</span>
                             </div>
                         )}
@@ -416,48 +416,44 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 // --- Subcomponents ---
 
 const AuthHeader = ({ isLogin, onClose }: { isLogin: boolean, onClose: () => void }) => (
-    <div className="bg-gradient-to-r from-indigo-600 to-violet-600 p-8 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full bg-white/10 opacity-30">
-            <div className="absolute -top-10 -left-10 w-40 h-40 bg-white rounded-full blur-3xl opacity-20"></div>
-            <div className="absolute top-10 -right-10 w-40 h-40 bg-pink-400 rounded-full blur-3xl opacity-20"></div>
-        </div>
-
+    <div className="bg-[#F8FAFC] border-b border-slate-200/90 p-7 text-center relative">
         <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors bg-white/10 hover:bg-white/20 rounded-full p-1 w-8 h-8 flex items-center justify-center backdrop-blur-md cursor-pointer"
+            aria-label="Close sign in dialog"
+            className="absolute top-4 right-4 text-[#475569] hover:text-[#0F172A] transition-colors bg-slate-200/70 hover:bg-slate-200 rounded-full p-1 w-8 h-8 flex items-center justify-center cursor-pointer"
         >
             <X size={18} />
         </button>
 
         <div className="relative z-10">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/20 backdrop-blur-md mb-4 shadow-lg ring-1 ring-white/30">
-                {isLogin ? <UserCircle className="text-2xl text-white" size={28} /> : <UserPlus className="text-2xl text-white" size={28} />}
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]/80 text-[#2572AB] mb-3.5">
+                {isLogin ? <UserCircle size={26} /> : <UserPlus size={26} />}
             </div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">
+            <h2 className="text-2xl font-semibold text-[#0F172A] tracking-tight">
                 {isLogin ? 'Welcome Back' : 'Join ICST Connect'}
             </h2>
-            <p className="text-indigo-100 text-sm mt-1 font-medium opacity-90">
-                {isLogin ? 'Please sign in to continue' : 'Start your learning journey today'}
+            <p className="text-[#475569] text-sm mt-1">
+                {isLogin ? 'Sign in to access your portal' : 'Create your ICST student account'}
             </p>
         </div>
     </div>
 )
 
 const AuthTabs = ({ isLogin, isForgotPassword, onTabChange }: { isLogin: boolean, isForgotPassword: boolean, onTabChange: (login: boolean) => void }) => (
-    <div className="flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-8 relative">
+    <div className="flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 mb-7 relative">
         <div
-            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-white dark:bg-slate-700 shadow-sm transition-all duration-300 ease-out ${isForgotPassword ? 'hidden' : isLogin ? 'left-1' : 'left-[calc(50%+4px)]'}`}
+            className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg bg-[#FFFFFF] shadow-xs transition-[left] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${isForgotPassword ? 'hidden' : isLogin ? 'left-1' : 'left-[calc(50%+4px)]'}`}
         ></div>
         <button
             type="button"
-            className={`flex-1 relative z-10 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-300 cursor-pointer ${isLogin && !isForgotPassword ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}
+            className={`flex-1 relative z-10 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer ${isLogin && !isForgotPassword ? 'text-[#2572AB]' : 'text-[#475569] hover:text-[#0F172A]'}`}
             onClick={() => onTabChange(true)}
         >
             Sign In
         </button>
         <button
             type="button"
-            className={`flex-1 relative z-10 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-300 cursor-pointer ${!isLogin && !isForgotPassword ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'}`}
+            className={`flex-1 relative z-10 py-2.5 text-sm font-semibold rounded-lg transition-colors duration-200 cursor-pointer ${!isLogin && !isForgotPassword ? 'text-[#2572AB]' : 'text-[#475569] hover:text-[#0F172A]'}`}
             onClick={() => onTabChange(false)}
         >
             Sign Up
@@ -466,13 +462,13 @@ const AuthTabs = ({ isLogin, isForgotPassword, onTabChange }: { isLogin: boolean
 )
 
 const AuthFooter = ({ onClose }: { onClose: () => void }) => (
-    <div className="px-8 pb-8 text-center space-y-4">
-        <div className="flex justify-center gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Link to="/teacher/login" onClick={onClose} className="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Teacher Login</Link>
-            <span className="text-slate-300 dark:text-slate-700">|</span>
-            <Link to="/admin/login" onClick={onClose} className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Admin Login</Link>
+    <div className="px-8 pb-7 text-center space-y-3">
+        <div className="flex justify-center gap-4 text-xs font-medium text-[#475569]">
+            <Link to="/teacher/login" onClick={onClose} className="hover:text-[#2572AB] transition-colors no-underline">Teacher Login</Link>
+            <span className="text-slate-300">|</span>
+            <Link to="/admin/login" onClick={onClose} className="hover:text-[#2572AB] transition-colors no-underline">Admin Login</Link>
         </div>
-        <p className="text-xs text-slate-400 dark:text-slate-500">
+        <p className="text-xs text-[#64748B]">
             By continuing, you agree to our Terms of Service and Privacy Policy.
         </p>
     </div>
@@ -480,19 +476,19 @@ const AuthFooter = ({ onClose }: { onClose: () => void }) => (
 
 const SuccessView = ({ otpType, onNavigate }: { otpType: string | null, onNavigate: () => void }) => (
     <div className="space-y-6 text-center animate-in fade-in zoom-in duration-300 py-4">
-        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-green-100 dark:bg-green-950/60 mb-2 ring-8 ring-green-50 dark:ring-green-900/30">
-            <Check className="text-4xl text-green-600 dark:text-green-400" size={40} />
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-200 mb-2">
+            <Check className="text-emerald-600" size={38} />
         </div>
         <div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Verified!</h3>
-            <p className="text-slate-500 dark:text-slate-400 max-w-[260px] mx-auto">
-                Your email has been successfully verified. You can now proceed to your dashboard.
+            <h3 className="text-2xl font-semibold text-[#0F172A] mb-2">Account Verified</h3>
+            <p className="text-[#475569] max-w-[260px] mx-auto text-sm">
+                Your email has been verified. You can now proceed to your dashboard.
             </p>
         </div>
         <button
             type="button"
             onClick={onNavigate}
-            className="w-full py-3.5 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-green-500/30 transform hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+            className="w-full py-3.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold rounded-xl shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] transition-[background-color,box-shadow] duration-200 cursor-pointer"
         >
             Go to {otpType === 'recovery' ? 'Reset Password' : 'Dashboard'}
         </button>
@@ -520,26 +516,26 @@ const OtpInput = ({
 }) => (
     <div className="space-y-4 animate-in fade-in zoom-in duration-300">
         <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-indigo-50 dark:bg-indigo-950/60 mb-3 border border-indigo-100 dark:border-indigo-800">
-                <ShieldCheck className="text-2xl text-indigo-600 dark:text-indigo-400" size={28} />
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/80 mb-3">
+                <ShieldCheck className="text-[#2572AB]" size={26} />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">Enter Verification Code</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <h3 className="text-xl font-semibold text-[#0F172A]">Enter Verification Code</h3>
+            <p className="text-sm text-[#475569] mt-1">
                 {otpType === 'recovery' ? (
-                    <>Enter the 6-digit OTP code sent to <span className="font-semibold text-slate-700 dark:text-slate-200">{email}</span>.</>
+                    <>Enter the 6-digit OTP code sent to <span className="font-semibold text-[#0F172A]">{email}</span>.</>
                 ) : (
-                    <>We sent a verification code to <span className="font-semibold text-slate-700 dark:text-slate-200">{email}</span>.</>
+                    <>We sent a verification code to <span className="font-semibold text-[#0F172A]">{email}</span>.</>
                 )}
             </p>
         </div>
 
         <div>
-            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1 mb-2 block">Verification Code</label>
+            <label className="text-xs font-medium text-[#475569] ml-1 mb-2 block">Verification Code</label>
             <input
                 type="text"
                 required
                 maxLength={otpType === 'signup' ? 4 : 6}
-                className="w-full text-center text-2xl tracking-[0.5em] py-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-mono font-bold"
+                className="w-full text-center text-2xl tracking-[0.5em] py-4 bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-mono font-semibold"
                 placeholder={otpType === 'signup' ? "0000" : "000000"}
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').substring(0, otpType === 'signup' ? 4 : 6))}
@@ -550,7 +546,7 @@ const OtpInput = ({
             <button
                 type="button"
                 onClick={onCancel}
-                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium cursor-pointer"
+                className="text-[#2572AB] hover:text-[#1E5E91] font-medium cursor-pointer"
             >
                 Wrong email? Go back
             </button>
@@ -558,7 +554,7 @@ const OtpInput = ({
                 type="button"
                 disabled={resendCooldown > 0 || loading}
                 onClick={onResend}
-                className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-bold disabled:text-slate-400 dark:disabled:text-slate-600 disabled:cursor-not-allowed cursor-pointer"
+                className="text-[#2572AB] hover:text-[#1E5E91] font-semibold disabled:text-slate-400 disabled:cursor-not-allowed cursor-pointer"
             >
                 {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend Code'}
             </button>
@@ -569,23 +565,23 @@ const OtpInput = ({
 const ForgotPasswordInputs = ({ email, setEmail, onBack }: { email: string, setEmail: (e: string) => void, onBack: () => void }) => (
     <div className="space-y-1.5 animate-in fade-in slide-in-from-right-4 duration-300">
         <div className="text-center mb-4">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-indigo-50 dark:bg-indigo-950/60 mb-3">
-                <Key className="text-xl text-indigo-600 dark:text-indigo-400" size={24} />
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/80 mb-3">
+                <Key className="text-[#2572AB]" size={22} />
             </div>
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Forgot Password?</h3>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            <h3 className="text-lg font-semibold text-[#0F172A]">Forgot Password?</h3>
+            <p className="text-sm text-[#475569]">
                 Enter your email address to receive a verification code.
             </p>
         </div>
-        <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1">Email Address</label>
+        <label className="text-xs font-medium text-[#0F172A] ml-1">Email Address</label>
         <div className="relative group">
-            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500 transition-colors">
+            <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors">
                 <Mail size={18} />
             </span>
             <input
                 type="email"
                 required
-                className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-medium"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -594,7 +590,7 @@ const ForgotPasswordInputs = ({ email, setEmail, onBack }: { email: string, setE
         <button
             type="button"
             onClick={onBack}
-            className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium block text-center mt-2 cursor-pointer"
+            className="text-xs text-[#2572AB] hover:text-[#1E5E91] font-medium block text-center mt-2 cursor-pointer"
         >
             Back to Sign In
         </button>
@@ -605,15 +601,15 @@ const AuthInputs = ({ isLogin, email, setEmail, password, setPassword, fullName,
     <>
         {!isLogin && (
             <div className="space-y-1.5 animate-in fade-in slide-in-from-right-4 duration-300">
-                <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1">Full Name</label>
+                <label className="text-xs font-medium text-[#0F172A] ml-1">Full Name</label>
                 <div className="relative group">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500 transition-colors">
+                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors">
                         <User size={18} />
                     </span>
                     <input
                         type="text"
                         required
-                        className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                        className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-medium"
                         placeholder="John Doe"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
@@ -623,15 +619,15 @@ const AuthInputs = ({ isLogin, email, setEmail, password, setPassword, fullName,
         )}
 
         <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider ml-1">Email Address</label>
+            <label className="text-xs font-medium text-[#0F172A] ml-1">Email Address</label>
             <div className="relative group">
-                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500 transition-colors">
+                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors">
                     <Mail size={18} />
                 </span>
                 <input
                     type="email"
                     required
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                    className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-medium"
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -641,25 +637,25 @@ const AuthInputs = ({ isLogin, email, setEmail, password, setPassword, fullName,
 
         <div className="space-y-1.5">
             <div className="flex justify-between items-center px-1">
-                <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Password</label>
+                <label className="text-xs font-medium text-[#0F172A]">Password</label>
                 {isLogin && (
                     <button
                         type="button"
                         onClick={onForgotPassword}
-                        className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium cursor-pointer"
+                        className="text-xs text-[#2572AB] hover:text-[#1E5E91] font-medium cursor-pointer"
                     >
                         Forgot Password?
                     </button>
                 )}
             </div>
             <div className="relative group">
-                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 group-focus-within:text-indigo-500 transition-colors">
+                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors">
                     <Lock size={18} />
                 </span>
                 <input
                     type="password"
                     required
-                    className="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all font-medium"
+                    className="w-full pl-10 pr-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-medium"
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -673,7 +669,7 @@ const SubmitButton = ({ loading, isLogin, isForgotPassword, showOtpInput }: any)
     <button
         type="submit"
         disabled={loading}
-        className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/40 transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none mt-2 flex items-center justify-center gap-2"
+        className="w-full py-3.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold rounded-xl shadow-[0_12px_24px_-10px_rgba(15,23,42,0.28)] transition-[background-color,transform,box-shadow] duration-200 disabled:opacity-70 disabled:cursor-not-allowed mt-2 flex items-center justify-center gap-2 cursor-pointer"
     >
         {loading ? (
             <>

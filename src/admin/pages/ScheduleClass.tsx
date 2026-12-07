@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { addMonths, eachDayOfInterval, format, set, addMinutes } from 'date-fns'
 import { IconArrowLeft as ArrowLeft } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 import CourseSearchSelect from '../../components/admin/CourseSearchSelect'
 
@@ -144,15 +145,15 @@ export default function ScheduleClass() {
     return (
         <div className="max-w-2xl mx-auto">
             <div className="mb-8">
-                <button onClick={() => navigate('/admin/calendar')} className="text-slate-500 hover:text-slate-800 dark:hover:text-white flex items-center gap-2 mb-4 transition-colors">
+                <button onClick={() => navigate('/admin/calendar')} className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-4 transition-colors cursor-pointer">
                     <ArrowLeft size={16} />
                     Back to Calendar
                 </button>
-                <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Schedule New Class</h1>
-                <p className="text-slate-500 dark:text-slate-400 mt-1">Define recurring schedules for your courses.</p>
+                <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Schedule New Class</h1>
+                <p className="text-[#475569] mt-1">Define recurring schedules for your courses.</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 p-8 space-y-8 transition-colors">
+            <form onSubmit={handleSubmit} className="bg-[#FFFFFF] rounded-2xl shadow-sm border border-slate-200/90 p-8 space-y-8">
                 {/* 1. Select Course */}
                 <CourseSearchSelect
                     courses={courses}
@@ -166,43 +167,43 @@ export default function ScheduleClass() {
                 {/* 2. Schedule Details */}
                 <div className="grid grid-cols-2 gap-6">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Start Date</label>
+                        <label className="block text-sm font-medium text-[#0F172A] mb-2">Start Date</label>
                         <input
                             type="date"
                             required
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-colors"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">End Date (Auto)</label>
+                        <label className="block text-sm font-medium text-[#0F172A] mb-2">End Date (Auto)</label>
                         <input
                             type="text"
                             readOnly
                             value={previewEndDate ? format(previewEndDate, 'MMM dd, yyyy') : '-'}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#F8FAFC] text-[#475569] cursor-not-allowed"
                         />
                     </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-6">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Start Time</label>
+                        <label className="block text-sm font-medium text-[#0F172A] mb-2">Start Time</label>
                         <input
                             type="time"
                             required
                             value={startTime}
                             onChange={(e) => setStartTime(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-colors"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Duration</label>
+                        <label className="block text-sm font-medium text-[#0F172A] mb-2">Duration</label>
                         <select
                             value={durationMinutes}
                             onChange={(e) => setDurationMinutes(parseInt(e.target.value))}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-colors"
                         >
                             <option value={60}>1 Hour</option>
                             <option value={90}>1.5 Hours</option>
@@ -214,7 +215,7 @@ export default function ScheduleClass() {
 
                 {/* 3. Days Selection */}
                 <div>
-                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">Class Days</label>
+                    <label className="block text-sm font-medium text-[#0F172A] mb-3">Class Days</label>
                     <div className="flex flex-wrap gap-2">
                         {daysOfWeek.map(day => (
                             <button
@@ -222,10 +223,10 @@ export default function ScheduleClass() {
                                 type="button"
                                 onClick={() => toggleDay(day)}
                                 className={`
-                                    px-4 py-2 rounded-lg text-sm font-medium transition-all border
+                                    px-4 py-2 rounded-lg text-sm font-medium transition-colors border cursor-pointer
                                     ${selectedDays.includes(day)
-                                        ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/20'
-                                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
+                                        ? 'bg-[#2572AB] text-white border-[#2572AB]'
+                                        : 'bg-[#FFFFFF] text-[#475569] border-slate-200/90 hover:border-[#2572AB]/50 hover:bg-[#EFF6FF]/60'
                                     }
                                 `}
                             >
@@ -233,19 +234,19 @@ export default function ScheduleClass() {
                             </button>
                         ))}
                     </div>
-                    <p className="text-xs text-slate-400 dark:text-slate-500 mt-2">
+                    <p className="text-xs text-slate-500 mt-2">
                         Select the days when this class takes place (e.g., Mon, Wed).
                     </p>
                 </div>
 
                 {/* Submit */}
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+                <div className="pt-4 border-t border-slate-100 flex justify-end">
                     <button
                         type="submit"
                         disabled={submitting}
-                        className="px-8 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/20 disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2"
+                        className="px-8 py-3 bg-[#0F172A] text-white rounded-xl font-medium hover:bg-[#2572AB] transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 cursor-pointer"
                     >
-                        {submitting && <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>}
+                        {submitting && <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" />}
                         {submitting ? 'Generating Schedule...' : 'Create Class Schedule'}
                     </button>
                 </div>

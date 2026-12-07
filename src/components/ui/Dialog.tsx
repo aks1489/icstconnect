@@ -79,7 +79,7 @@ export const Dialog: React.FC<DialogProps> = ({
         >
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+                className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
                 onClick={onClose}
                 aria-hidden="true"
             />
@@ -89,19 +89,19 @@ export const Dialog: React.FC<DialogProps> = ({
                 ref={dialogRef}
                 tabIndex={-1}
                 className={`
-                    relative w-full ${maxWidthClasses[maxWidth]} my-8 p-6 rounded-2xl bg-white dark:bg-slate-900
-                    border border-slate-200 dark:border-slate-800 shadow-2xl z-10
+                    relative w-full ${maxWidthClasses[maxWidth]} my-8 p-6 rounded-2xl bg-[#FFFFFF]
+                    border border-slate-200/90 shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] z-10
                     animate-in zoom-in-95 duration-200 focus:outline-none max-h-[90vh] flex flex-col
                     ${className}
                 `}
             >
                 {(title || description) && (
-                    <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
+                    <div className="flex items-start justify-between pb-4 border-b border-slate-200/75 shrink-0">
                         <div>
                             {title && (
                                 <h3
                                     id="dialog-title"
-                                    className="text-lg font-bold text-slate-900 dark:text-slate-100"
+                                    className="text-lg font-semibold text-[#0F172A]"
                                 >
                                     {title}
                                 </h3>
@@ -109,7 +109,7 @@ export const Dialog: React.FC<DialogProps> = ({
                             {description && (
                                 <p
                                     id="dialog-description"
-                                    className="mt-1 text-sm text-slate-500 dark:text-slate-400"
+                                    className="mt-1 text-sm text-[#475569]"
                                 >
                                     {description}
                                 </p>
@@ -118,7 +118,7 @@ export const Dialog: React.FC<DialogProps> = ({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                             aria-label="Close dialog"
                         >
                             <IconX size={18} />

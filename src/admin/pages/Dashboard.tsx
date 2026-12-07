@@ -13,6 +13,7 @@ import {
     IconMail as Mail,
     IconArrowUpRight as ArrowUpRight
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { resolveAdminPath } from '../../utils/subdomain'
 
 export default function AdminDashboard() {
@@ -62,10 +63,9 @@ export default function AdminDashboard() {
 
     if (loading) {
         return (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-pulse">
-                {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="h-32 bg-slate-200 dark:bg-slate-800 rounded-2xl"></div>
-                ))}
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-12 flex flex-col items-center justify-center gap-3">
+                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                <p className="text-sm font-medium text-[#475569]">Loading dashboard metrics...</p>
             </div>
         )
     }
@@ -75,38 +75,34 @@ export default function AdminDashboard() {
             label: 'Total Students',
             value: stats.students,
             icon: Users,
-            color: 'from-blue-500 to-blue-600',
-            bg: 'bg-blue-50 dark:bg-blue-950/40',
-            textColor: 'text-blue-600 dark:text-blue-400',
+            bg: 'bg-[#EFF6FF] border border-[#BFDBFE]/90',
+            textColor: 'text-[#2572AB]',
             path: resolveAdminPath('/admin/students')
         },
         {
             label: 'Active Courses',
             value: stats.courses,
             icon: BookText,
-            color: 'from-emerald-500 to-emerald-600',
-            bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-            textColor: 'text-emerald-600 dark:text-emerald-400',
+            bg: 'bg-emerald-50 border border-emerald-200/90',
+            textColor: 'text-emerald-700',
             path: resolveAdminPath('/admin/courses')
         },
         {
             label: 'Scheduled Classes',
             value: stats.classes,
             icon: CalendarCheck,
-            color: 'from-violet-500 to-violet-600',
-            bg: 'bg-violet-50 dark:bg-violet-950/40',
-            textColor: 'text-violet-600 dark:text-violet-400',
+            bg: 'bg-[#EFF6FF] border border-[#BFDBFE]/90',
+            textColor: 'text-[#2572AB]',
             path: resolveAdminPath('/admin/classes')
         },
         {
             label: 'Discount Claims',
             value: stats.discountClaims,
             badge: stats.pendingClaims > 0 ? `${stats.pendingClaims} pending` : undefined,
-            badgeColor: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300 border-amber-300 dark:border-amber-700/60',
+            badgeColor: 'bg-amber-50 text-amber-800 border-amber-200/90',
             icon: Discount,
-            color: 'from-amber-500 to-amber-600',
-            bg: 'bg-amber-50 dark:bg-amber-950/40',
-            textColor: 'text-amber-600 dark:text-amber-400',
+            bg: 'bg-amber-50 border border-amber-200/90',
+            textColor: 'text-amber-700',
             path: resolveAdminPath('/admin/discount-claims')
         }
     ]
@@ -115,10 +111,10 @@ export default function AdminDashboard() {
         <div>
             <div className="mb-8 flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Dashboard Overview</h1>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1">Welcome back to your control center.</p>
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Dashboard Overview</h1>
+                    <p className="text-[#475569] mt-1">Welcome back to your control center.</p>
                 </div>
-                <button className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-sky-600 text-white rounded-lg hover:bg-slate-800 dark:hover:bg-sky-500 transition-colors shadow-lg shadow-slate-900/20">
+                <button className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white text-sm font-medium rounded-xl transition-colors cursor-pointer">
                     <CloudDownload size={18} />
                     <span>Generate Report</span>
                 </button>
@@ -126,23 +122,23 @@ export default function AdminDashboard() {
 
             {/* Pending Discount Claims Alert Banner */}
             {stats.pendingClaims > 0 && (
-                <div className="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 shrink-0">
                             <Discount size={22} />
                         </div>
                         <div>
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                            <h4 className="text-sm font-semibold text-[#0F172A]">
                                 {stats.pendingClaims} New Discount {stats.pendingClaims === 1 ? 'Claim' : 'Claims'} Awaiting Review
                             </h4>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-xs text-[#475569]">
                                 Prospective students have claimed course vouchers that require status updates or follow-up.
                             </p>
                         </div>
                     </div>
                     <Link
                         to={resolveAdminPath('/admin/discount-claims')}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl transition-colors shadow-sm whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl transition-colors whitespace-nowrap"
                     >
                         <span>Review Claims</span>
                         <ChevronRight size={14} />
@@ -155,28 +151,28 @@ export default function AdminDashboard() {
                     <div
                         key={index}
                         onClick={() => navigate(stat.path)}
-                        className="group bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-800 hover:-translate-y-1 cursor-pointer relative"
+                        className="group bg-[#FFFFFF] p-6 rounded-2xl shadow-sm hover:shadow-md transition-[border-color,box-shadow] duration-200 border border-slate-200/90 hover:border-[#2572AB]/50 cursor-pointer relative"
                     >
                         <div className="flex items-center justify-between mb-4">
-                            <div className={`p-3 rounded-xl ${stat.bg} group-hover:scale-110 transition-transform duration-300`}>
+                            <div className={`p-3 rounded-xl ${stat.bg}`}>
                                 <stat.icon className={`text-2xl ${stat.textColor}`} size={24} />
                             </div>
                             <div className="flex items-center gap-1.5">
                                 {stat.badge ? (
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider border ${stat.badgeColor}`}>
+                                    <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${stat.badgeColor}`}>
                                         {stat.badge}
                                     </span>
                                 ) : (
-                                    <span className="text-xs font-semibold text-slate-400 dark:text-slate-400 bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-full uppercase tracking-wider">
+                                    <span className="text-xs font-medium text-[#2572AB] bg-[#EFF6FF] border border-[#BFDBFE]/90 px-2.5 py-1 rounded-full">
                                         Realtime
                                     </span>
                                 )}
-                                <ArrowUpRight className="text-slate-300 dark:text-slate-600 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" size={16} />
+                                <ArrowUpRight className="text-slate-300 group-hover:text-[#2572AB] transition-colors" size={16} />
                             </div>
                         </div>
                         <div>
-                            <h3 className="text-3xl font-bold text-slate-800 dark:text-white mb-1">{stat.value}</h3>
-                            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">{stat.label}</p>
+                            <h3 className="text-3xl font-bold tabular-nums text-[#0F172A] mb-1">{stat.value}</h3>
+                            <p className="text-sm text-[#475569] font-medium">{stat.label}</p>
                         </div>
                     </div>
                 ))}
@@ -184,69 +180,76 @@ export default function AdminDashboard() {
 
             {/* Quick Actions / Recent Activity */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-4">Quick Actions</h3>
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl shadow-sm border border-slate-200/90">
+                    <h3 className="text-lg font-semibold text-[#0F172A] mb-4">Quick Actions</h3>
                     <div className="grid grid-cols-2 gap-4">
                         <button
                             onClick={() => navigate(resolveAdminPath('/admin/students'))}
-                            className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all duration-200 group text-left cursor-pointer"
+                            className="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200/90 bg-[#F8FAFC] hover:border-[#2572AB] hover:bg-[#EFF6FF] transition-colors group text-left cursor-pointer"
                         >
-                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2 group-hover:bg-indigo-200 dark:group-hover:bg-indigo-900/60 transition-colors">
-                                <UserPlus className="text-slate-600 dark:text-slate-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400" size={24} />
+                            <div className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center mb-2 group-hover:border-[#BFDBFE]/90 group-hover:bg-[#EFF6FF] transition-colors">
+                                <UserPlus className="text-[#475569] group-hover:text-[#2572AB] transition-colors" size={22} />
                             </div>
-                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-indigo-700 dark:group-hover:text-indigo-400 text-center">Manage Students</span>
+                            <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2572AB] text-center transition-colors">Manage Students</span>
                         </button>
                         <button
                             onClick={() => navigate(resolveAdminPath('/admin/courses/new'))}
-                            className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-all duration-200 group text-left cursor-pointer"
+                            className="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200/90 bg-[#F8FAFC] hover:border-[#2572AB] hover:bg-[#EFF6FF] transition-colors group text-left cursor-pointer"
                         >
-                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2 group-hover:bg-emerald-200 dark:group-hover:bg-emerald-900/60 transition-colors">
-                                <Book className="text-slate-600 dark:text-slate-300 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" size={24} />
+                            <div className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center mb-2 group-hover:border-[#BFDBFE]/90 group-hover:bg-[#EFF6FF] transition-colors">
+                                <Book className="text-[#475569] group-hover:text-[#2572AB] transition-colors" size={22} />
                             </div>
-                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 text-center">New Course</span>
+                            <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2572AB] text-center transition-colors">New Course</span>
                         </button>
                         <button
                             onClick={() => navigate(resolveAdminPath('/admin/discount-claims'))}
-                            className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-amber-500 dark:hover:border-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-all duration-200 group text-left cursor-pointer"
+                            className="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200/90 bg-[#F8FAFC] hover:border-[#2572AB] hover:bg-[#EFF6FF] transition-colors group text-left cursor-pointer"
                         >
-                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2 group-hover:bg-amber-200 dark:group-hover:bg-amber-900/60 transition-colors">
-                                <Discount className="text-slate-600 dark:text-slate-300 group-hover:text-amber-600 dark:group-hover:text-amber-400" size={24} />
+                            <div className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center mb-2 group-hover:border-[#BFDBFE]/90 group-hover:bg-[#EFF6FF] transition-colors">
+                                <Discount className="text-[#475569] group-hover:text-[#2572AB] transition-colors" size={22} />
                             </div>
-                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-amber-700 dark:group-hover:text-amber-400 text-center">Discount Claims</span>
+                            <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2572AB] text-center transition-colors">Discount Claims</span>
                         </button>
                         <button
                             onClick={() => navigate(resolveAdminPath('/admin/mailbox'))}
-                            className="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-all duration-200 group text-left cursor-pointer"
+                            className="flex flex-col items-center justify-center p-4 rounded-xl border border-slate-200/90 bg-[#F8FAFC] hover:border-[#2572AB] hover:bg-[#EFF6FF] transition-colors group text-left cursor-pointer"
                         >
-                            <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mb-2 group-hover:bg-blue-200 dark:group-hover:bg-blue-900/60 transition-colors">
-                                <Mail className="text-slate-600 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400" size={24} />
+                            <div className="w-10 h-10 rounded-full bg-[#FFFFFF] border border-slate-200/90 flex items-center justify-center mb-2 group-hover:border-[#BFDBFE]/90 group-hover:bg-[#EFF6FF] transition-colors">
+                                <Mail className="text-[#475569] group-hover:text-[#2572AB] transition-colors" size={22} />
                             </div>
-                            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300 group-hover:text-blue-700 dark:group-hover:text-blue-400 text-center">Institution Mailbox</span>
+                            <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#2572AB] text-center transition-colors">Institution Mailbox</span>
                         </button>
                     </div>
                 </div>
 
-                <div className="bg-gradient-to-br from-slate-900 to-indigo-900 p-6 rounded-2xl shadow-lg text-white">
-                    <h3 className="text-lg font-bold mb-2">System Status</h3>
-                    <p className="text-indigo-200 text-sm mb-6">Your system is running smoothly.</p>
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col justify-between">
+                    <div className="mb-6 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
+                        <div>
+                            <h3 className="text-lg font-semibold text-[#0F172A] mb-1">System Status</h3>
+                            <p className="text-[#475569] text-sm">Platform services and inquiry queues are operational.</p>
+                        </div>
+                        <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/90 shrink-0">
+                            Live Monitor
+                        </span>
+                    </div>
 
                     <div className="space-y-4">
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-indigo-200">Database Connection</span>
-                            <span className="flex items-center gap-2 text-emerald-400">
-                                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <div className="flex items-center justify-between text-sm p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+                            <span className="text-[#475569] font-medium">Database Connection</span>
+                            <span className="flex items-center gap-2 font-semibold text-emerald-700">
+                                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                                 Connected
                             </span>
                         </div>
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-indigo-200">Pending Discount Inquiries</span>
-                            <span className="font-semibold text-amber-300">
+                        <div className="flex items-center justify-between text-sm p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+                            <span className="text-[#475569] font-medium">Pending Discount Inquiries</span>
+                            <span className={`font-semibold tabular-nums ${stats.pendingClaims > 0 ? 'text-amber-700' : 'text-[#0F172A]'}`}>
                                 {stats.pendingClaims > 0 ? `${stats.pendingClaims} Action Required` : 'All Caught Up'}
                             </span>
                         </div>
-                        <div className="flex items-center justify-between text-sm">
-                            <span className="text-indigo-200">Last Setup Check</span>
-                            <span className="text-white font-mono">Just now</span>
+                        <div className="flex items-center justify-between text-sm p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+                            <span className="text-[#475569] font-medium">Last Setup Check</span>
+                            <span className="text-[#0F172A] font-mono text-xs font-semibold">Just now</span>
                         </div>
                     </div>
                 </div>

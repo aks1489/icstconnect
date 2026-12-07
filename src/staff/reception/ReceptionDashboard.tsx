@@ -73,7 +73,7 @@ export default function ReceptionDashboard() {
         }
 
         setEnquiries([newEntry, ...enquiries])
-        showToast('Enquiry logged successfully!', 'success')
+        showToast('Enquiry logged successfully', 'success')
         setEnquiryForm({ studentName: '', guardianName: '', phone: '', course: '', notes: '' })
         setIsAddEnquiryOpen(false)
     }
@@ -83,11 +83,11 @@ export default function ReceptionDashboard() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-black text-slate-800 dark:text-white flex items-center gap-2">
-                        <PhoneCall className="text-amber-500" size={28} />
-                        Front Desk & Reception Hub
+                    <h1 className="text-2xl font-semibold text-[#0F172A] flex items-center gap-2">
+                        <PhoneCall className="text-[#2572AB]" size={28} />
+                        Front Desk &amp; Reception Hub
                     </h1>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 mt-0.5">
                         Welcome back, {profile?.full_name || 'Reception In-Charge'} • Institute Front Desk Operations
                     </p>
                 </div>
@@ -95,80 +95,80 @@ export default function ReceptionDashboard() {
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setActiveTab('frontdesk')}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'frontdesk'
-                            ? 'bg-amber-500 text-white shadow-md shadow-amber-500/25'
-                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'frontdesk'
+                            ? 'bg-[#2572AB] text-white'
+                            : 'bg-[#FFFFFF] border border-slate-200/90 text-slate-700 hover:bg-slate-100/80'
                             }`}
                     >
                         Front Desk Operations
                     </button>
                     <button
                         onClick={() => setActiveTab('payslips')}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === 'payslips'
-                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/25'
-                            : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                        className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${activeTab === 'payslips'
+                            ? 'bg-[#2572AB] text-white'
+                            : 'bg-[#FFFFFF] border border-slate-200/90 text-slate-700 hover:bg-slate-100/80'
                             }`}
                     >
-                        My Payslips & Salary
+                        My Payslips &amp; Salary
                     </button>
                 </div>
             </div>
 
             {/* TAB CONTENT */}
             {activeTab === 'payslips' ? (
-                <MyPayslips />
+                <MyPayslips embedded />
             ) : (
                 <div className="space-y-6">
                     {/* Operational KPIs */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                <span>Today's Visitors</span>
-                                <Users size={18} className="text-amber-500" />
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                                <span>Today&apos;s Visitors</span>
+                                <Users size={18} className="text-[#2572AB]" />
                             </div>
-                            <p className="text-2xl font-black text-slate-900 dark:text-white">
+                            <p className="text-2xl font-semibold text-[#0F172A]">
                                 {visitors.length}
                             </p>
-                            <p className="text-[11px] text-slate-400">Walk-ins logged today</p>
+                            <p className="text-[11px] text-slate-500">Walk-ins logged today</p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                                 <span>Active Enquiries</span>
-                                <ClipboardList size={18} className="text-blue-500" />
+                                <ClipboardList size={18} className="text-[#2572AB]" />
                             </div>
-                            <p className="text-2xl font-black text-blue-600 dark:text-blue-400">
+                            <p className="text-2xl font-semibold text-[#2572AB]">
                                 {enquiries.length}
                             </p>
-                            <p className="text-[11px] text-slate-400">Prospective student intake</p>
+                            <p className="text-[11px] text-slate-500">Prospective student intake</p>
                         </div>
 
-                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs space-y-1">
+                            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
                                 <span>Front Desk In-Charge</span>
-                                <Clock size={18} className="text-emerald-500" />
+                                <Clock size={18} className="text-emerald-600" />
                             </div>
-                            <p className="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+                            <p className="text-sm font-semibold text-[#0F172A] truncate">
                                 {profile?.full_name || 'Staff User'}
                             </p>
-                            <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Active On Duty</p>
+                            <p className="text-[11px] text-emerald-600 font-semibold">Active On Duty</p>
                         </div>
                     </div>
 
                     {/* Quick Enquiries Logger & List */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         {/* Enquiries Card */}
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+                        <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
                             <div className="flex items-center justify-between">
                                 <div>
-                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                                    <h2 className="text-base font-semibold text-[#0F172A]">
                                         Admission Enquiries
-                                    </h3>
-                                    <p className="text-xs text-slate-400">Prospective student inquiries</p>
+                                    </h2>
+                                    <p className="text-xs text-slate-500">Prospective student inquiries</p>
                                 </div>
                                 <button
                                     onClick={() => setIsAddEnquiryOpen(!isAddEnquiryOpen)}
-                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition-all shadow-sm cursor-pointer"
+                                    className="flex items-center gap-1.5 px-3 py-1.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                                 >
                                     <Plus size={14} />
                                     <span>New Enquiry</span>
@@ -177,7 +177,7 @@ export default function ReceptionDashboard() {
 
                             {/* Add Form */}
                             {isAddEnquiryOpen && (
-                                <form onSubmit={handleAddEnquiry} className="p-4 bg-amber-50/50 dark:bg-amber-950/20 rounded-xl border border-amber-200 dark:border-amber-900/40 space-y-3">
+                                <form onSubmit={handleAddEnquiry} className="p-4 bg-[#EFF6FF]/60 rounded-xl border border-[#BFDBFE]/80 space-y-3">
                                     <div className="grid grid-cols-2 gap-2">
                                         <input
                                             type="text"
@@ -185,7 +185,7 @@ export default function ReceptionDashboard() {
                                             placeholder="Candidate Name *"
                                             value={enquiryForm.studentName}
                                             onChange={e => setEnquiryForm({ ...enquiryForm, studentName: e.target.value })}
-                                            className="text-xs p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
+                                            className="text-xs p-2.5 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:ring-2 focus:ring-[#2572AB]"
                                         />
                                         <input
                                             type="tel"
@@ -193,7 +193,7 @@ export default function ReceptionDashboard() {
                                             placeholder="Contact Phone *"
                                             value={enquiryForm.phone}
                                             onChange={e => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
-                                            className="text-xs p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
+                                            className="text-xs p-2.5 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:ring-2 focus:ring-[#2572AB]"
                                         />
                                     </div>
                                     <input
@@ -201,19 +201,19 @@ export default function ReceptionDashboard() {
                                         placeholder="Course Interested in (e.g. Java, Python, Web Dev)"
                                         value={enquiryForm.course}
                                         onChange={e => setEnquiryForm({ ...enquiryForm, course: e.target.value })}
-                                        className="w-full text-xs p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
+                                        className="w-full text-xs p-2.5 rounded-lg border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] outline-none focus:ring-2 focus:ring-[#2572AB]"
                                     />
                                     <div className="flex justify-end gap-2">
                                         <button
                                             type="button"
                                             onClick={() => setIsAddEnquiryOpen(false)}
-                                            className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700"
+                                            className="px-3 py-1.5 text-xs text-slate-600 hover:text-[#0F172A] cursor-pointer"
                                         >
                                             Cancel
                                         </button>
                                         <button
                                             type="submit"
-                                            className="px-4 py-1.5 bg-amber-500 text-white rounded-lg text-xs font-bold"
+                                            className="px-4 py-1.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                                         >
                                             Save Entry
                                         </button>
@@ -224,12 +224,12 @@ export default function ReceptionDashboard() {
                             {/* Enquiries List */}
                             <div className="space-y-2.5">
                                 {enquiries.map(enq => (
-                                    <div key={enq.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                                    <div key={enq.id} className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex justify-between items-center text-xs">
                                         <div>
-                                            <div className="font-bold text-slate-800 dark:text-slate-200">{enq.studentName}</div>
+                                            <div className="font-semibold text-[#0F172A]">{enq.studentName}</div>
                                             <div className="text-[11px] text-slate-500 font-mono">{enq.phone} • {enq.course}</div>
                                         </div>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${enq.status === 'new' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}`}>
+                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase border ${enq.status === 'new' ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/80' : 'bg-emerald-50 text-emerald-700 border-emerald-200'}`}>
                                             {enq.status}
                                         </span>
                                     </div>
@@ -238,26 +238,26 @@ export default function ReceptionDashboard() {
                         </div>
 
                         {/* Visitors Registry */}
-                        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+                        <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
                             <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                                    Visitor Log & Daily Registry
-                                </h3>
-                                <p className="text-xs text-slate-400">Campus front desk entries</p>
+                                <h2 className="text-base font-semibold text-[#0F172A]">
+                                    Visitor Log &amp; Daily Registry
+                                </h2>
+                                <p className="text-xs text-slate-500">Campus front desk entries</p>
                             </div>
 
                             <div className="space-y-2.5">
                                 {visitors.map(vis => (
-                                    <div key={vis.id} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs">
+                                    <div key={vis.id} className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex justify-between items-center text-xs">
                                         <div>
-                                            <div className="font-bold text-slate-800 dark:text-slate-200">{vis.name}</div>
+                                            <div className="font-semibold text-[#0F172A]">{vis.name}</div>
                                             <div className="text-[11px] text-slate-500">{vis.purpose} • <span className="font-mono">{vis.timestamp}</span></div>
                                         </div>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${vis.status === 'arrived'
-                                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize border ${vis.status === 'arrived'
+                                            ? 'bg-amber-50 text-amber-700 border-amber-200'
                                             : vis.status === 'departed'
-                                                ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                                ? 'bg-slate-100 text-slate-600 border-slate-200'
+                                                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                             }`}>
                                             {vis.status.replace('_', ' ')}
                                         </span>

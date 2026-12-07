@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { IconX as X, IconAlertTriangle as AlertTriangle, IconCheck as Check } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 
 interface CreateTeacherModalProps {
@@ -82,29 +83,29 @@ export default function CreateTeacherModal({ isOpen, onClose, onSuccess }: Creat
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200">
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
-                    <h3 className="text-lg font-bold text-slate-800 dark:text-white">Add New Teacher</h3>
-                    <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#FFFFFF] rounded-2xl w-full max-w-md shadow-xl overflow-hidden border border-slate-200/90 animate-in zoom-in-95 duration-200">
+                <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC]">
+                    <h3 className="text-lg font-semibold text-[#0F172A]">Add New Teacher</h3>
+                    <button onClick={onClose} className="text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer">
                         <X size={20} />
                     </button>
                 </div>
 
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                     {error && (
-                        <div className="p-3 bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-sm rounded-xl border border-red-100 dark:border-red-900/50 flex items-center gap-2">
+                        <div className="p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200 flex items-center gap-2">
                             <AlertTriangle size={16} className="shrink-0" />
                             {error}
                         </div>
                     )}
 
                     <div>
-                        <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                        <label className="block text-sm font-semibold text-[#0F172A] mb-1">Full Name</label>
                         <input
                             type="text"
                             required
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                             placeholder="e.g. John Doe"
                             value={formData.fullName}
                             onChange={e => setFormData({ ...formData, fullName: e.target.value })}
@@ -112,11 +113,11 @@ export default function CreateTeacherModal({ isOpen, onClose, onSuccess }: Creat
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+                        <label className="block text-sm font-semibold text-[#0F172A] mb-1">Email Address</label>
                         <input
                             type="email"
                             required
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                             placeholder="e.g. john@school.com"
                             value={formData.email}
                             onChange={e => setFormData({ ...formData, email: e.target.value })}
@@ -124,12 +125,12 @@ export default function CreateTeacherModal({ isOpen, onClose, onSuccess }: Creat
                     </div>
 
                     <div>
-                        <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+                        <label className="block text-sm font-semibold text-[#0F172A] mb-1">Password</label>
                         <input
                             type="password"
                             required
                             minLength={6}
-                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                             placeholder="Min 6 chars"
                             value={formData.password}
                             onChange={e => setFormData({ ...formData, password: e.target.value })}
@@ -140,17 +141,17 @@ export default function CreateTeacherModal({ isOpen, onClose, onSuccess }: Creat
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-2.5 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all"
+                            className="flex-1 py-2.5 border border-slate-200 bg-[#FFFFFF] text-[#475569] font-semibold rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading}
-                            className="flex-1 py-2.5 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-600/20 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                            className="flex-1 py-2.5 bg-[#2572AB] text-white font-semibold rounded-xl hover:bg-[#1E5E91] transition-colors shadow-xs disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                         >
                             {loading ? (
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                <ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Creating teacher" />
                             ) : (
                                 <>
                                     <Check size={18} />

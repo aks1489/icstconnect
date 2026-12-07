@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useTheme, type Theme } from '../../contexts/ThemeContext'
+import { SITE_THEME_LOCKED_LIGHT, useTheme, type Theme } from '../../contexts/ThemeContext'
 import { IconSun, IconMoon, IconDeviceDesktop } from '@tabler/icons-react'
 
 export interface ThemeToggleProps {
@@ -11,6 +11,10 @@ export interface ThemeToggleProps {
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', showLabel = false }) => {
     const { theme, setTheme, resolvedTheme } = useTheme()
     const [isRotating, setIsRotating] = useState(false)
+
+    if (SITE_THEME_LOCKED_LIGHT) {
+        return null
+    }
 
     const cycleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
         let nextTheme: Theme = 'light'

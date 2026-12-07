@@ -40,7 +40,7 @@ const Home = () => {
                         '@type': 'ContactPoint',
                         telephone: '+91-8158031706',
                         contactType: 'admissions',
-                        email: 'icstconnect@gmail.com'
+                        email: 'info@icstconnect.in'
                     },
                     sameAs: [
                         'https://www.facebook.com/icstconnect',

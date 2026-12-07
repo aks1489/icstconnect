@@ -24,6 +24,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useToast } from '../../contexts/ToastContext'
 import { verifySmtpConnection, sendEmail } from '../../services/emailService'
+import { ThinkingOrb } from 'thinking-orbs'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import SEOHead from '../../components/common/SEOHead'
 
@@ -77,7 +78,7 @@ export default function SuperAdminAccountManager() {
     const [isSmtpModalOpen, setIsSmtpModalOpen] = useState(false)
     const [smtpStatus, setSmtpStatus] = useState<'idle' | 'checking' | 'connected' | 'error'>('idle')
     const [smtpInfo, setSmtpInfo] = useState<{ host?: string; port?: number; user?: string; error?: string } | null>(null)
-    const [testEmailAddress, setTestEmailAddress] = useState(profile?.email || 'akash.sarkar1489@gmail.com')
+    const [testEmailAddress, setTestEmailAddress] = useState(profile?.email || 'info@icstconnect.in')
     const [testEmailSending, setTestEmailSending] = useState(false)
     const [testEmailResult, setTestEmailResult] = useState<{ success: boolean; message?: string; error?: string; messageId?: string } | null>(null)
 
@@ -113,7 +114,7 @@ export default function SuperAdminAccountManager() {
                 subject: 'ICST Connect - Live SMTP Diagnostics Test',
                 html: `
                     <div style="font-family: Arial, sans-serif; max-width: 550px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
-                        <div style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); padding: 24px; text-align: center; color: white;">
+                        <div style="background: #0F172A; padding: 24px; text-align: center; color: white;">
                             <h2 style="margin: 0; font-size: 22px;">SMTP Diagnostics Test</h2>
                             <p style="margin: 4px 0 0 0; font-size: 13px; opacity: 0.9;">Institute of Computer Science & Technology</p>
                         </div>
@@ -123,7 +124,7 @@ export default function SuperAdminAccountManager() {
                             <div style="background: #f8fafc; border-left: 4px solid #10b981; padding: 12px 16px; border-radius: 4px; font-size: 13px; color: #334155;">
                                 <div><strong>Timestamp:</strong> ${new Date().toLocaleString()}</div>
                                 <div><strong>Relay Host:</strong> smtp.gmail.com:465</div>
-                                <div><strong>Authorized User:</strong> icstconnect@gmail.com</div>
+                                <div><strong>Authorized User:</strong> {smtpInfo?.user || 'info@icstconnect.in'}</div>
                                 <div><strong>Recipient:</strong> ${testEmailAddress}</div>
                             </div>
                         </div>
@@ -343,28 +344,28 @@ export default function SuperAdminAccountManager() {
                     canonical="/admin/management-accounts"
                     noindex={true}
                 />
-                <div className="max-w-md w-full p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+                <div className="max-w-md w-full p-8 rounded-3xl bg-[#FFFFFF] border border-slate-200/90 shadow-lg text-center space-y-4">
+                    <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-700 mx-auto flex items-center justify-center">
                         <ShieldLock size={36} />
                     </div>
                     <div className="space-y-1">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
                             Super Administrator Only
                         </span>
-                        <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                        <h2 className="text-xl font-semibold text-[#0F172A]">
                             Account Creation Gate
                         </h2>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[#475569] leading-relaxed">
                         Institutional governance dictates that <strong>only the Super Administrator (Owner & Lead Dev)</strong> has the authority to provision, modify roles, or decommission management & staff accounts.
                     </p>
-                    <p className="text-[11px] text-slate-400 italic">
-                        Signed in role: <span className="font-bold text-slate-700 dark:text-slate-300">{profile?.role || 'Guest'}</span>
+                    <p className="text-[11px] text-slate-500">
+                        Signed in role: <span className="font-semibold text-[#0F172A]">{profile?.role || 'Guest'}</span>
                     </p>
                     <div className="pt-2">
                         <Link
                             to="/admin/dashboard"
-                            className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-colors shadow-md"
+                            className="inline-block px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-xs transition-colors"
                         >
                             Return to Admin Dashboard
                         </Link>
@@ -386,16 +387,16 @@ export default function SuperAdminAccountManager() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300 border border-purple-200 dark:border-purple-800 flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/90 flex items-center gap-1">
                             <Crown size={13} />
                             Super Admin Master Control
                         </span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                        <span className="text-xs text-[#475569]">
                             Owner & Lead Dev Access
                         </span>
                     </div>
-                    <h1 className="text-2xl font-black text-slate-900 dark:text-white mt-1 flex items-center gap-2">
-                        <ShieldCheck className="text-purple-600 dark:text-purple-400" size={28} />
+                    <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight mt-1 flex items-center gap-2">
+                        <ShieldCheck className="text-[#2572AB]" size={26} />
                         Management & Staff Account Provisioning
                     </h1>
                 </div>
@@ -403,7 +404,7 @@ export default function SuperAdminAccountManager() {
                 <div className="flex items-center gap-2.5 flex-wrap">
                     <button
                         onClick={loadAccounts}
-                        className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB] hover:border-[#BFDBFE]/90 transition-colors cursor-pointer"
                         title="Refresh Accounts"
                     >
                         <Refresh size={18} />
@@ -414,7 +415,7 @@ export default function SuperAdminAccountManager() {
                             setIsSmtpModalOpen(true)
                             handleCheckSmtp()
                         }}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/25 cursor-pointer"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                         title="Run SMTP Health Check & Diagnostics"
                     >
                         <Mail size={16} />
@@ -423,7 +424,7 @@ export default function SuperAdminAccountManager() {
 
                     <button
                         onClick={() => setIsCreateModalOpen(true)}
-                        className="flex items-center gap-2 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-purple-600/25 cursor-pointer"
+                        className="flex items-center gap-2 px-4 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                     >
                         <UserPlus size={16} />
                         <span>Provision Management Account</span>
@@ -433,58 +434,58 @@ export default function SuperAdminAccountManager() {
 
             {/* KPI Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>All Management Accounts</span>
-                        <Users size={18} className="text-purple-500" />
+                        <Users size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-2xl font-black text-slate-900 dark:text-white">
+                    <p className="text-2xl font-bold tabular-nums text-[#0F172A]">
                         {counts.total}
                     </p>
-                    <p className="text-[11px] text-slate-400">Total staff & leadership</p>
+                    <p className="text-[11px] text-slate-500">Total staff & leadership</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Operational Admins</span>
-                        <BuildingBank size={18} className="text-indigo-500" />
+                        <BuildingBank size={18} className="text-[#2572AB]" />
                     </div>
-                    <p className="text-2xl font-black text-indigo-600 dark:text-indigo-400">
+                    <p className="text-2xl font-bold tabular-nums text-[#2572AB]">
                         {counts.admins}
                     </p>
-                    <p className="text-[11px] text-slate-400">Operational In-Charge (On Payroll)</p>
+                    <p className="text-[11px] text-slate-500">Operational In-Charge (On Payroll)</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Faculty & Teachers</span>
-                        <Key size={18} className="text-emerald-500" />
+                        <Key size={18} className="text-emerald-600" />
                     </div>
-                    <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                    <p className="text-2xl font-bold tabular-nums text-emerald-700">
                         {counts.teachers}
                     </p>
-                    <p className="text-[11px] text-slate-400">Active instructors</p>
+                    <p className="text-[11px] text-slate-500">Active instructors</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm space-y-1">
+                    <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
                         <span>Specialized Staff</span>
-                        <ShieldLock size={18} className="text-amber-500" />
+                        <ShieldLock size={18} className="text-amber-600" />
                     </div>
-                    <p className="text-2xl font-black text-amber-600 dark:text-amber-400">
+                    <p className="text-2xl font-bold tabular-nums text-amber-700">
                         {counts.staff}
                     </p>
-                    <p className="text-[11px] text-slate-400">Reception, Lab & Maintenance</p>
+                    <p className="text-[11px] text-slate-500">Reception, Lab & Maintenance</p>
                 </div>
             </div>
 
             {/* Filter and Search Bar */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-3 w-full md:w-auto flex-wrap">
                     <select
                         value={roleFilter}
                         onChange={e => setRoleFilter(e.target.value)}
-                        className="text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                        className="text-xs font-semibold bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20"
                     >
                         <option value="all">All Roles</option>
                         <option value="super_admin">Super Admin (Root)</option>
@@ -503,17 +504,17 @@ export default function SuperAdminAccountManager() {
                         placeholder="Search name, email, or employee ID..."
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full pl-9 pr-3 py-2 text-xs bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                     />
                 </div>
             </div>
 
             {/* Accounts Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
-                            <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr className="border-b border-slate-200/90 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                                 <th className="p-4">Staff Member</th>
                                 <th className="p-4">Email</th>
                                 <th className="p-4">Role Classification</th>
@@ -522,19 +523,19 @@ export default function SuperAdminAccountManager() {
                                 <th className="p-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                        <tbody className="divide-y divide-slate-100 text-xs">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={6} className="p-8 text-center text-slate-400">
-                                        <div className="flex items-center justify-center gap-2">
-                                            <div className="w-5 h-5 border-2 border-purple-600 border-t-transparent rounded-full animate-spin" />
-                                            <span>Loading authorized accounts...</span>
+                                    <td colSpan={6} className="p-12 text-center">
+                                        <div className="flex flex-col items-center justify-center gap-3">
+                                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                                            <span className="text-sm font-medium text-[#475569]">Loading authorized accounts...</span>
                                         </div>
                                     </td>
                                 </tr>
                             ) : filteredAccounts.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="p-12 text-center text-slate-400">
+                                    <td colSpan={6} className="p-12 text-center text-[#475569]">
                                         No management accounts matching your search.
                                     </td>
                                 </tr>
@@ -544,58 +545,58 @@ export default function SuperAdminAccountManager() {
                                     const empId = acc.employee_id || acc.teacher_id || '—'
 
                                     return (
-                                        <tr key={acc.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+                                        <tr key={acc.id} className="hover:bg-[#F8FAFC] transition-colors">
                                             {/* Name */}
                                             <td className="p-4">
                                                 <div className="flex items-center gap-2.5">
-                                                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs ${isRoot
-                                                        ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
-                                                        : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+                                                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-semibold text-xs border ${isRoot
+                                                        ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                                                        : 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90'
                                                         }`}>
                                                         {acc.full_name?.charAt(0) || 'U'}
                                                     </div>
                                                     <div>
-                                                        <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                                        <div className="font-semibold text-[#0F172A] flex items-center gap-1.5">
                                                             <span>{acc.full_name}</span>
                                                             {isRoot && (
                                                                 <Crown size={14} className="text-amber-500" title="Super Admin / Owner" />
                                                             )}
                                                         </div>
-                                                        <span className="text-[10px] text-slate-400">{acc.designation || 'Staff'}</span>
+                                                        <span className="text-[10px] text-[#475569]">{acc.designation || 'Staff'}</span>
                                                     </div>
                                                 </div>
                                             </td>
 
                                             {/* Email */}
-                                            <td className="p-4 font-mono text-slate-600 dark:text-slate-300">
+                                            <td className="p-4 font-mono text-[#475569]">
                                                 {acc.email}
                                             </td>
 
                                             {/* Role */}
                                             <td className="p-4">
-                                                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${acc.role === 'super_admin'
-                                                    ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border border-purple-300'
+                                                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider border ${acc.role === 'super_admin'
+                                                    ? 'bg-[#0F172A] text-white border-[#0F172A]'
                                                     : acc.role === 'admin'
-                                                        ? 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300'
+                                                        ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90'
                                                         : acc.role === 'teacher'
-                                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200/90'
                                                             : acc.role === 'receptionist'
-                                                                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                                                                : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
+                                                                ? 'bg-amber-50 text-amber-800 border-amber-200/90'
+                                                                : 'bg-[#F8FAFC] text-[#475569] border-slate-200/90'
                                                     }`}>
                                                     {acc.role.replace('_', ' ')}
                                                 </span>
                                             </td>
 
                                             {/* Employee ID */}
-                                            <td className="p-4 font-mono font-bold text-slate-700 dark:text-slate-300">
+                                            <td className="p-4 font-mono font-semibold text-[#0F172A]">
                                                 {empId}
                                             </td>
 
                                             {/* Department / Phone */}
-                                            <td className="p-4 text-slate-500 dark:text-slate-400">
+                                            <td className="p-4 text-[#475569]">
                                                 <div>{acc.department || 'ICST Campus'}</div>
-                                                <div className="text-[10px] font-mono">{acc.phone || '—'}</div>
+                                                <div className="text-[10px] font-mono tabular-nums">{acc.phone || '—'}</div>
                                             </td>
 
                                             {/* Actions */}
@@ -603,7 +604,7 @@ export default function SuperAdminAccountManager() {
                                                 {!isRoot && (
                                                     <button
                                                         onClick={() => handleDeleteAccount(acc)}
-                                                        className="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                                                        className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
                                                         title="Decommission Account"
                                                     >
                                                         <Trash2 size={16} />
@@ -621,21 +622,21 @@ export default function SuperAdminAccountManager() {
 
             {/* Provision Account Modal */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200">
-                        <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-[#FFFFFF] rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-slate-200/90">
+                        <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC]">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                                    <Crown size={20} className="text-purple-600" />
+                                <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
+                                    <Crown size={20} className="text-[#2572AB]" />
                                     Provision Management Account
                                 </h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
+                                <p className="text-xs text-[#475569]">
                                     Super Admin exclusive authorization
                                 </p>
                             </div>
                             <button
                                 onClick={() => setIsCreateModalOpen(false)}
-                                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                className="text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer"
                             >
                                 <X size={20} />
                             </button>
@@ -644,7 +645,7 @@ export default function SuperAdminAccountManager() {
                         <form onSubmit={handleCreateAccount} className="p-6 space-y-4">
                             {/* Full Name */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Full Name *
                                 </label>
                                 <input
@@ -653,35 +654,35 @@ export default function SuperAdminAccountManager() {
                                     placeholder="e.g. Subir Karmakar"
                                     value={formData.fullName}
                                     onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                    className="w-full text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
                             </div>
 
                             {/* Email */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Institutional Email *
                                 </label>
                                 <input
                                     type="email"
                                     required
-                                    placeholder="e.g. staff.member@icstconnect.com"
+                                    placeholder="e.g. staff.member@icstconnect.in"
                                     value={formData.email}
                                     onChange={e => setFormData({ ...formData, email: e.target.value })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                    className="w-full text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
                             </div>
 
                             {/* Password with generator */}
                             <div>
                                 <div className="flex justify-between items-center mb-1">
-                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    <label className="text-xs font-semibold text-[#0F172A]">
                                         Password *
                                     </label>
                                     <button
                                         type="button"
                                         onClick={generateRandomPassword}
-                                        className="text-[11px] text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1 font-semibold"
+                                        className="text-[11px] text-[#2572AB] hover:underline flex items-center gap-1 font-semibold cursor-pointer"
                                     >
                                         <Dice size={13} />
                                         Generate Password
@@ -693,19 +694,19 @@ export default function SuperAdminAccountManager() {
                                     placeholder="Enter or generate temporary password"
                                     value={formData.password}
                                     onChange={e => setFormData({ ...formData, password: e.target.value })}
-                                    className="w-full text-xs font-mono font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                    className="w-full text-xs font-mono font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 />
                             </div>
 
                             {/* Role Selector */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                     Institutional Role Hierarchy *
                                 </label>
                                 <select
                                     value={formData.role}
                                     onChange={e => setFormData({ ...formData, role: e.target.value as any })}
-                                    className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                    className="w-full text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                 >
                                     <option value="admin">Admin (Operational In-Charge • On Institute Payroll)</option>
                                     <option value="teacher">Teacher (Instructional Faculty)</option>
@@ -718,7 +719,7 @@ export default function SuperAdminAccountManager() {
                             {/* Designation & Department */}
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Designation Title
                                     </label>
                                     <input
@@ -726,11 +727,11 @@ export default function SuperAdminAccountManager() {
                                         placeholder="e.g. Senior Instructor"
                                         value={formData.designation}
                                         onChange={e => setFormData({ ...formData, designation: e.target.value })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                        className="w-full text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                         Phone Number
                                     </label>
                                     <input
@@ -738,7 +739,7 @@ export default function SuperAdminAccountManager() {
                                         placeholder="e.g. 9876543210"
                                         value={formData.phone}
                                         onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                                        className="w-full text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-purple-500"
+                                        className="w-full text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                     />
                                 </div>
                             </div>
@@ -748,14 +749,14 @@ export default function SuperAdminAccountManager() {
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateModalOpen(false)}
-                                    className="px-4 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors"
+                                    className="px-4 py-2.5 text-xs font-semibold text-[#475569] border border-slate-200/90 hover:bg-[#F8FAFC] rounded-xl transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={formSubmitting}
-                                    className="px-5 py-2.5 text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white rounded-xl shadow-md shadow-purple-600/25 transition-all disabled:opacity-50 cursor-pointer"
+                                    className="px-5 py-2.5 text-xs font-semibold bg-[#0F172A] hover:bg-[#2572AB] text-white rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
                                 >
                                     {formSubmitting ? 'Provisioning...' : 'Provision Account'}
                                 </button>
@@ -767,58 +768,58 @@ export default function SuperAdminAccountManager() {
 
             {/* SMTP Diagnostics Modal */}
             {isSmtpModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-6 relative max-h-[90vh] overflow-y-auto">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-6 relative max-h-[90vh] overflow-y-auto">
                         <button
                             onClick={() => setIsSmtpModalOpen(false)}
-                            className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1 cursor-pointer"
+                            className="absolute top-5 right-5 text-slate-400 hover:text-[#0F172A] transition-colors p-1 cursor-pointer"
                         >
                             <X size={20} />
                         </button>
 
                         <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1">
+                                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/90 flex items-center gap-1">
                                     <Server size={13} />
                                     Mail Infrastructure
                                 </span>
                             </div>
-                            <h2 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                                <Mail className="text-indigo-600 dark:text-indigo-400" size={24} />
+                            <h2 className="text-xl font-semibold text-[#0F172A] flex items-center gap-2">
+                                <Mail className="text-[#2572AB]" size={22} />
                                 SMTP & Email Transport Diagnostics
                             </h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-xs text-[#475569]">
                                 Real-time verification of Gmail SMTP relay credentials, network handshakes, and test email delivery.
                             </p>
                         </div>
 
                         {/* Connection Card */}
-                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-3">
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 space-y-3">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                <span className="text-xs font-semibold text-[#0F172A]">
                                     SMTP Server Status
                                 </span>
                                 <div className="flex items-center gap-1.5">
                                     {smtpStatus === 'checking' && (
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-                                            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/90">
+                                            <span className="w-2 h-2 rounded-full bg-amber-500"></span>
                                             Verifying Transporter...
                                         </span>
                                     )}
                                     {smtpStatus === 'connected' && (
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/90">
                                             <Check size={13} />
                                             Connected & Operational
                                         </span>
                                     )}
                                     {smtpStatus === 'error' && (
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/90">
                                             <AlertCircle size={13} />
                                             Connection Failed
                                         </span>
                                     )}
                                     {smtpStatus === 'idle' && (
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFFFFF] border border-slate-200/90 text-[#475569]">
                                             Unverified
                                         </span>
                                     )}
@@ -826,22 +827,22 @@ export default function SuperAdminAccountManager() {
                             </div>
 
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] font-mono">
-                                <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                    <span className="block text-slate-400 text-[10px] font-sans font-bold">RELAY HOST</span>
-                                    <span className="font-bold text-slate-800 dark:text-slate-200">{smtpInfo?.host || 'smtp.gmail.com'}</span>
+                                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-slate-200/90">
+                                    <span className="block text-slate-500 text-[10px] font-sans font-semibold">RELAY HOST</span>
+                                    <span className="font-semibold text-[#0F172A]">{smtpInfo?.host || 'smtp.gmail.com'}</span>
                                 </div>
-                                <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                                    <span className="block text-slate-400 text-[10px] font-sans font-bold">PORT / PROTOCOL</span>
-                                    <span className="font-bold text-slate-800 dark:text-slate-200">{smtpInfo?.port || 465} (SSL)</span>
+                                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-slate-200/90">
+                                    <span className="block text-slate-500 text-[10px] font-sans font-semibold">PORT / PROTOCOL</span>
+                                    <span className="font-semibold text-[#0F172A]">{smtpInfo?.port || 465} (SSL)</span>
                                 </div>
-                                <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 col-span-2 sm:col-span-1">
-                                    <span className="block text-slate-400 text-[10px] font-sans font-bold">AUTH USER</span>
-                                    <span className="font-bold text-slate-800 dark:text-slate-200 truncate block">{smtpInfo?.user || 'icstconnect@gmail.com'}</span>
+                                <div className="p-2 rounded-xl bg-[#FFFFFF] border border-slate-200/90 col-span-2 sm:col-span-1">
+                                    <span className="block text-slate-500 text-[10px] font-sans font-semibold">AUTH USER</span>
+                                    <span className="font-semibold text-[#0F172A] truncate block">{smtpInfo?.user || 'info@icstconnect.in'}</span>
                                 </div>
                             </div>
 
                             {smtpInfo?.error && (
-                                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2">
+                                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200/90 text-xs text-rose-700 flex items-start gap-2">
                                     <AlertCircle size={16} className="mt-0.5 shrink-0" />
                                     <span>{smtpInfo.error}</span>
                                 </div>
@@ -851,9 +852,9 @@ export default function SuperAdminAccountManager() {
                                 type="button"
                                 disabled={smtpStatus === 'checking'}
                                 onClick={handleCheckSmtp}
-                                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                                className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-[#FFFFFF] hover:bg-[#EFF6FF] hover:text-[#2572AB] hover:border-[#BFDBFE]/90 text-[#0F172A] border border-slate-200/90 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                             >
-                                <Refresh size={14} className={smtpStatus === 'checking' ? 'animate-spin' : ''} />
+                                {smtpStatus === 'checking' ? <ThinkingOrb state="working" size={20} theme="light" color="#2572AB" /> : <Refresh size={14} />}
                                 <span>Re-Verify SMTP Credentials</span>
                             </button>
                         </div>
@@ -861,7 +862,7 @@ export default function SuperAdminAccountManager() {
                         {/* Test Email Dispatcher */}
                         <form onSubmit={handleSendTestEmail} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                     Send Live Test Email To
                                 </label>
                                 <div className="flex gap-2">
@@ -871,14 +872,14 @@ export default function SuperAdminAccountManager() {
                                         value={testEmailAddress}
                                         onChange={e => setTestEmailAddress(e.target.value)}
                                         placeholder="admin@example.com"
-                                        className="flex-1 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-500"
+                                        className="flex-1 text-xs font-medium bg-[#F8FAFC] border border-slate-200/90 rounded-xl px-3.5 py-2.5 text-[#0F172A] outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 focus:bg-[#FFFFFF]"
                                     />
                                     <button
                                         type="submit"
                                         disabled={testEmailSending || !testEmailAddress}
-                                        className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/25 flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+                                        className="px-4 py-2.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
                                     >
-                                        <Send size={14} className={testEmailSending ? 'animate-spin' : ''} />
+                                        {testEmailSending ? <ThinkingOrb state="working" size={20} theme="light" color="#FFFFFF" /> : <Send size={14} />}
                                         <span>{testEmailSending ? 'Sending...' : 'Send Test'}</span>
                                     </button>
                                 </div>
@@ -888,16 +889,16 @@ export default function SuperAdminAccountManager() {
                             {testEmailResult && (
                                 <div className={`p-3.5 rounded-xl text-xs flex items-start gap-2.5 border ${
                                     testEmailResult.success
-                                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
-                                        : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-800'
+                                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200/90'
+                                        : 'bg-rose-50 text-rose-800 border-rose-200/90'
                                 }`}>
                                     {testEmailResult.success ? (
-                                        <Check size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                        <Check size={18} className="text-emerald-600 shrink-0 mt-0.5" />
                                     ) : (
-                                        <AlertCircle size={18} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
+                                        <AlertCircle size={18} className="text-rose-600 shrink-0 mt-0.5" />
                                     )}
                                     <div className="space-y-0.5">
-                                        <p className="font-bold">{testEmailResult.success ? 'Email Dispatched Successfully!' : 'Delivery Failed'}</p>
+                                        <p className="font-semibold">{testEmailResult.success ? 'Email Dispatched Successfully!' : 'Delivery Failed'}</p>
                                         <p className="text-[11px] opacity-90">{testEmailResult.message || testEmailResult.error}</p>
                                         {testEmailResult.messageId && (
                                             <p className="text-[10px] font-mono opacity-75">Message ID: {testEmailResult.messageId}</p>
@@ -911,7 +912,7 @@ export default function SuperAdminAccountManager() {
                             <button
                                 type="button"
                                 onClick={() => setIsSmtpModalOpen(false)}
-                                className="px-5 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
+                                className="px-5 py-2.5 text-xs font-semibold text-[#475569] border border-slate-200/90 hover:bg-[#F8FAFC] rounded-xl transition-colors cursor-pointer"
                             >
                                 Close Diagnostics
                             </button>

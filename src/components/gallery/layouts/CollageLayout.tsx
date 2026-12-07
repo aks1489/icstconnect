@@ -65,17 +65,17 @@ export default function CollageLayout({ images }: { images: any[] }) {
                         key={img.id}
                         data-index={index}
                         style={{ opacity: 0, transform: 'translateY(30px) scale(0.9)' }}
-                        className={`collage-item relative w-full h-full rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group border border-slate-200/60 dark:border-slate-800/80 ${getAspectClass(img.id, index)}`}
+                        className={`collage-item relative w-full h-full rounded-3xl overflow-hidden bg-[#FFFFFF] shadow-xs hover:shadow-xl transition-[box-shadow,border-color] duration-500 group border border-slate-200/90 hover:border-[#BFDBFE] ${getAspectClass(img.id, index)}`}
                     >
                         <InteractiveImageMarker 
                             src={getOptimizedImageUrl(img.cloudinary_url, 800)} 
                             alt={img.title || ''} 
                             tags={img.tags || []}
-                            className="bg-slate-100 dark:bg-slate-900" 
+                            className="bg-[#F8FAFC]" 
                         />
                         
                         {/* Elegant overlay on hover for standard collage items */}
-                        <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex flex-col justify-end h-1/2">
+                        <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#0F172A]/80 via-[#0F172A]/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex flex-col justify-end h-1/2">
                             {img.title && (
                                 <h4 className="text-white font-bold text-lg leading-tight mb-1 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                                     {img.title}

@@ -5,6 +5,7 @@ import {
     IconCalculator as Calculator,
     IconUser as User
 } from '@tabler/icons-react';
+import { ThinkingOrb } from 'thinking-orbs';
 import { supabase } from '../../lib/supabase';
 import { feesService } from '../../services/feesService';
 import { useToast } from '../../contexts/ToastContext';
@@ -129,22 +130,22 @@ export default function AssignFeeModal({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl w-full max-w-lg shadow-xl overflow-hidden flex flex-col">
                 {/* Header */}
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/80">
+                <div className="p-6 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-indigo-600/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200/50 dark:border-indigo-800/50">
+                        <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] text-[#2572AB] flex items-center justify-center border border-[#BFDBFE]">
                             <Calculator size={22} />
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Fee Structure</h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Configure or adjust student fees & discounts</p>
+                            <h2 className="text-lg font-semibold text-[#0F172A]">Fee Structure</h2>
+                            <p className="text-xs text-[#64748B]">Configure or adjust student fees & discounts</p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2 rounded-xl text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                         <X size={18} />
                     </button>
@@ -153,11 +154,11 @@ export default function AssignFeeModal({
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="p-6 space-y-4">
                     {/* Student Name */}
-                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-2.5">
-                        <User size={18} className="text-indigo-500" />
+                    <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex items-center gap-2.5">
+                        <User size={18} className="text-[#2572AB]" />
                         <div>
-                            <p className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">Student</p>
-                            <p className="text-sm font-bold text-slate-800 dark:text-white">{student.name}</p>
+                            <p className="text-[11px] font-semibold text-[#64748B] uppercase">Student</p>
+                            <p className="text-sm font-semibold text-[#0F172A]">{student.name}</p>
                         </div>
                     </div>
 
@@ -174,7 +175,7 @@ export default function AssignFeeModal({
                     {/* Base Fee & Admission Fee */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Base Course Fee (₹)
                             </label>
                             <input
@@ -182,12 +183,12 @@ export default function AssignFeeModal({
                                 min="0"
                                 value={baseFee || ''}
                                 onChange={(e) => setBaseFee(parseFloat(e.target.value) || 0)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-semibold tabular-nums text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 placeholder="0"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Admission / Reg Fee (₹)
                             </label>
                             <input
@@ -195,7 +196,7 @@ export default function AssignFeeModal({
                                 min="0"
                                 value={admissionFee || ''}
                                 onChange={(e) => setAdmissionFee(parseFloat(e.target.value) || 0)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-semibold tabular-nums text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 placeholder="0"
                             />
                         </div>
@@ -204,7 +205,7 @@ export default function AssignFeeModal({
                     {/* Discount & Scholarship */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Course Fee Discount (₹)
                             </label>
                             <input
@@ -212,12 +213,12 @@ export default function AssignFeeModal({
                                 min="0"
                                 value={discountOnBase || ''}
                                 onChange={(e) => setDiscountOnBase(parseFloat(e.target.value) || 0)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-semibold tabular-nums text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 placeholder="0"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Admission Discount (₹)
                             </label>
                             <input
@@ -225,7 +226,7 @@ export default function AssignFeeModal({
                                 min="0"
                                 value={discountOnAdmission || ''}
                                 onChange={(e) => setDiscountOnAdmission(parseFloat(e.target.value) || 0)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-semibold tabular-nums text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                 placeholder="0"
                             />
                         </div>
@@ -234,20 +235,20 @@ export default function AssignFeeModal({
                     {/* Plan & Due Day */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Payment Plan
                             </label>
                             <select
                                 value={paymentPlan}
                                 onChange={(e) => setPaymentPlan(e.target.value as any)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             >
                                 <option value="monthly">Monthly Installments</option>
                                 <option value="one_time">One-Time Full Payment</option>
                             </select>
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1">
                                 Monthly Due Day
                             </label>
                             <input
@@ -256,18 +257,18 @@ export default function AssignFeeModal({
                                 max="28"
                                 value={monthlyDueDay}
                                 onChange={(e) => setMonthlyDueDay(parseInt(e.target.value, 10) || 5)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium tabular-nums focus:border-[#2572AB] outline-none"
                             />
                         </div>
                     </div>
 
                     {/* Final Total Calculation Card */}
-                    <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-900/50 flex items-center justify-between">
+                    <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-between">
                         <div>
-                            <p className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Final Total Payable</p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">After all applied discounts</p>
+                            <p className="text-xs font-semibold text-[#2572AB]">Final Total Payable</p>
+                            <p className="text-[11px] text-[#64748B]">After all applied discounts</p>
                         </div>
-                        <div className="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center">
+                        <div className="text-xl font-bold tabular-nums text-[#2572AB] flex items-center">
                             ₹{finalTotal.toLocaleString()}
                         </div>
                     </div>
@@ -277,17 +278,17 @@ export default function AssignFeeModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                            className="flex-1 py-3 px-4 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                             {submitting ? (
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                <ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Saving" />
                             ) : (
                                 <>
                                     <Check size={18} />

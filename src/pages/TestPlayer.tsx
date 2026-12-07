@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
-import { IconClock as Clock, IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconLoader2 as Loader2 } from '@tabler/icons-react'
+import { IconClock as Clock, IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import SEOHead from '../components/common/SEOHead'
 import { useToast } from '../contexts/ToastContext'
 import type { Test, TestQuestion } from '../types'
@@ -172,8 +173,9 @@ const TestPlayer = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center transition-colors">
-                <Loader2 className="animate-spin text-indigo-600" size={40} />
+            <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center gap-3 pt-20">
+                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading assessment" />
+                <p className="text-sm font-medium text-[#64748B]">Loading assessment...</p>
             </div>
         )
     }
@@ -182,56 +184,43 @@ const TestPlayer = () => {
 
     // --- RESULTS VIEW ---
     if (isSubmitted) {
-        const totalMarks = questions.reduce((sum, q) => sum + (q.marks || 1), 0) // Assuming 1 mark default for simple % calc if necessary
-        // Or simpler: just count correct answers if ignoring marks for now? The mock used 'score' as count.
-        // Let's use simple count of correct answers matching the mock logic which tracked correct count.
-        // BUT logic above adds `q.marks`. Let's assume 1 mark per question for now to match UI "Score X / TotalQuestions"
-        // Update: calculatedScore above adds marks. Let's normalize to count just for the UI logic if requested, 
-        // OR just stick to marks. The UI shows "Score: X / TotalQuestions". 
-        // If marks can be > 1, this UI is slightly misleading. 
-        // I will assume simple 1 mark per question for now to keep it consistent with "Score / Total".
-
-        // Re-calcing specifically for "Count" display if needed. 
-        // Actually, let's treat `score` as total marks obtained.
-
+        const totalMarks = questions.reduce((sum, q) => sum + (q.marks || 1), 0)
         const percentage = Math.round((score / totalMarks) * 100)
         let message = ''
         let color = ''
 
         if (percentage >= 80) {
-            message = 'Excellent! You have mastered this topic.'
-            color = 'text-emerald-600'
+            message = 'Excellent work. You have mastered this topic.'
+            color = 'text-emerald-700'
         } else if (percentage >= 50) {
-            message = 'Good job! But there is room for improvement.'
-            color = 'text-blue-600'
+            message = 'Good job. There is room for improvement.'
+            color = 'text-[#2572AB]'
         } else {
-            message = 'Keep practicing. You can do better!'
+            message = 'Keep practicing to improve your score.'
             color = 'text-rose-600'
         }
 
         return (
-            <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-24 pb-12 flex items-center justify-center p-4 text-slate-900 dark:text-slate-100 transition-colors">
+            <div className="min-h-screen bg-[#F8FAFC] pt-24 pb-12 flex items-center justify-center p-4 text-[#0F172A]">
                 <SEOHead
                     title="Assessment Result | ICST Chowberia"
                     noindex={true}
                 />
-                <div
-                    className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl p-8 max-w-md w-full text-center border border-slate-100 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-300"
-                >
-                    <div className="w-24 h-24 rounded-full bg-slate-50 dark:bg-slate-800 mx-auto mb-6 flex items-center justify-center shadow-inner">
-                        <span className={`text-4xl font-bold ${color}`}>{percentage}%</span>
+                <div className="bg-[#FFFFFF] rounded-3xl p-8 max-w-md w-full text-center border border-slate-200/90 shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)]">
+                    <div className="w-24 h-24 rounded-full bg-[#F8FAFC] border border-slate-200/90 mx-auto mb-6 flex items-center justify-center">
+                        <span className={`text-3xl font-semibold tabular-nums ${color}`}>{percentage}%</span>
                     </div>
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Test Completed</h2>
-                    <p className="text-slate-500 dark:text-slate-400 mb-8">{message}</p>
+                    <h1 className="text-2xl font-semibold text-[#0F172A] mb-2 tracking-tight">Test Completed</h1>
+                    <p className="text-[#475569] mb-8 text-sm md:text-base">{message}</p>
 
                     <div className="grid grid-cols-2 gap-4 mb-8">
-                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800">
-                            <p className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold mb-1">Score</p>
-                            <p className="text-xl font-bold text-slate-900 dark:text-white">{score} / {totalMarks}</p>
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/90">
+                            <p className="text-xs text-[#64748B] font-medium mb-1">Score</p>
+                            <p className="text-xl font-semibold text-[#0F172A] tabular-nums">{score} / {totalMarks}</p>
                         </div>
-                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-100 dark:border-slate-800">
-                            <p className="text-xs text-slate-400 dark:text-slate-500 uppercase font-bold mb-1">Status</p>
-                            <p className={`text-xl font-bold ${percentage >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/90">
+                            <p className="text-xs text-[#64748B] font-medium mb-1">Status</p>
+                            <p className={`text-xl font-semibold ${percentage >= 50 ? 'text-emerald-700' : 'text-rose-600'}`}>
                                 {percentage >= 50 ? 'Passed' : 'Failed'}
                             </p>
                         </div>
@@ -239,7 +228,7 @@ const TestPlayer = () => {
 
                     <Link
                         to={backPath}
-                        className="block w-full py-4 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white font-bold hover:bg-indigo-600 dark:hover:bg-indigo-500 transition-colors shadow-lg hover:shadow-indigo-200 dark:hover:shadow-none"
+                        className="block w-full py-3.5 rounded-2xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold transition-[background-color] duration-200 no-underline"
                     >
                         Back to Tests
                     </Link>
@@ -250,32 +239,32 @@ const TestPlayer = () => {
 
     // --- TEST PLAYER VIEW ---
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-24 pb-12 text-slate-900 dark:text-slate-100 transition-colors">
+        <div className="min-h-screen bg-[#F8FAFC] pt-24 pb-12 text-[#0F172A]">
             <SEOHead
                 title={`${test.title} | Assessment Session`}
                 noindex={true}
             />
             <div className="container mx-auto px-4 max-w-3xl">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-8">
+                <div className="flex items-center justify-between gap-4 mb-6">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-900 dark:text-white">{test.title}</h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 font-medium mt-1">
-                            Question {currentQuestionIndex + 1} <span className="text-slate-300 dark:text-slate-700">/</span> {totalQuestions}
+                        <h1 className="text-xl sm:text-2xl font-semibold text-[#0F172A] tracking-tight">{test.title}</h1>
+                        <p className="text-sm text-[#475569] font-medium mt-1 tabular-nums">
+                            Question {currentQuestionIndex + 1} <span className="text-slate-300">/</span> {totalQuestions}
                         </p>
                     </div>
-                    <div className="text-right hidden md:block">
-                        <div className="text-sm font-bold text-slate-900 dark:text-white bg-white dark:bg-slate-900 px-4 py-2 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-2">
-                            <Clock className="text-indigo-500 dark:text-indigo-400" size={18} />
+                    <div className="shrink-0">
+                        <div className="text-sm font-semibold text-[#0F172A] bg-[#FFFFFF] px-4 py-2 rounded-xl border border-slate-200/90 shadow-xs flex items-center gap-2 tabular-nums">
+                            <Clock className="text-[#2572AB]" size={18} aria-hidden="true" />
                             <span>{formatTime(timeLeft)}</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full h-3 bg-slate-200 dark:bg-slate-800 rounded-full mb-8 overflow-hidden">
+                <div className="w-full h-2.5 bg-slate-200 rounded-full mb-8 overflow-hidden">
                     <div
-                        className="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-500 ease-out"
+                        className="h-full bg-[#2572AB] transition-[width] duration-300 ease-out"
                         style={{ width: `${progress}%` }}
                     />
                 </div>
@@ -283,11 +272,11 @@ const TestPlayer = () => {
                 {/* Question Card */}
                 <div
                     key={currentQuestion.id}
-                    className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/60 dark:shadow-none p-6 md:p-10 mb-8 border border-slate-100 dark:border-slate-800 animate-in fade-in slide-in-from-right-4 duration-300"
+                    className="bg-[#FFFFFF] rounded-3xl shadow-[0_12px_28px_-16px_rgba(15,23,42,0.10)] p-6 md:p-10 mb-8 border border-slate-200/90"
                 >
-                    <h3 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-white mb-8 leading-snug">
+                    <h2 className="text-xl md:text-2xl font-semibold text-[#0F172A] mb-8 leading-snug">
                         {currentQuestion.text}
-                    </h3>
+                    </h2>
 
                     <div className="space-y-3">
                         {currentQuestion.options.map((option, index) => {
@@ -296,18 +285,18 @@ const TestPlayer = () => {
                                 <button
                                     key={option.id || index}
                                     onClick={() => handleOptionSelect(index)}
-                                    className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 flex items-center gap-4 group cursor-pointer ${isSelected
-                                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 shadow-md shadow-indigo-100 dark:shadow-none'
-                                        : 'border-slate-100 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                                    className={`w-full text-left p-4 rounded-xl border-2 transition-[color,background-color,border-color] duration-150 flex items-center gap-4 group cursor-pointer ${isSelected
+                                        ? 'border-[#2572AB] bg-[#EFF6FF] text-[#0F172A]'
+                                        : 'border-slate-200/90 hover:border-slate-300 text-[#475569] hover:bg-[#F8FAFC]'
                                         }`}
                                 >
                                     <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${isSelected
-                                        ? 'border-indigo-600 bg-indigo-600 dark:bg-indigo-500'
-                                        : 'border-slate-300 dark:border-slate-600 group-hover:border-slate-400 dark:group-hover:border-slate-500'
+                                        ? 'border-[#2572AB] bg-[#2572AB]'
+                                        : 'border-slate-300 group-hover:border-slate-400'
                                         }`}>
                                         {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
                                     </div>
-                                    <span className="font-semibold">{option.text}</span>
+                                    <span className="font-medium text-[#0F172A]">{option.text}</span>
                                 </button>
                             )
                         })}
@@ -319,27 +308,27 @@ const TestPlayer = () => {
                     <button
                         onClick={handlePrev}
                         disabled={currentQuestionIndex === 0}
-                        className={`px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors cursor-pointer ${currentQuestionIndex === 0
-                            ? 'text-slate-300 dark:text-slate-700 cursor-not-allowed hidden'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm'
+                        className={`px-5 py-3 rounded-xl font-semibold flex items-center gap-2 transition-[color,background-color,border-color] duration-150 cursor-pointer ${currentQuestionIndex === 0
+                            ? 'hidden'
+                            : 'text-[#475569] hover:text-[#0F172A] hover:bg-[#FFFFFF] border border-transparent hover:border-slate-200/90'
                             }`}
                     >
-                        <ArrowLeft size={20} /> Previous
+                        <ArrowLeft size={18} aria-hidden="true" /> Previous
                     </button>
 
                     {currentQuestionIndex === totalQuestions - 1 ? (
                         <button
                             onClick={handleSubmit}
-                            className="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-bold hover:from-emerald-600 hover:to-emerald-700 shadow-lg shadow-emerald-200 dark:shadow-none transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                            className="ml-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-[background-color,transform] duration-200 hover:-translate-y-0.5 cursor-pointer"
                         >
                             Submit Test
                         </button>
                     ) : (
                         <button
                             onClick={handleNext}
-                            className="px-8 py-3 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-bold hover:bg-indigo-600 dark:hover:bg-indigo-500 shadow-lg shadow-slate-200 dark:shadow-none transition-all transform hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
+                            className="ml-auto px-8 py-3 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold transition-[background-color,transform] duration-200 hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
                         >
-                            Next <ArrowRight size={20} />
+                            Next <ArrowRight size={18} aria-hidden="true" />
                         </button>
                     )}
                 </div>

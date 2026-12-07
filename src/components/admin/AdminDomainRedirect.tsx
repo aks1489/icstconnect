@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { ThinkingOrb } from 'thinking-orbs'
 import SEOHead from '../common/SEOHead'
 
 /**
@@ -16,17 +17,19 @@ export default function AdminDomainRedirect() {
   }, [location])
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-slate-900 text-white font-inter">
+    <div className="flex items-center justify-center min-h-screen bg-[#F8FAFC] text-[#0F172A] p-4">
       <SEOHead
         title="Redirecting to Admin Portal - ICST Connect"
         description="Redirecting to the secure ICST Connect Administrative Portal."
         noindex={true}
       />
-      <div className="text-center space-y-4 p-8 max-w-md w-full">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-white rounded-full animate-spin mx-auto" />
-        <div className="space-y-1">
-          <h1 className="text-xl font-bold tracking-tight text-white">Redirecting to Admin Portal</h1>
-          <p className="text-xs text-slate-400">Taking you to admin.icstconnect.in...</p>
+      <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-sm text-center space-y-5 p-8 max-w-md w-full">
+        <div className="flex justify-center">
+          <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Redirecting" />
+        </div>
+        <div className="space-y-1.5">
+          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">Redirecting to Admin Portal</h1>
+          <p className="text-xs text-[#64748B]">Taking you to admin.icstconnect.in...</p>
         </div>
       </div>
     </div>

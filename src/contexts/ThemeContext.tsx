@@ -1,9 +1,13 @@
 import React, { createContext, useContext, useEffect, useState, useMemo } from 'react'
-import { useLocation } from 'react-router-dom'
-import { isAdminSubdomain } from '../utils/subdomain'
 
 export type Theme = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
+
+/**
+ * Global Light Mode lock aligned with Home Editorial Architecture.
+ * Flip to `false` when ready to experiment with Dark/System themes across routes.
+ */
+export const SITE_THEME_LOCKED_LIGHT = true
 
 interface ThemeContextType {
     theme: Theme
@@ -21,7 +25,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (saved === 'light' || saved === 'dark' || saved === 'system') {
             return saved
         }
-        return 'system'
+        return 'light'
     })
 
     const [systemPreference, setSystemPreference] = useState<ResolvedTheme>(() => {
@@ -44,18 +48,15 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return () => mediaQuery.removeEventListener('change', handleChange)
     }, [])
 
-    const location = useLocation()
-    const isHomePage = !isAdminSubdomain() && location.pathname === '/'
-
     const resolvedTheme: ResolvedTheme = useMemo(() => {
-        if (isHomePage) {
+        if (SITE_THEME_LOCKED_LIGHT) {
             return 'light'
         }
         if (theme === 'system') {
             return systemPreference
         }
         return theme
-    }, [isHomePage, theme, systemPreference])
+    }, [theme, systemPreference])
 
     // Apply .dark/.light class to root element with smooth transition class
     useEffect(() => {

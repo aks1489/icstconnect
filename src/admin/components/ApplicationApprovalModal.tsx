@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { IconX as X, IconCircleCheck as CheckCircle, IconAlertTriangle as AlertTriangle, IconBook2 as BookOpen, IconUserPlus as UserPlus, IconInfoCircle as Info, IconCreditCard as CreditCard } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
 import { enrollmentService } from '../../services/enrollmentService'
 import type { EnrollmentApplication } from '../../types'
@@ -126,87 +127,90 @@ export default function ApplicationApprovalModal({ isOpen, onClose, application,
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose}></div>
+            <div className="absolute inset-0 bg-slate-900/45 backdrop-blur-sm" onClick={onClose}></div>
             
-            <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
-                <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900 sticky top-0 z-10">
-                    <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <CheckCircle className="text-green-500" /> Approve & Assign
+            <div className="relative w-full max-w-2xl bg-[#FFFFFF] border border-slate-200/90 rounded-3xl shadow-xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+                <div className="px-6 py-4 border-b border-slate-200/90 flex items-center justify-between bg-[#FFFFFF] sticky top-0 z-10">
+                    <h2 className="text-xl font-semibold text-[#0F172A] flex items-center gap-2">
+                        <CheckCircle className="text-emerald-600" /> Approve & Assign
                     </h2>
-                    <button onClick={onClose} className="p-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-full text-slate-500 dark:text-slate-400 transition-colors">
+                    <button onClick={onClose} className="p-2 bg-slate-100 hover:bg-slate-200 rounded-full text-slate-500 hover:text-[#0F172A] transition-colors cursor-pointer">
                         <X size={20} />
                     </button>
                 </div>
 
-                <div className="p-6 overflow-y-auto flex-1 bg-slate-50 dark:bg-slate-950 space-y-6">
+                <div className="p-6 overflow-y-auto flex-1 bg-[#F8FAFC] space-y-6">
                     {error && (
-                        <div className="bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 p-4 rounded-xl flex items-start gap-3 border border-red-100 dark:border-red-900/40">
+                        <div className="bg-red-50 text-red-700 p-4 rounded-xl flex items-start gap-3 border border-red-200">
                             <AlertTriangle className="mt-0.5 shrink-0" size={18} />
                             <p className="text-sm font-medium">{error}</p>
                         </div>
                     )}
 
                     {/* Applicant Summary */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-                        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 border-b border-slate-100 dark:border-slate-800 pb-2">Student Assignment</h3>
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+                        <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">Student Assignment</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Applicant</p>
-                                <p className="font-bold text-slate-900 dark:text-white">{application.full_name}</p>
+                                <p className="text-xs text-[#64748B]">Applicant</p>
+                                <p className="font-semibold text-[#0F172A]">{application.full_name}</p>
                             </div>
                             <div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Target Course</p>
-                                <p className="font-bold text-slate-900 dark:text-white">{application.course?.course_name}</p>
+                                <p className="text-xs text-[#64748B]">Target Course</p>
+                                <p className="font-semibold text-[#0F172A]">{application.course?.course_name}</p>
                             </div>
                         </div>
                     </div>
 
                     {/* Class Assignment & Creation */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-                        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center gap-2">
-                            <BookOpen size={16} className="text-indigo-500"/> Select / Create Class
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+                        <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-4 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <BookOpen size={16} className="text-[#2572AB]"/> Select / Create Class
                         </h3>
                         
                         {loadingClasses ? (
-                            <div className="h-10 flex items-center justify-center text-slate-400 text-sm">Loading available classes...</div>
+                            <div className="h-14 flex items-center justify-center gap-2.5 text-[#64748B] text-sm">
+                                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading classes" />
+                                <span>Loading available classes...</span>
+                            </div>
                         ) : (
                             <div className="space-y-4">
                                 <label className="block">
-                                    <span className="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2 block">Choose Active Batch</span>
+                                    <span className="text-sm font-semibold text-[#0F172A] mb-2 block">Choose Active Batch</span>
                                     <select 
                                         value={selectedClassId}
                                         onChange={handleSelectChange}
-                                        className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                        className="w-full bg-[#FFFFFF] border border-slate-200 text-[#0F172A] rounded-xl px-4 py-3 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                     >
-                                        {classes.length > 0 && <optgroup label="Existing Batches" className="dark:bg-slate-800">
+                                        {classes.length > 0 && <optgroup label="Existing Batches">
                                             {classes.map(cls => (
-                                                <option key={cls.id} value={cls.id} className="dark:bg-slate-800">
+                                                <option key={cls.id} value={cls.id}>
                                                     {cls.batch_name} (Capacity: {cls.capacity})
                                                 </option>
                                             ))}
                                         </optgroup>}
-                                        <optgroup label="Actions" className="dark:bg-slate-800">
-                                            <option value="new" className="font-bold text-indigo-600 dark:text-indigo-400 dark:bg-slate-800">+ Create New Class Batch</option>
+                                        <optgroup label="Actions">
+                                            <option value="new" className="font-semibold text-[#2572AB]">+ Create New Class Batch</option>
                                         </optgroup>
                                     </select>
                                 </label>
 
                                 {isCreatingClass && (
-                                    <div className="bg-indigo-50 dark:bg-indigo-950/40 p-4 rounded-xl border border-indigo-100 dark:border-indigo-900/40 animate-in slide-in-from-top-2">
+                                    <div className="bg-[#EFF6FF] p-4 rounded-xl border border-[#BFDBFE] animate-in slide-in-from-top-2">
                                         <div className="flex items-start gap-3 mb-3">
-                                            <Info size={18} className="text-indigo-500 mt-0.5" />
+                                            <Info size={18} className="text-[#2572AB] mt-0.5" />
                                             <div>
-                                                <p className="text-sm font-bold text-indigo-900 dark:text-indigo-200">Dynamic Class Creation</p>
-                                                <p className="text-xs text-indigo-700 dark:text-indigo-400">A new sequential batch will be automatically created and assigned.</p>
+                                                <p className="text-sm font-semibold text-[#0F172A]">Dynamic Class Creation</p>
+                                                <p className="text-xs text-[#475569]">A new sequential batch will be automatically created and assigned.</p>
                                             </div>
                                         </div>
-                                        <label className="block mt-2 text-sm font-semibold text-indigo-900 dark:text-indigo-200">
+                                        <label className="block mt-2 text-sm font-semibold text-[#0F172A]">
                                             New Batch Capacity
                                             <input 
                                                 type="number" 
                                                 value={newBatchCapacity}
                                                 onChange={e => setNewBatchCapacity(parseInt(e.target.value) || 30)}
-                                                className="w-full mt-1 px-3 py-2 border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg outline-none focus:border-indigo-400"
+                                                className="w-full mt-1 px-3 py-2 border border-[#BFDBFE] bg-[#FFFFFF] text-[#0F172A] rounded-lg outline-none focus:border-[#2572AB]"
                                             />
                                         </label>
                                     </div>
@@ -216,12 +220,12 @@ export default function ApplicationApprovalModal({ isOpen, onClose, application,
                     </div>
 
                     {/* Fee Overrides */}
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-                        <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 border-b border-slate-100 dark:border-slate-800 pb-2 flex items-center gap-2">
-                            <CreditCard size={16} className="text-indigo-500"/> Fee Configuration
+                    <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-2xl p-5 shadow-xs">
+                        <h3 className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-4 border-b border-slate-100 pb-2 flex items-center gap-2">
+                            <CreditCard size={16} className="text-[#2572AB]"/> Fee Configuration
                         </h3>
                         <div className="grid grid-cols-2 gap-4">
-                            <label className="block text-sm font-bold text-slate-700 dark:text-slate-300">
+                            <label className="block text-sm font-semibold text-[#0F172A]">
                                 Base Fee (Total)
                                 <div className="relative mt-1">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
@@ -229,11 +233,11 @@ export default function ApplicationApprovalModal({ isOpen, onClose, application,
                                         type="number" 
                                         value={overrideBaseFee}
                                         onChange={e => setOverrideBaseFee(parseInt(e.target.value) || 0)}
-                                        className="w-full pl-8 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+                                        className="w-full pl-8 pr-4 py-2 bg-[#FFFFFF] border border-slate-200 text-[#0F172A] tabular-nums rounded-xl focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                                     />
                                 </div>
                             </label>
-                            <label className="block text-sm font-bold text-slate-700 dark:text-slate-300">
+                            <label className="block text-sm font-semibold text-[#0F172A]">
                                 Custom Discount
                                 <div className="relative mt-1">
                                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">₹</span>
@@ -241,33 +245,33 @@ export default function ApplicationApprovalModal({ isOpen, onClose, application,
                                         type="number" 
                                         value={overrideDiscount}
                                         onChange={e => setOverrideDiscount(parseInt(e.target.value) || 0)}
-                                        className="w-full pl-8 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all"
+                                        className="w-full pl-8 pr-4 py-2 bg-[#FFFFFF] border border-slate-200 text-[#0F172A] tabular-nums rounded-xl focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                                     />
                                 </div>
                             </label>
                         </div>
-                        <div className="mt-4 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg flex justify-between items-center text-sm font-mono border border-slate-100 dark:border-slate-800">
-                            <span className="text-slate-500 dark:text-slate-400">Final Projected Fee:</span>
-                            <span className="font-bold text-lg text-slate-900 dark:text-white">₹{overrideBaseFee - overrideDiscount}</span>
+                        <div className="mt-4 p-3 bg-[#F8FAFC] rounded-lg flex justify-between items-center text-sm border border-slate-200/80">
+                            <span className="text-[#64748B] font-medium">Final Projected Fee:</span>
+                            <span className="font-bold tabular-nums text-lg text-[#0F172A]">₹{overrideBaseFee - overrideDiscount}</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="px-6 py-4 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3 sticky bottom-0">
+                <div className="px-6 py-4 bg-[#FFFFFF] border-t border-slate-200/90 flex justify-end gap-3 sticky bottom-0">
                     <button 
                         onClick={onClose}
                         disabled={submitting}
-                        className="px-6 py-2.5 rounded-xl font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="px-6 py-2.5 rounded-xl font-semibold text-[#475569] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>
                     <button 
                         onClick={handleApprove}
                         disabled={submitting || (!selectedClassId && !isCreatingClass)}
-                        className="px-6 py-2.5 rounded-xl font-bold text-white bg-green-600 hover:bg-green-700 disabled:opacity-50 flex items-center gap-2 transition-colors shadow-lg shadow-green-600/20"
+                        className="px-6 py-2.5 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-2 transition-colors shadow-sm cursor-pointer"
                     >
                         {submitting ? (
-                            <><div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> Processing...</>
+                            <><ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Processing" /> Processing...</>
                         ) : (
                             <><UserPlus size={18} /> Confirm Profile & Enroll</>
                         )}

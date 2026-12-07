@@ -4,7 +4,7 @@ import {
     IconDice as Dice,
     IconUpload as Upload,
     IconCheck as Check,
-    IconSparkles as Sparkles,
+    IconMoodSmile as AvatarIcon,
     IconRefresh as RefreshCw,
     IconUserCheck as UserCheck
 } from '@tabler/icons-react'
@@ -183,29 +183,29 @@ export default function AvatarPickerModal({
     if (!isOpen) return null
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto font-inter">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
             {/* Backdrop */}
             <div
-                className="fixed inset-0 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
+                className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200"
                 onClick={onClose}
                 aria-hidden="true"
             />
 
             {/* Modal Container */}
             <div
-                className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden z-10 max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-200"
+                className="relative w-full max-w-2xl bg-[#FFFFFF] rounded-3xl shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden z-10 max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-200"
             >
                 {/* Header */}
-                <div className="p-4 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900">
+                <div className="p-4 sm:p-6 border-b border-slate-200/90 flex items-center justify-between bg-[#FFFFFF]">
                     <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
-                            <Sparkles size={18} />
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2572AB] flex items-center justify-center shrink-0">
+                            <AvatarIcon size={18} />
                         </div>
                         <div>
-                            <h2 className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                            <h2 className="text-base sm:text-xl font-semibold text-[#0F172A]">
                                 Avatar Studio
                             </h2>
-                            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-[11px] sm:text-xs text-[#475569]">
                                 Choose a creative avatar, roll random styles, or upload your photo.
                             </p>
                         </div>
@@ -213,7 +213,7 @@ export default function AvatarPickerModal({
 
                     <button
                         onClick={onClose}
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F8FAFC] hover:bg-slate-200/70 border border-slate-200/90 text-[#475569] hover:text-[#0F172A] flex items-center justify-center transition-colors cursor-pointer"
                     >
                         <X size={18} />
                     </button>
@@ -222,29 +222,29 @@ export default function AvatarPickerModal({
                 {/* Scrollable Content */}
                 <div className="p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-5 sm:space-y-6 flex-1">
                     {/* Selected Avatar Spotlight Card */}
-                    <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 shadow-2xs">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 shadow-2xs">
                         <div className="relative group shrink-0">
-                            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border-2 border-indigo-500/30 dark:border-indigo-400/30 shadow-md ring-4 ring-indigo-500/10 flex items-center justify-center">
+                            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-[#FFFFFF] border-2 border-[#BFDBFE] shadow-sm ring-4 ring-[#2572AB]/10 flex items-center justify-center">
                                 <img
                                     src={selectedUrl}
                                     alt="Selected Preview"
                                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 />
                             </div>
-                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-2xs">
+                            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center border-2 border-[#FFFFFF] shadow-2xs">
                                 <Check size={12} className="stroke-[3]" />
                             </div>
                         </div>
 
                         <div className="flex-1 text-center sm:text-left space-y-2 w-full">
                             <div>
-                                <span className="text-[10px] sm:text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                                <span className="text-[10px] sm:text-[11px] font-semibold text-[#2572AB] uppercase tracking-wider">
                                     Selected Avatar
                                 </span>
-                                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                                <h3 className="text-sm sm:text-base font-semibold text-[#0F172A]">
                                     {userName || profile?.full_name || 'Student Profile'}
                                 </h3>
-                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                                <p className="text-xs text-[#475569] leading-relaxed mt-0.5">
                                     This picture will appear across your Student Portal, tests, and certificates.
                                 </p>
                             </div>
@@ -254,13 +254,13 @@ export default function AvatarPickerModal({
                                     type="button"
                                     onClick={() => rollAvatars()}
                                     disabled={isRolling}
-                                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-2xs transition-all cursor-pointer disabled:opacity-50 min-h-[40px]"
+                                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer disabled:opacity-50 min-h-[40px]"
                                 >
                                     <Dice size={15} className={isRolling ? 'animate-spin' : ''} />
                                     Roll Random Avatars
                                 </button>
 
-                                <label className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-700/90 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold border border-slate-300 dark:border-slate-600 shadow-2xs transition-colors cursor-pointer min-h-[40px]">
+                                <label className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[#0F172A] text-xs font-semibold border border-slate-200/90 shadow-2xs transition-colors cursor-pointer min-h-[40px]">
                                     <Upload size={14} />
                                     <span>{isUploadingPhoto ? 'Uploading...' : 'Upload Real Photo'}</span>
                                     <input
@@ -277,12 +277,12 @@ export default function AvatarPickerModal({
                     {/* Category Filter Pills (Mobile Horizontal Scroll) */}
                     <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                            <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                            <label className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider">
                                 Generative Styles
                             </label>
                             <button
                                 onClick={() => rollAvatars()}
-                                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                className="text-xs font-semibold text-[#2572AB] hover:text-[#1E5E91] hover:underline inline-flex items-center gap-1 cursor-pointer"
                             >
                                 <RefreshCw size={12} className={isRolling ? 'animate-spin' : ''} />
                                 Shuffle
@@ -293,23 +293,23 @@ export default function AvatarPickerModal({
                             <button
                                 type="button"
                                 onClick={() => handleCategoryChange('all')}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                                     activeTab === 'all'
-                                        ? 'bg-indigo-600 text-white shadow-2xs'
-                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                        ? 'bg-[#2572AB] text-white shadow-2xs'
+                                        : 'bg-[#F8FAFC] border border-slate-200/90 text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB]'
                                 }`}
                             >
-                                🌟 All Styles
+                                All Styles
                             </button>
                             {AVATAR_STYLES.map((style) => (
                                 <button
                                     key={style.id}
                                     type="button"
                                     onClick={() => handleCategoryChange(style.id)}
-                                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+                                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors shrink-0 cursor-pointer ${
                                         activeTab === style.id
-                                            ? 'bg-indigo-600 text-white shadow-2xs'
-                                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                            ? 'bg-[#2572AB] text-white shadow-2xs'
+                                            : 'bg-[#F8FAFC] border border-slate-200/90 text-[#475569] hover:bg-[#EFF6FF] hover:text-[#2572AB]'
                                     }`}
                                 >
                                     {style.name}
@@ -320,7 +320,7 @@ export default function AvatarPickerModal({
 
                     {/* Avatar Grid */}
                     <div className="space-y-2">
-                        <p className="text-xs text-slate-400 dark:text-slate-500">
+                        <p className="text-xs text-[#475569]">
                             Click any avatar below to select it:
                         </p>
                         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
@@ -333,12 +333,12 @@ export default function AvatarPickerModal({
                                         onClick={() => setSelectedUrl(item.url)}
                                         className={`
                                             relative aspect-square rounded-2xl overflow-hidden p-1.5
-                                            bg-slate-50 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/40
-                                            border-2 transition-all duration-200 cursor-pointer group
+                                            bg-[#F8FAFC] hover:bg-[#EFF6FF]
+                                            border-2 transition-[border-color,background-color,box-shadow,transform] duration-200 cursor-pointer group
                                             ${
                                                 isSelected
-                                                    ? 'border-indigo-600 dark:border-indigo-500 ring-2 ring-indigo-500/30 shadow-md scale-105'
-                                                    : 'border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-600'
+                                                    ? 'border-[#2572AB] ring-2 ring-[#2572AB]/25 shadow-sm scale-105'
+                                                    : 'border-slate-200/90 hover:border-[#BFDBFE]'
                                             }
                                         `}
                                     >
@@ -349,7 +349,7 @@ export default function AvatarPickerModal({
                                             loading="lazy"
                                         />
                                         {isSelected && (
-                                            <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                                            <div className="absolute top-1 right-1 w-5 h-5 rounded-full bg-[#2572AB] text-white flex items-center justify-center shadow-xs">
                                                 <Check size={12} className="stroke-[3]" />
                                             </div>
                                         )}
@@ -361,11 +361,11 @@ export default function AvatarPickerModal({
                 </div>
 
                 {/* Footer Actions */}
-                <div className="p-4 sm:p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60 flex items-center justify-between gap-3">
+                <div className="p-4 sm:p-5 border-t border-slate-200/90 bg-[#F8FAFC] flex items-center justify-between gap-3">
                     <button
                         type="button"
                         onClick={onClose}
-                        className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70 transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>
@@ -374,7 +374,7 @@ export default function AvatarPickerModal({
                         <button
                             type="button"
                             onClick={() => rollAvatars()}
-                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#FFFFFF] border border-slate-200/90 text-[#0F172A] text-xs font-semibold hover:bg-slate-100 transition-colors cursor-pointer"
                         >
                             <Dice size={15} />
                             Roll More
@@ -384,7 +384,7 @@ export default function AvatarPickerModal({
                             type="button"
                             onClick={handleSave}
                             disabled={isSaving}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer disabled:opacity-50"
                         >
                             <UserCheck size={16} />
                             <span>{isSaving ? 'Applying...' : 'Save As My Avatar'}</span>

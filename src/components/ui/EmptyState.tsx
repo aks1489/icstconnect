@@ -24,18 +24,18 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
     return (
         <div
             role="status"
-            className={`flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 ${className}`}
+            className={`flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-2xl border border-dashed border-slate-300 bg-[#F8FAFC] ${className}`}
         >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2572AB]/10 dark:bg-[#4C96C2]/15 text-[#2572AB] dark:text-[#4C96C2] mb-4">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE]/80 text-[#2572AB] mb-4">
                 {icon || <IconFolderOff size={28} />}
             </div>
 
-            <h3 className="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
+            <h3 className="text-base font-semibold text-[#0F172A] mb-1">
                 {title}
             </h3>
 
             {description && (
-                <p className="max-w-sm text-sm text-slate-500 dark:text-slate-400 mb-6">
+                <p className="max-w-sm text-sm text-[#475569] mb-6">
                     {description}
                 </p>
             )}

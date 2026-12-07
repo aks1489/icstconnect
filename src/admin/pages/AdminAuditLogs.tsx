@@ -10,6 +10,7 @@ import {
     IconX,
     IconDatabase
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { auditService, type AuditLogEntry } from '../../services/auditService'
 import { useToast } from '../../contexts/ToastContext'
 
@@ -66,15 +67,15 @@ export default function AdminAuditLogs() {
     return (
         <div className="space-y-6 max-w-7xl mx-auto pb-16">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-sm">
                 <div>
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 rounded-xl">
+                        <div className="p-2.5 bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] rounded-xl">
                             <IconHistory size={24} />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Security & Audit Logs</h1>
-                            <p className="text-slate-500 dark:text-slate-400 text-sm">
+                            <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Security & Audit Logs</h1>
+                            <p className="text-[#475569] text-sm">
                                 Immutable chronological record of administrative actions, enrollments, and ledger changes
                             </p>
                         </div>
@@ -84,15 +85,15 @@ export default function AdminAuditLogs() {
                 <button
                     onClick={fetchLogs}
                     disabled={loading}
-                    className="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
+                    className="flex items-center gap-2 px-4 py-2 bg-[#F8FAFC] hover:bg-[#EFF6FF] hover:border-[#BFDBFE]/90 border border-slate-200/90 text-[#0F172A] rounded-xl text-sm font-medium transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                    <IconRefresh size={18} className={loading ? 'animate-spin' : ''} />
+                    {loading ? <ThinkingOrb state="working" size={20} theme="light" color="#2572AB" /> : <IconRefresh size={18} />}
                     <span>Refresh Logs</span>
                 </button>
             </div>
 
             {/* Filter / Search Bar */}
-            <div className="flex flex-col sm:flex-row gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row gap-4 bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200/90">
                 <div className="relative flex-1">
                     <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                     <input
@@ -100,7 +101,7 @@ export default function AdminAuditLogs() {
                         placeholder="Search logs by actor email, action, resource, or ID..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] focus:bg-[#FFFFFF] transition-colors"
                     />
                 </div>
 
@@ -109,31 +110,34 @@ export default function AdminAuditLogs() {
                     <select
                         value={actionFilter}
                         onChange={(e) => setActionFilter(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        className="px-3 py-2 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] focus:bg-[#FFFFFF] transition-colors"
                     >
-                        <option value="all" className="dark:bg-slate-800">All Domains</option>
+                        <option value="all">All Domains</option>
                         {resourceTypes.map(rt => (
-                            <option key={rt} value={rt} className="dark:bg-slate-800">{rt.toUpperCase()}</option>
+                            <option key={rt} value={rt}>{rt.toUpperCase()}</option>
                         ))}
                     </select>
                 </div>
             </div>
 
             {/* Logs Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden transition-colors">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
                 {loading ? (
-                    <div className="p-12 text-center text-slate-400 dark:text-slate-500">Loading audit records...</div>
+                    <div className="p-12 flex flex-col items-center justify-center gap-3">
+                        <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                        <p className="text-sm font-medium text-[#475569]">Loading audit records...</p>
+                    </div>
                 ) : filteredLogs.length === 0 ? (
-                    <div className="p-12 text-center text-slate-400 dark:text-slate-500">
-                        <IconDatabase size={40} className="mx-auto mb-2 text-slate-300 dark:text-slate-600" />
-                        <p className="font-medium text-slate-600 dark:text-slate-300">No audit logs found</p>
-                        <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">Actions performed by administrators will appear here in real time.</p>
+                    <div className="p-12 text-center text-[#475569]">
+                        <IconDatabase size={40} className="mx-auto mb-2 text-slate-400" />
+                        <p className="font-medium text-[#0F172A]">No audit logs found</p>
+                        <p className="text-xs text-slate-500 mt-1">Actions performed by administrators will appear here in real time.</p>
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm border-collapse">
                             <thead>
-                                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 font-semibold text-xs uppercase tracking-wider">
+                                <tr className="border-b border-slate-200/90 bg-[#F8FAFC] text-slate-500 font-semibold text-xs uppercase tracking-wider">
                                     <th className="py-3.5 px-6">Timestamp</th>
                                     <th className="py-3.5 px-6">Actor</th>
                                     <th className="py-3.5 px-6">Action</th>
@@ -142,24 +146,24 @@ export default function AdminAuditLogs() {
                                     <th className="py-3.5 px-6 text-right">Details</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-700 dark:text-slate-300">
+                            <tbody className="divide-y divide-slate-100 font-medium text-[#475569]">
                                 {filteredLogs.map((log, idx) => (
-                                    <tr key={log.id || idx} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                                        <td className="py-3.5 px-6 whitespace-nowrap text-xs text-slate-500 dark:text-slate-400 font-mono flex items-center gap-1.5">
+                                    <tr key={log.id || idx} className="hover:bg-[#F8FAFC] transition-colors">
+                                        <td className="py-3.5 px-6 whitespace-nowrap text-xs text-[#475569] font-mono tabular-nums flex items-center gap-1.5">
                                             <IconClock size={14} className="text-slate-400" />
                                             {formatTimestamp(log.created_at)}
                                         </td>
                                         <td className="py-3.5 px-6">
                                             <div className="flex items-center gap-2">
-                                                <div className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                                                <div className="w-6 h-6 rounded-full bg-[#F8FAFC] border border-slate-200/90 flex items-center justify-center text-[#475569]">
                                                     <IconUser size={14} />
                                                 </div>
                                                 <div>
-                                                    <span className="text-slate-800 dark:text-white font-medium block truncate max-w-[180px]">
+                                                    <span className="text-[#0F172A] font-medium block truncate max-w-[180px]">
                                                         {log.user_email || 'System Action'}
                                                     </span>
                                                     {log.user_role && (
-                                                        <span className="text-[10px] uppercase font-bold text-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 dark:text-indigo-400 px-1.5 py-0.5 rounded">
+                                                        <span className="text-[10px] uppercase font-semibold text-[#2572AB] bg-[#EFF6FF] border border-[#BFDBFE]/90 px-1.5 py-0.5 rounded">
                                                             {log.user_role}
                                                         </span>
                                                     )}
@@ -167,22 +171,22 @@ export default function AdminAuditLogs() {
                                             </div>
                                         </td>
                                         <td className="py-3.5 px-6">
-                                            <span className="font-semibold text-slate-800 dark:text-slate-200 font-mono text-xs">
+                                            <span className="font-semibold text-[#0F172A] font-mono text-xs">
                                                 {log.action}
                                             </span>
                                         </td>
                                         <td className="py-3.5 px-6">
-                                            <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                            <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F8FAFC] text-[#475569] border border-slate-200/90">
                                                 {log.resource_type || 'system'}
                                             </span>
                                         </td>
-                                        <td className="py-3.5 px-6 font-mono text-xs text-slate-500 dark:text-slate-400 max-w-[140px] truncate">
+                                        <td className="py-3.5 px-6 font-mono text-xs text-slate-500 max-w-[140px] truncate">
                                             {log.resource_id || '—'}
                                         </td>
                                         <td className="py-3.5 px-6 text-right">
                                             <button
                                                 onClick={() => setSelectedLog(log)}
-                                                className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg transition-colors"
+                                                className="p-1.5 text-slate-400 hover:text-[#2572AB] hover:bg-[#EFF6FF] rounded-lg transition-colors cursor-pointer"
                                                 title="View raw payload"
                                             >
                                                 <IconEye size={18} />
@@ -198,18 +202,18 @@ export default function AdminAuditLogs() {
 
             {/* Inspect Modal */}
             {selectedLog && (
-                <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-                        <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                    <div className="bg-[#FFFFFF] rounded-2xl max-w-xl w-full border border-slate-200/90 shadow-2xl overflow-hidden">
+                        <div className="flex items-center justify-between p-5 border-b border-slate-200/90 bg-[#F8FAFC]">
                             <div>
-                                <h3 className="font-bold text-slate-800 dark:text-white text-lg">Audit Record Details</h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                                <h3 className="font-semibold text-[#0F172A] text-lg">Audit Record Details</h3>
+                                <p className="text-xs text-[#475569] font-mono mt-0.5">
                                     Action: {selectedLog.action}
                                 </p>
                             </div>
                             <button
                                 onClick={() => setSelectedLog(null)}
-                                className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+                                className="p-1.5 text-slate-400 hover:text-[#0F172A] rounded-lg hover:bg-slate-200/60 transition-colors cursor-pointer"
                             >
                                 <IconX size={20} />
                             </button>
@@ -218,37 +222,37 @@ export default function AdminAuditLogs() {
                         <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
                             <div className="grid grid-cols-2 gap-4 text-xs">
                                 <div>
-                                    <span className="text-slate-400 block mb-1">Actor Email</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{selectedLog.user_email || 'System'}</span>
+                                    <span className="text-slate-500 block mb-1">Actor Email</span>
+                                    <span className="font-medium text-[#0F172A]">{selectedLog.user_email || 'System'}</span>
                                 </div>
                                 <div>
-                                    <span className="text-slate-400 block mb-1">Timestamp</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{formatTimestamp(selectedLog.created_at)}</span>
+                                    <span className="text-slate-500 block mb-1">Timestamp</span>
+                                    <span className="font-medium text-[#0F172A] tabular-nums">{formatTimestamp(selectedLog.created_at)}</span>
                                 </div>
                                 <div>
-                                    <span className="text-slate-400 block mb-1">Target Entity</span>
-                                    <span className="font-medium text-slate-800 dark:text-slate-200">{selectedLog.resource_type} ({selectedLog.resource_id || 'N/A'})</span>
+                                    <span className="text-slate-500 block mb-1">Target Entity</span>
+                                    <span className="font-medium text-[#0F172A]">{selectedLog.resource_type} ({selectedLog.resource_id || 'N/A'})</span>
                                 </div>
                                 <div>
-                                    <span className="text-slate-400 block mb-1">User Agent</span>
-                                    <span className="font-mono text-slate-600 dark:text-slate-400 truncate block">{selectedLog.user_agent || 'Unknown'}</span>
+                                    <span className="text-slate-500 block mb-1">User Agent</span>
+                                    <span className="font-mono text-[#475569] truncate block">{selectedLog.user_agent || 'Unknown'}</span>
                                 </div>
                             </div>
 
                             <div>
-                                <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">
+                                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">
                                     Structured Metadata Payload
                                 </label>
-                                <pre className="p-4 bg-slate-950 text-emerald-400 rounded-xl text-xs font-mono overflow-x-auto border border-slate-800 leading-relaxed">
+                                <pre className="p-4 bg-[#F8FAFC] text-[#0F172A] rounded-xl text-xs font-mono overflow-x-auto border border-slate-200/90 leading-relaxed">
                                     {JSON.stringify(selectedLog.details || {}, null, 2)}
                                 </pre>
                             </div>
                         </div>
 
-                        <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 flex justify-end">
+                        <div className="p-4 border-t border-slate-200/90 bg-[#F8FAFC] flex justify-end">
                             <button
                                 onClick={() => setSelectedLog(null)}
-                                className="px-4 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition-colors"
+                                className="px-4 py-2 bg-[#FFFFFF] border border-slate-200/90 hover:bg-slate-100 text-[#0F172A] rounded-xl text-sm font-semibold transition-colors cursor-pointer"
                             >
                                 Close
                             </button>

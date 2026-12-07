@@ -106,17 +106,17 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div
-                className="fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+                className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200"
                 onClick={onClose}
                 aria-hidden="true"
             />
             <div
-                className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 z-10"
+                className="relative w-full max-w-lg bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)] flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 z-10"
             >
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-800/60 rounded-t-2xl">
-                    <h2 className="text-xl font-bold text-slate-800 dark:text-white">Add Calendar Event</h2>
-                    <button onClick={onClose} className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors">
-                        <X size={20} className="text-slate-500 dark:text-slate-400" />
+                <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC] rounded-t-2xl">
+                    <h2 className="text-xl font-semibold text-[#0F172A]">Add Calendar Event</h2>
+                    <button onClick={onClose} className="p-2 hover:bg-slate-200/70 rounded-full transition-colors cursor-pointer">
+                        <X size={20} className="text-[#475569]" />
                     </button>
                 </div>
 
@@ -126,9 +126,9 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
                         <button
                             type="button"
                             onClick={() => setEventType('extra_class')}
-                            className={`p-4 rounded-xl border-2 font-bold text-sm transition-all ${eventType === 'extra_class'
-                                ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400'
-                                : 'border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:border-indigo-200 dark:hover:border-slate-700'
+                            className={`p-4 rounded-xl border-2 font-semibold text-sm transition-colors cursor-pointer ${eventType === 'extra_class'
+                                ? 'border-[#2572AB] bg-[#EFF6FF] text-[#2572AB]'
+                                : 'border-slate-200/90 bg-[#FFFFFF] text-[#475569] hover:border-[#BFDBFE]'
                                 }`}
                         >
                             Extra Class
@@ -136,9 +136,9 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
                         <button
                             type="button"
                             onClick={() => setEventType('holiday')}
-                            className={`p-4 rounded-xl border-2 font-bold text-sm transition-all ${eventType === 'holiday'
-                                ? 'border-rose-600 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400'
-                                : 'border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:border-rose-200 dark:hover:border-slate-700'
+                            className={`p-4 rounded-xl border-2 font-semibold text-sm transition-colors cursor-pointer ${eventType === 'holiday'
+                                ? 'border-rose-600 bg-rose-50 text-rose-700'
+                                : 'border-slate-200/90 bg-[#FFFFFF] text-[#475569] hover:border-rose-200'
                                 }`}
                         >
                             Holiday / Event
@@ -147,37 +147,37 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
 
                     {/* Common Fields */}
                     <div>
-                        <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Title</label>
+                        <label className="block text-sm font-semibold text-[#0F172A] mb-2">Title</label>
                         <input
                             type="text"
                             required
                             value={title}
                             onChange={e => setTitle(e.target.value)}
                             placeholder={eventType === 'extra_class' ? "e.g. Extra Doubt Session" : "e.g. Independence Day"}
-                            className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 outline-none font-medium"
+                            className="w-full p-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none font-medium transition-[border-color,box-shadow]"
                         />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Date</label>
+                            <label className="block text-sm font-semibold text-[#0F172A] mb-2">Date</label>
                             <input
                                 type="date"
                                 required
                                 value={date}
                                 onChange={e => setDate(e.target.value)}
-                                className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
+                                className="w-full p-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                             />
                         </div>
                         {eventType === 'extra_class' && (
                             <div>
-                                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Start Time</label>
+                                <label className="block text-sm font-semibold text-[#0F172A] mb-2">Start Time</label>
                                 <input
                                     type="time"
                                     required
                                     value={startTime}
                                     onChange={e => setStartTime(e.target.value)}
-                                    className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
+                                    className="w-full p-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow]"
                                 />
                             </div>
                         )}
@@ -185,8 +185,8 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
 
                     {/* Extra Class Specifics */}
                     {eventType === 'extra_class' && (
-                        <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Target Batch</h3>
+                        <div className="space-y-4 pt-4 border-t border-slate-200/90">
+                            <h3 className="text-xs font-semibold text-[#475569] uppercase tracking-widest">Target Batch</h3>
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <CourseSearchSelect
@@ -200,17 +200,17 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Class Batch</label>
+                                    <label className="block text-xs font-semibold text-[#475569] mb-1">Class Batch</label>
                                     <select
                                         required
                                         value={selectedClassId}
                                         onChange={e => setSelectedClassId(e.target.value)}
                                         disabled={!selectedCourseId}
-                                        className="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none text-sm disabled:opacity-50"
+                                        className="w-full p-2.5 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] focus:border-[#2572AB] outline-none text-sm disabled:opacity-50"
                                     >
-                                        <option value="" className="dark:bg-slate-800">Select Batch</option>
+                                        <option value="">Select Batch</option>
                                         {classes.map(c => (
-                                            <option key={c.id} value={c.id} className="dark:bg-slate-800">{c.batch_name}</option>
+                                            <option key={c.id} value={c.id}>{c.batch_name}</option>
                                         ))}
                                     </select>
                                 </div>
@@ -219,19 +219,19 @@ export default function AddEventModal({ isOpen, onClose, onSuccess }: AddEventMo
                     )}
 
                     <div>
-                        <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Description (Optional)</label>
+                        <label className="block text-sm font-semibold text-[#0F172A] mb-2">Description (Optional)</label>
                         <textarea
                             value={description}
                             onChange={e => setDescription(e.target.value)}
                             rows={3}
-                            className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:border-indigo-500 outline-none text-sm"
+                            className="w-full p-3 rounded-xl border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none text-sm transition-[border-color,box-shadow]"
                         ></textarea>
                     </div>
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-4 bg-slate-900 dark:bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-600 dark:hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-100 dark:shadow-none flex items-center justify-center gap-2"
+                        className="w-full py-4 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-xl font-semibold transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                     >
                         {loading ? 'Saving...' : (
                             <>

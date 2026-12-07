@@ -6,6 +6,7 @@ import {
     IconCalendar as Calendar,
     IconBuildingBank as BuildingBank
 } from '@tabler/icons-react';
+import { ThinkingOrb } from 'thinking-orbs';
 import { financeService } from '../../services/financeService';
 import { useToast } from '../../contexts/ToastContext';
 import StudentSearch from '../../components/admin/StudentSearch';
@@ -187,31 +188,31 @@ export default function AddTransactionModal({
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl w-full max-w-xl shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
                 {/* Header */}
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/80">
+                <div className="p-6 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                     <div className="flex items-center gap-3">
                         <div className={`w-10 h-10 rounded-2xl flex items-center justify-center border
                             ${type === 'income'
-                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                                ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
                                 : type === 'expense'
-                                    ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20'
+                                    ? 'bg-red-50 text-red-600 border-red-200'
                                     : type === 'asset'
-                                        ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
-                                        : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
+                                        ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]'
+                                        : 'bg-amber-50 text-amber-600 border-amber-200'
                             }`}
                         >
                             <BuildingBank size={22} />
                         </div>
                         <div>
-                            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Record Institution Transaction</h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Institutional accounts, tax voucher & ledger entry</p>
+                            <h2 className="text-lg font-semibold text-[#0F172A]">Record Institution Transaction</h2>
+                            <p className="text-xs text-[#64748B]">Institutional accounts, tax voucher & ledger entry</p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-2 rounded-xl text-slate-400 hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                         <X size={18} />
                     </button>
@@ -221,24 +222,24 @@ export default function AddTransactionModal({
                 <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5">
                     {/* Type Selector Tabs */}
                     <div>
-                        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">
+                        <label className="block text-xs font-semibold text-[#64748B] mb-2 uppercase tracking-wider">
                             Transaction Classification *
                         </label>
-                        <div className="grid grid-cols-4 gap-2 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl">
+                        <div className="grid grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-2xl">
                             {(['expense', 'income', 'asset', 'liability'] as const).map((t) => (
                                 <button
                                     key={t}
                                     type="button"
                                     onClick={() => handleTypeSwitch(t)}
-                                    className={`py-2 px-2 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer ${type === t
+                                    className={`py-2 px-2 rounded-xl text-xs font-semibold capitalize transition-colors cursor-pointer ${type === t
                                         ? t === 'expense'
-                                            ? 'bg-red-600 text-white shadow-sm'
+                                            ? 'bg-red-600 text-white shadow-xs'
                                             : t === 'income'
-                                                ? 'bg-emerald-600 text-white shadow-sm'
+                                                ? 'bg-emerald-600 text-white shadow-xs'
                                                 : t === 'asset'
-                                                    ? 'bg-blue-600 text-white shadow-sm'
-                                                    : 'bg-amber-600 text-white shadow-sm'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                                    ? 'bg-[#2572AB] text-white shadow-xs'
+                                                    : 'bg-amber-600 text-white shadow-xs'
+                                        : 'text-[#475569] hover:text-[#0F172A]'
                                         }`}
                                 >
                                     {t}
@@ -250,8 +251,8 @@ export default function AddTransactionModal({
                     {/* Amount & Date */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
-                                <CurrencyRupee size={14} className="text-indigo-500" />
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                                <CurrencyRupee size={14} className="text-[#2572AB]" />
                                 Amount (₹) <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -262,12 +263,12 @@ export default function AddTransactionModal({
                                 value={amount || ''}
                                 onChange={(e) => setAmount(parseFloat(e.target.value) || 0)}
                                 placeholder="0.00"
-                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none"
+                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-bold tabular-nums text-base focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                             />
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
-                                <Calendar size={14} className="text-indigo-500" />
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5 flex items-center gap-1.5">
+                                <Calendar size={14} className="text-[#2572AB]" />
                                 Transaction Date <span className="text-red-500">*</span>
                             </label>
                             <input
@@ -275,7 +276,7 @@ export default function AddTransactionModal({
                                 required
                                 value={transactionDate}
                                 onChange={(e) => setTransactionDate(e.target.value)}
-                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium text-sm focus:border-indigo-500 outline-none"
+                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-medium text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                             />
                         </div>
                     </div>
@@ -283,7 +284,7 @@ export default function AddTransactionModal({
                     {/* Category & Subcategory */}
                     <div className="grid grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Ledger Category <span className="text-red-500">*</span>
                             </label>
                             <select
@@ -293,7 +294,7 @@ export default function AddTransactionModal({
                                     const grp = (CATEGORY_MAP[type] || []).find(g => g.label === e.target.value);
                                     setSubCategory(grp?.subcategories[0] || '');
                                 }}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             >
                                 {(CATEGORY_MAP[type] || []).map((grp) => (
                                     <option key={grp.label} value={grp.label}>{grp.label}</option>
@@ -301,13 +302,13 @@ export default function AddTransactionModal({
                             </select>
                         </div>
                         <div>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Subcategory / Head
                             </label>
                             <select
                                 value={subCategory}
                                 onChange={(e) => setSubCategory(e.target.value)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             >
                                 {availableSubcategories.map((sub) => (
                                     <option key={sub} value={sub}>{sub}</option>
@@ -318,25 +319,24 @@ export default function AddTransactionModal({
 
                     {/* Income Payer Workflow vs Expense/Asset/Liability Payee */}
                     {type === 'income' ? (
-                        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800/80 space-y-4">
+                        <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 space-y-4">
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                    Source / Payer Type <span className="text-emerald-500 font-normal">(Auto-selected: Student Self)</span>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-2">
+                                    Source / Payer Type <span className="text-emerald-600 font-normal">(Auto-selected: Student Self)</span>
                                 </label>
-                                <div className="grid grid-cols-2 gap-2 bg-slate-200/60 dark:bg-slate-800 p-1 rounded-xl">
+                                <div className="grid grid-cols-2 gap-2 bg-slate-200/70 p-1 rounded-xl">
                                     <button
                                         type="button"
                                         onClick={() => {
                                             setPayerType('self');
                                             setVendorOrPayee('');
                                         }}
-                                        className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                                        className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                                             payerType === 'self'
-                                                ? 'bg-emerald-600 text-white shadow-sm'
-                                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                                ? 'bg-emerald-600 text-white shadow-xs'
+                                                : 'text-[#475569] hover:text-[#0F172A]'
                                         }`}
                                     >
-                                        <span>👤</span>
                                         <span>Student (Self)</span>
                                     </button>
                                     <button
@@ -345,13 +345,12 @@ export default function AddTransactionModal({
                                             setPayerType('other');
                                             setStudentId(null);
                                         }}
-                                        className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                                        className={`py-2 px-3 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                                             payerType === 'other'
-                                                ? 'bg-emerald-600 text-white shadow-sm'
-                                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                                ? 'bg-emerald-600 text-white shadow-xs'
+                                                : 'text-[#475569] hover:text-[#0F172A]'
                                         }`}
                                     >
-                                        <span>🏢</span>
                                         <span>Other Payer / Entity</span>
                                     </button>
                                 </div>
@@ -371,7 +370,7 @@ export default function AddTransactionModal({
                                 </div>
                             ) : (
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                         Payer Name / Source Organization <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -379,7 +378,7 @@ export default function AddTransactionModal({
                                         value={vendorOrPayee}
                                         onChange={(e) => setVendorOrPayee(e.target.value)}
                                         placeholder="e.g. WB Govt Scholarship, Trust Fund, Sponsor, Bank"
-                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                                         required
                                     />
                                 </div>
@@ -389,7 +388,7 @@ export default function AddTransactionModal({
                         <div className="space-y-3">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                         Payee / Vendor / Person <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -397,11 +396,11 @@ export default function AddTransactionModal({
                                         value={vendorOrPayee}
                                         onChange={(e) => setVendorOrPayee(e.target.value)}
                                         placeholder={categoryGroup === 'Faculty & Staff Salaries' ? 'Staff / Teacher Name' : 'e.g. WBSEDCL, Computer Care'}
-                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                         Voucher / Invoice Ref No.
                                     </label>
                                     <input
@@ -409,14 +408,13 @@ export default function AddTransactionModal({
                                         value={voucherNo}
                                         onChange={(e) => setVoucherNo(e.target.value)}
                                         placeholder="VCH-2026-001"
-                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:border-indigo-500 outline-none"
+                                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-mono focus:border-[#2572AB] outline-none"
                                     />
                                 </div>
                             </div>
 
                             {type === 'expense' && categoryGroup === 'Faculty & Staff Salaries' && (
-                                <div className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-800/60 text-xs text-indigo-700 dark:text-indigo-300 flex items-start gap-2">
-                                    <span className="text-base leading-none">ℹ️</span>
+                                <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#2572AB] flex items-start gap-2">
                                     <span>
                                         <strong>Staff Salary Workflow:</strong> Formal payslip generation, pending salary status, and employee portal downloads are managed under the dedicated <strong>Payroll & Staff</strong> management workflow.
                                     </span>
@@ -429,7 +427,7 @@ export default function AddTransactionModal({
                     <div className="grid grid-cols-2 gap-4">
                         {type === 'income' ? (
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                     Voucher / Receipt Ref No.
                                 </label>
                                 <input
@@ -437,19 +435,19 @@ export default function AddTransactionModal({
                                     value={voucherNo}
                                     onChange={(e) => setVoucherNo(e.target.value)}
                                     placeholder="VCH-2026-001"
-                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-mono focus:border-indigo-500 outline-none"
+                                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-mono focus:border-[#2572AB] outline-none"
                                 />
                             </div>
                         ) : null}
 
                         <div className={type !== 'income' ? 'col-span-2' : ''}>
-                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                 Payment Mode <span className="text-red-500">*</span>
                             </label>
                             <select
                                 value={paymentMode}
                                 onChange={(e) => setPaymentMode(e.target.value as any)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:border-indigo-500 outline-none"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm font-medium focus:border-[#2572AB] outline-none"
                             >
                                 <option value="cash">Cash In Hand</option>
                                 <option value="online">Online / UPI (Google Pay, PhonePe)</option>
@@ -462,7 +460,7 @@ export default function AddTransactionModal({
 
                     {/* Notes / Description */}
                     <div>
-                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                             Transaction Notes / Narrative
                         </label>
                         <textarea
@@ -470,7 +468,7 @@ export default function AddTransactionModal({
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             placeholder="Detailed itemization, bill particulars, remarks..."
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:border-indigo-500 outline-none resize-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] outline-none resize-none"
                         />
                     </div>
 
@@ -479,26 +477,26 @@ export default function AddTransactionModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition-colors"
+                            className="flex-1 py-3 px-4 rounded-xl border border-slate-200 text-[#475569] hover:bg-slate-50 text-sm font-semibold transition-colors cursor-pointer"
                         >
                             Cancel
                         </button>
                         <button
                             type="submit"
                             disabled={loading || amount <= 0}
-                            className={`flex-1 py-3 px-4 rounded-xl text-white text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer ${type === 'expense'
-                                ? 'bg-red-600 hover:bg-red-700 shadow-red-600/25'
+                            className={`flex-1 py-3 px-4 rounded-xl text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 ${type === 'expense'
+                                ? 'bg-red-600 hover:bg-red-700'
                                 : type === 'income'
-                                    ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/25'
-                                    : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/25'
+                                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                                    : 'bg-[#2572AB] hover:bg-[#1E5E91]'
                                 }`}
                         >
                             {loading ? (
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                <ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Saving" />
                             ) : (
                                 <>
                                     <Check size={18} />
-                                    <span>Record {type.toUpperCase()} (₹{amount.toLocaleString()})</span>
+                                    <span className="tabular-nums">Record {type.toUpperCase()} (₹{amount.toLocaleString()})</span>
                                 </>
                             )}
                         </button>

@@ -2,14 +2,13 @@
 
 Permanent specification of the approved public Home page (`/`) architecture, visual patterns, interactive behaviors, and asset/performance invariants for future sessions.
 
-## 1. Scope & Theme Isolation
-- **Light Theme Lock (`/` only):** When `!isAdminSubdomain()` and `location.pathname === '/'`:
-  - `index.html` pre-hydration script locks `light` (`data-theme="light"`).
-  - `src/contexts/ThemeContext.tsx` resolves `resolvedTheme` to `'light'` without overwriting `localStorage`.
-  - `src/components/layout/NavBar/NavBar.tsx` hides `<ThemeToggle />` and applies light pill/button styles.
-  - `src/App.tsx` renders `<HomePageSkeleton />` (`src/components/ui/HomePageSkeleton.tsx`) exclusively for `/` Suspense fallbacks (`PageSkeleton.tsx` remains unchanged for all other routes).
-- **Strict Route Isolation:** Do not apply Home-only light overrides or style changes to `/courses`, `/gallery`, `/about`, `/student/*`, `/teacher/*`, `/staff/*`, or `/admin/*` unless explicitly requested.
-- **No `dark:` or `font-inter`:** Home components (`src/pages/Home.tsx`, `src/components/sections/*`, `src/components/common/InteractiveRobot.tsx`, `src/components/ui/HomePageSkeleton.tsx`, `src/components/ui/TechPopup.tsx`) must contain zero `dark:` classes and zero `font-inter` classes (standardized on Outfit).
+## 1. Scope & Site-Wide Light Standardization
+- **Site-Wide Light Lock (`SITE_THEME_LOCKED_LIGHT = true`):** Every route and subdomain (`/` public pages, auth gateways, portals, and `admin.*`) renders in unified ICST Light Editorial mode until further notice:
+  - `index.html` pre-hydration script always applies `light` (`data-theme="light"`, `theme-color="#FFFFFF"`).
+  - `src/contexts/ThemeContext.tsx` exports `SITE_THEME_LOCKED_LIGHT = true`, resolving `resolvedTheme` to `'light'` across all routes while preserving `[data-theme="dark"]` CSS vars in `src/index.css` for future theme experiments.
+  - `src/components/ui/ThemeToggle.tsx` returns `null` while `SITE_THEME_LOCKED_LIGHT` is `true`; `src/components/layout/NavBar/NavBar.tsx` applies light editorial pill/button styling.
+  - `src/App.tsx` uses `RouteAwareSuspenseFallback` inside `<Router>` to render `<HomePageSkeleton />` on `/` and `<PageSkeleton />` on all other routes.
+- **No `dark:` or Unslop Tells Site-Wide:** Public views, modals, auth screens, UI primitives, and portals (`Student`, `Teacher`, `Staff`, `Admin`) standardize on `#FFFFFF`, `#F8FAFC`, `#F4F8FD`, `#EFF6FF`, `#0F172A`, `#475569`, `#64748B`, `#2572AB`/`#1E5E91`, Outfit typography, `ThinkingOrb` loaders (`OrbSize = 64 | 32 | 20`), and zero `dark:`, `font-inter`, `indigo-`, `purple-`, `violet-`, `pink-`, `Sparkles`, or `bg-clip-text`.
 
 ## 2. Canonical Section Order (`src/pages/Home.tsx`)
 1. `HeroSection` (`src/components/sections/HeroSection/HeroSection.tsx`) — Contains the **only `<h1>`** on `/`; 24 shuffled tech profiles in groups of 8 (`React`, `Python`, `Java`, `Node.js`, `Tally/DCA`, etc.) rendered via zero-request local icon registry (`src/data/techIcons.ts`); `InteractiveRobot` on the right (`src/components/common/InteractiveRobot.tsx`).

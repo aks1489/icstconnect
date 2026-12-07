@@ -100,8 +100,8 @@ export default function CourseSearchSelect({
         <div className={`${compact ? 'space-y-1' : 'space-y-2'} relative ${className}`} ref={containerRef}>
             {label && (
                 <label className={compact
-                    ? "block text-xs font-bold text-slate-500 dark:text-slate-400"
-                    : "block text-sm font-semibold text-slate-700 dark:text-slate-300"
+                    ? "block text-xs font-semibold text-[#64748B]"
+                    : "block text-sm font-semibold text-[#0F172A]"
                 }>
                     {label} {required && <span className="text-red-500">*</span>}
                 </label>
@@ -121,35 +121,35 @@ export default function CourseSearchSelect({
                     }
                 }}
                 className={`
-                    w-full ${compact ? 'px-3 py-2 text-sm' : 'px-4 py-3'} rounded-xl border transition-all flex items-center justify-between cursor-pointer select-none
+                    w-full ${compact ? 'px-3 py-2 text-sm' : 'px-4 py-3'} rounded-xl border transition-[border-color,box-shadow] flex items-center justify-between cursor-pointer select-none
                     ${disabled
-                        ? 'opacity-60 bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+                        ? 'opacity-60 bg-slate-100 border-slate-200 cursor-not-allowed'
                         : isOpen
-                            ? 'border-indigo-600 dark:border-indigo-500 ring-2 ring-indigo-500/20 dark:ring-indigo-900/40 bg-white dark:bg-slate-800'
-                            : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 bg-white dark:bg-slate-800'
+                            ? 'border-[#2572AB] ring-2 ring-[#2572AB]/20 bg-[#FFFFFF]'
+                            : 'border-slate-200 hover:border-[#2572AB]/60 bg-[#FFFFFF]'
                     }
-                    shadow-sm
+                    shadow-xs
                 `}
             >
                 {selectedCourse ? (
                     <div className="flex items-center gap-2.5 min-w-0 flex-1 mr-2">
-                        <div className={`${compact ? 'w-6 h-6' : 'w-8 h-8'} rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/60 flex items-center justify-center shrink-0 text-indigo-600 dark:text-indigo-400`}>
+                        <div className={`${compact ? 'w-6 h-6' : 'w-8 h-8'} rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center shrink-0 text-[#2572AB]`}>
                             <BookOpen size={compact ? 14 : 18} />
                         </div>
                         <div className="truncate flex-1">
-                            <span className="font-semibold text-slate-900 dark:text-white text-sm block truncate">
+                            <span className="font-semibold text-[#0F172A] text-sm block truncate">
                                 {selectedCourse.course_name}
                             </span>
                         </div>
                         {selectedCourse.duration_months && (
-                            <span className={`shrink-0 ${compact ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-0.5'} rounded-full font-medium bg-slate-100 dark:bg-slate-700/60 text-slate-600 dark:text-slate-300 flex items-center gap-1 border border-slate-200/60 dark:border-slate-700`}>
+                            <span className={`shrink-0 ${compact ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-0.5'} rounded-full font-medium bg-slate-100 text-[#475569] flex items-center gap-1 border border-slate-200/80`}>
                                 <Clock size={11} className="text-slate-400" />
                                 {selectedCourse.duration_months} Mo
                             </span>
                         )}
                     </div>
                 ) : (
-                    <div className="flex items-center gap-2.5 text-slate-400 dark:text-slate-500 text-sm">
+                    <div className="flex items-center gap-2.5 text-slate-400 text-sm">
                         <BookOpen size={compact ? 15 : 18} />
                         <span>{placeholder}</span>
                     </div>
@@ -160,7 +160,7 @@ export default function CourseSearchSelect({
                         <button
                             type="button"
                             onClick={handleClear}
-                            className="p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                            className="p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-[#0F172A] transition-colors cursor-pointer"
                             title="Clear selection"
                         >
                             <X size={16} />
@@ -168,16 +168,16 @@ export default function CourseSearchSelect({
                     )}
                     <ChevronDown
                         size={18}
-                        className={`text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''}`}
+                        className={`text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#2572AB]' : ''}`}
                     />
                 </div>
             </div>
 
             {/* Custom Dropdown Panel */}
             {isOpen && (
-                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 backdrop-blur-xl">
+                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#FFFFFF] border border-slate-200/90 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
                     {/* Integrated Search Box */}
-                    <div className="p-3 bg-slate-50 dark:bg-slate-900/95 border-b border-slate-100 dark:border-slate-800 relative">
+                    <div className="p-3 bg-[#F8FAFC] border-b border-slate-200/80 relative">
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                             <input
@@ -186,13 +186,13 @@ export default function CourseSearchSelect({
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search courses by name or duration..."
-                                className="w-full pl-9 pr-8 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:focus:ring-indigo-900/40 transition-all font-medium"
+                                className="w-full pl-9 pr-8 py-2 bg-[#FFFFFF] border border-slate-200 rounded-xl text-sm text-[#0F172A] placeholder-slate-400 outline-none focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 transition-[border-color,box-shadow] font-medium"
                             />
                             {searchQuery && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
                                 >
                                     <X size={14} />
                                 </button>
@@ -200,7 +200,7 @@ export default function CourseSearchSelect({
                         </div>
 
                         {/* Search Result Counter */}
-                        <div className="flex items-center justify-between mt-2 px-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                        <div className="flex items-center justify-between mt-2 px-1 text-[11px] font-semibold text-[#64748B]">
                             <span>
                                 {filteredCourses.length} {filteredCourses.length === 1 ? 'course' : 'courses'} available
                             </span>
@@ -208,7 +208,7 @@ export default function CourseSearchSelect({
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
-                                    className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                                    className="text-[#2572AB] hover:underline cursor-pointer"
                                 >
                                     Reset filter
                                 </button>
@@ -217,7 +217,7 @@ export default function CourseSearchSelect({
                     </div>
 
                     {/* Scrollable Course List */}
-                    <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 p-1.5 scroll-smooth">
+                    <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 p-1.5 scroll-smooth">
                         {filteredCourses.length > 0 ? (
                             filteredCourses.map((course) => {
                                 const isSelected = selectedCourse?.id === course.id
@@ -231,10 +231,10 @@ export default function CourseSearchSelect({
                                             if (e.key === 'Enter') handleSelect(course)
                                         }}
                                         className={`
-                                            p-3 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-all
+                                            p-3 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-colors
                                             ${isSelected
-                                                ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 font-semibold'
-                                                : 'hover:bg-slate-50 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-200'
+                                                ? 'bg-[#EFF6FF] text-[#2572AB] font-semibold'
+                                                : 'hover:bg-slate-50 text-[#475569]'
                                             }
                                         `}
                                     >
@@ -243,19 +243,19 @@ export default function CourseSearchSelect({
                                                 className={`
                                                     w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors
                                                     ${isSelected
-                                                        ? 'bg-indigo-600 text-white'
-                                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-indigo-100'
+                                                        ? 'bg-[#2572AB] text-white'
+                                                        : 'bg-slate-100 text-[#64748B]'
                                                     }
                                                 `}
                                             >
                                                 <BookOpen size={18} />
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                                <p className="text-sm font-semibold truncate leading-snug">
+                                                <p className="text-sm font-semibold truncate leading-snug text-[#0F172A]">
                                                     {course.course_name}
                                                 </p>
                                                 {course.duration_months && (
-                                                    <p className="text-xs text-slate-400 dark:text-slate-500 flex items-center gap-1 mt-0.5">
+                                                    <p className="text-xs text-[#64748B] flex items-center gap-1 mt-0.5">
                                                         <Clock size={12} />
                                                         {course.duration_months} Months Program
                                                     </p>
@@ -264,7 +264,7 @@ export default function CourseSearchSelect({
                                         </div>
 
                                         {isSelected && (
-                                            <div className="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                                            <div className="w-6 h-6 rounded-full bg-[#2572AB] text-white flex items-center justify-center shrink-0">
                                                 <Check size={14} />
                                             </div>
                                         )}
@@ -273,11 +273,11 @@ export default function CourseSearchSelect({
                             })
                         ) : (
                             <div className="py-8 px-4 text-center">
-                                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-2 text-slate-400">
+                                <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-2 text-slate-400">
                                     <Search size={18} />
                                 </div>
-                                <p className="text-sm font-bold text-slate-700 dark:text-slate-300">No courses found</p>
-                                <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                                <p className="text-sm font-semibold text-[#0F172A]">No courses found</p>
+                                <p className="text-xs text-[#64748B] mt-1">
                                     No matches for "{searchQuery}". Try a different keyword.
                                 </p>
                             </div>

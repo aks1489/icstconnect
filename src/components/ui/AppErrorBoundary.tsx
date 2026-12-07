@@ -81,28 +81,28 @@ export class AppErrorBoundary extends Component<Props, State> {
         if (this.props.isContainer) {
             // Widget / Container Level Fallback
             return (
-                <div className="p-6 rounded-2xl border border-amber-200 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/30 backdrop-blur-md text-slate-800 dark:text-slate-200 animate-in fade-in duration-300">
+                <div className="p-6 rounded-2xl border border-amber-200 bg-amber-50/75 text-[#0F172A] animate-in fade-in duration-300">
                     <div className="flex items-start gap-4">
-                        <div className="p-2.5 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-400 shrink-0">
+                        <div className="p-2.5 rounded-xl bg-amber-100 text-amber-700 shrink-0">
                             <IconAlertTriangle size={24} />
                         </div>
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 mb-1">
-                                <h3 className="font-semibold text-base text-slate-900 dark:text-slate-100">
+                                <h3 className="font-semibold text-base text-[#0F172A]">
                                     {this.props.fallbackTitle || errorDef.title}
                                 </h3>
-                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-200/60 dark:bg-amber-900/80 text-amber-800 dark:text-amber-300 font-semibold">
+                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-amber-200/60 text-amber-800 font-semibold">
                                     {errorDef.code}
                                 </span>
                             </div>
-                            <p className="text-sm text-slate-600 dark:text-slate-300 mb-3">
+                            <p className="text-sm text-[#475569] mb-3">
                                 {this.props.fallbackMessage || errorDef.userMessage}
                             </p>
                             <div className="flex items-center gap-3">
                                 <button
                                     type="button"
                                     onClick={this.handleReset}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-medium shadow-sm transition-colors"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#2572AB] text-white text-xs font-medium shadow-xs transition-colors cursor-pointer"
                                 >
                                     <IconRefresh size={14} />
                                     <span>Try Again</span>
@@ -110,9 +110,9 @@ export class AppErrorBoundary extends Component<Props, State> {
                                 <button
                                     type="button"
                                     onClick={this.handleCopyDiagnostics}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-[#FFFFFF] hover:bg-slate-100 text-[#475569] text-xs font-medium transition-colors cursor-pointer"
                                 >
-                                    {this.state.copied ? <IconCheck size={14} className="text-emerald-500" /> : <IconCopy size={14} />}
+                                    {this.state.copied ? <IconCheck size={14} className="text-emerald-600" /> : <IconCopy size={14} />}
                                     <span>{this.state.copied ? 'Copied' : 'Copy Code'}</span>
                                 </button>
                             </div>
@@ -124,22 +124,22 @@ export class AppErrorBoundary extends Component<Props, State> {
 
         // Full Page / Route Level Fallback
         return (
-            <div className="min-h-[70vh] flex items-center justify-center p-6 bg-slate-50 dark:bg-slate-950">
-                <div className="max-w-xl w-full p-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-2xl text-center animate-in zoom-in-95 duration-300">
-                    <div className="w-16 h-16 rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 mx-auto flex items-center justify-center mb-6 shadow-inner">
+            <div className="min-h-[70vh] flex items-center justify-center p-6 bg-[#F8FAFC]">
+                <div className="max-w-xl w-full p-8 rounded-3xl border border-slate-200/90 bg-[#FFFFFF] shadow-[0_24px_54px_-16px_rgba(15,23,42,0.14)] text-center animate-in zoom-in-95 duration-300">
+                    <div className="w-16 h-16 rounded-2xl bg-red-50 border border-red-200/70 text-red-600 mx-auto flex items-center justify-center mb-6">
                         <IconAlertTriangle size={32} />
                     </div>
 
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 mb-3">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-[#475569] mb-3">
                         <span>Code: {errorDef.code}</span>
                         <span>•</span>
                         <span>ID: {correlationId}</span>
                     </div>
 
-                    <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+                    <h2 className="text-2xl font-semibold text-[#0F172A] mb-2">
                         {errorDef.title}
                     </h2>
-                    <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 max-w-md mx-auto">
+                    <p className="text-[#475569] text-sm mb-6 max-w-md mx-auto">
                         {errorDef.userMessage} {errorDef.suggestedAction}
                     </p>
 
@@ -147,7 +147,7 @@ export class AppErrorBoundary extends Component<Props, State> {
                         <button
                             type="button"
                             onClick={this.handleReset}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm shadow-md hover:shadow-blue-500/25 transition-all"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] text-white font-medium text-sm shadow-sm transition-colors cursor-pointer"
                         >
                             <IconRefresh size={18} />
                             <span>Reload Component</span>
@@ -155,17 +155,17 @@ export class AppErrorBoundary extends Component<Props, State> {
                         <button
                             type="button"
                             onClick={() => window.location.href = '/'}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium text-sm transition-all"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] hover:bg-slate-100 text-[#0F172A] font-medium text-sm transition-colors cursor-pointer"
                         >
                             <span>Return to Home</span>
                         </button>
                         <button
                             type="button"
                             onClick={this.handleCopyDiagnostics}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm transition-all"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] text-sm transition-colors cursor-pointer"
                             title="Copy error details to clipboard for technical support"
                         >
-                            {this.state.copied ? <IconCheck size={18} className="text-emerald-500" /> : <IconCopy size={18} />}
+                            {this.state.copied ? <IconCheck size={18} className="text-emerald-600" /> : <IconCopy size={18} />}
                             <span>{this.state.copied ? 'Copied Diagnostics' : 'Copy Diagnostics'}</span>
                         </button>
                     </div>
@@ -173,7 +173,7 @@ export class AppErrorBoundary extends Component<Props, State> {
                     <button
                         type="button"
                         onClick={() => this.setState(prev => ({ showDetails: !prev.showDetails }))}
-                        className="text-xs text-slate-500 dark:text-slate-400 hover:underline flex items-center justify-center gap-1 mx-auto"
+                        className="text-xs text-[#64748B] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer"
                     >
                         <span>{this.state.showDetails ? 'Hide technical details' : 'Show technical details'}</span>
                         {this.state.showDetails ? <IconChevronUp size={14} /> : <IconChevronDown size={14} />}

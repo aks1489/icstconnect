@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { IconArrowLeft as ArrowLeft, IconCheck as Check } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 
 interface Topic {
@@ -163,7 +164,14 @@ export default function StudentProgressTracker() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center">Loading progress...</div>
+    if (loading) {
+        return (
+            <div className="p-8 flex flex-col items-center justify-center gap-3 text-slate-500">
+                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" aria-label="Loading student progress" />
+                <span className="text-xs font-medium">Loading progress...</span>
+            </div>
+        )
+    }
 
     const totalTopics = modules.reduce((acc, m) => acc + m.topics.length, 0)
     const completedTopics = modules.reduce((acc, m) => acc + m.topics.filter(t => t.completed).length, 0)
@@ -172,23 +180,23 @@ export default function StudentProgressTracker() {
     return (
         <div className="max-w-4xl mx-auto pb-20">
             <div className="mb-6">
-                <Link to="/teacher/active-classes" className="text-slate-500 hover:text-slate-800 flex items-center gap-2 mb-2 transition-colors">
+                <Link to="/teacher/active-classes" className="text-slate-500 hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors text-sm font-medium">
                     <ArrowLeft size={16} />
                     Back to Active Classes
                 </Link>
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-xl bg-slate-100 flex items-center justify-center overflow-hidden">
+                        <div className="w-16 h-16 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]/80 flex items-center justify-center overflow-hidden">
                             {studentData?.avatar_url ? (
-                                <img src={studentData.avatar_url} className="w-full h-full object-cover" />
+                                <img src={studentData.avatar_url} alt={studentData?.full_name || 'Student'} className="w-full h-full object-cover" />
                             ) : (
-                                <span className="text-xl font-bold text-slate-500">{studentData?.full_name?.charAt(0)}</span>
+                                <span className="text-xl font-semibold text-[#2572AB]">{studentData?.full_name?.charAt(0)}</span>
                             )}
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-800">{studentData?.full_name}</h1>
-                            <p className="text-slate-500">
-                                Course: <span className="font-semibold text-indigo-600">{courseData?.course_name}</span>
+                            <h1 className="text-2xl font-semibold text-[#0F172A]">{studentData?.full_name}</h1>
+                            <p className="text-slate-500 text-sm">
+                                Course: <span className="font-semibold text-[#2572AB]">{courseData?.course_name}</span>
                             </p>
                         </div>
                     </div>
@@ -198,8 +206,8 @@ export default function StudentProgressTracker() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Sidebar Stats */}
                 <div className="lg:col-span-1 space-y-6">
-                    <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm sticky top-6">
-                        <h2 className="font-bold text-slate-800 mb-4">Course Progress</h2>
+                    <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs sticky top-6">
+                        <h2 className="font-semibold text-[#0F172A] mb-4">Course Progress</h2>
 
                         <div className="flex items-center justify-center relative w-40 h-40 mx-auto mb-4">
                             <svg className="w-full h-full" viewBox="0 0 36 36">
@@ -208,7 +216,7 @@ export default function StudentProgressTracker() {
                                     a 15.9155 15.9155 0 0 1 0 31.831
                                     a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"
-                                    stroke="#ecf0f1"
+                                    stroke="#E2E8F0"
                                     strokeWidth="3"
                                 />
                                 <path
@@ -216,24 +224,23 @@ export default function StudentProgressTracker() {
                                     a 15.9155 15.9155 0 0 1 0 31.831
                                     a 15.9155 15.9155 0 0 1 0 -31.831"
                                     fill="none"
-                                    stroke="#6366f1"
+                                    stroke="#2572AB"
                                     strokeWidth="3"
                                     strokeDasharray={`${progressPercentage}, 100`}
-                                    className="drop-shadow-md"
                                 />
                             </svg>
                             <div className="absolute inset-0 flex items-center justify-center flex-col">
-                                <span className="text-3xl font-bold text-slate-800">{progressPercentage}%</span>
+                                <span className="text-3xl font-semibold text-[#0F172A]">{progressPercentage}%</span>
                                 <span className="text-xs text-slate-500 uppercase font-semibold">Completed</span>
                             </div>
                         </div>
 
                         <div className="space-y-3">
-                            <div className="flex justify-between text-sm py-2 border-b border-slate-50">
+                            <div className="flex justify-between text-sm py-2 border-b border-slate-100">
                                 <span className="text-slate-500">Total Topics</span>
-                                <span className="font-semibold text-slate-800">{totalTopics}</span>
+                                <span className="font-semibold text-[#0F172A]">{totalTopics}</span>
                             </div>
-                            <div className="flex justify-between text-sm py-2 border-b border-slate-50">
+                            <div className="flex justify-between text-sm py-2 border-b border-slate-100">
                                 <span className="text-slate-500">Completed</span>
                                 <span className="font-semibold text-emerald-600">{completedTopics}</span>
                             </div>
@@ -248,15 +255,15 @@ export default function StudentProgressTracker() {
                 {/* Main Content Modules */}
                 <div className="lg:col-span-2 space-y-6">
                     {modules.map((module) => (
-                        <div key={module.id} className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                            <div className="bg-slate-50 p-4 border-b border-slate-200">
-                                <h3 className="font-bold text-slate-800">{module.title}</h3>
+                        <div key={module.id} className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+                            <div className="bg-[#F8FAFC] p-4 border-b border-slate-200/90">
+                                <h3 className="font-semibold text-[#0F172A]">{module.title}</h3>
                             </div>
                             <div className="divide-y divide-slate-100">
                                 {module.topics.map((topic) => (
-                                    <div key={topic.id} className="p-4 flex items-center gap-4 hover:bg-slate-50 transition-colors cursor-pointer" onClick={() => toggleTopicCompletion(topic.id, topic.completed || false)}>
+                                    <div key={topic.id} className="p-4 flex items-center gap-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer" onClick={() => toggleTopicCompletion(topic.id, topic.completed || false)}>
                                         <div className={`
-                                            w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all
+                                            w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors
                                             ${topic.completed
                                                 ? 'bg-emerald-500 border-emerald-500 text-white'
                                                 : 'border-slate-300 text-transparent hover:border-emerald-500'
@@ -265,7 +272,7 @@ export default function StudentProgressTracker() {
                                             <Check size={14} />
                                         </div>
                                         <div className="flex-1">
-                                            <p className={`font-medium transition-colors ${topic.completed ? 'text-slate-400 line-through' : 'text-slate-700'}`}>
+                                            <p className={`font-medium transition-colors ${topic.completed ? 'text-slate-400 line-through' : 'text-[#0F172A]'}`}>
                                                 {topic.title}
                                             </p>
                                         </div>

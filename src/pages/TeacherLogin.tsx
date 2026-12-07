@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { IconUser as UserSquare2, IconMail as Mail, IconLock as Lock, IconAlertCircle as AlertCircle } from '@tabler/icons-react'
 import { supabase } from '../lib/supabase'
@@ -15,18 +15,18 @@ export default function TeacherLogin() {
     const from = location.state?.from?.pathname || '/teacher/dashboard'
 
     // Check for error in URL params
-    try {
-        const params = new URLSearchParams(location.search)
-        const errorMsg = params.get('error')
-        if (errorMsg && !error) {
-            setError(errorMsg)
-            // Clean URL
-            window.history.replaceState(null, '', window.location.pathname)
+    useEffect(() => {
+        try {
+            const params = new URLSearchParams(location.search)
+            const errorMsg = params.get('error')
+            if (errorMsg) {
+                setError(errorMsg)
+                window.history.replaceState(null, '', window.location.pathname)
+            }
+        } catch {
+            // ignore
         }
-    } catch (e) {
-        // ignore
-    }
-
+    }, [location.search])
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -62,39 +62,49 @@ export default function TeacherLogin() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC] text-[#0F172A] py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
             <SEOHead
                 title="Faculty Login - ICST Connect Portal"
                 description="Secure login portal for ICST faculty and instructors."
                 canonical="/teacher/login"
                 noindex={true}
             />
-            {/* Background Accents */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl"></div>
-                <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-teal-500/20 rounded-full blur-3xl"></div>
-            </div>
 
-            <div className="max-w-md w-full space-y-8 bg-white/10 backdrop-blur-xl p-10 rounded-2xl shadow-2xl border border-white/10 relative z-10 animate-in fade-in zoom-in duration-300">
-                <div>
-                    <div className="mx-auto h-16 w-16 bg-white/10 rounded-full flex items-center justify-center mb-6 ring-4 ring-white/5">
-                        <UserSquare2 className="text-3xl text-white" size={32} />
+            {/* Subtle Drafting Grid Canvas */}
+            <div
+                className="absolute inset-0 pointer-events-none opacity-[0.45]"
+                style={{
+                    backgroundImage:
+                        'linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px)',
+                    backgroundSize: '48px 48px',
+                }}
+                aria-hidden="true"
+            />
+
+            <div className="max-w-md w-full space-y-7 bg-[#FFFFFF] p-8 sm:p-10 rounded-2xl shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] border border-slate-200/90 relative z-10">
+                <div className="text-center">
+                    <div className="mx-auto h-14 w-14 bg-[#EFF6FF] border border-[#BFDBFE]/80 rounded-2xl flex items-center justify-center mb-4 text-[#2572AB]">
+                        <UserSquare2 size={28} strokeWidth={1.8} />
                     </div>
-                    <h2 className="text-center text-3xl font-bold text-white tracking-tight">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/80 mb-3">
+                        Faculty Access
+                    </span>
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-[#0F172A] tracking-[-0.025em]">
                         Teacher Portal
-                    </h2>
-                    <p className="mt-2 text-center text-sm text-slate-300">
+                    </h1>
+                    <p className="mt-1.5 text-sm text-[#475569]">
                         Instructor Access
                     </p>
                 </div>
-                <form className="mt-8 space-y-6" onSubmit={handleLogin}>
+
+                <form className="space-y-5" onSubmit={handleLogin}>
                     <div className="space-y-4">
                         <div className="group">
-                            <label htmlFor="email-address" className="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2 ml-1">
+                            <label htmlFor="email-address" className="block text-xs font-medium text-[#475569] mb-1.5">
                                 Email address
                             </label>
                             <div className="relative">
-                                <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-white transition-colors">
+                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Mail size={18} />
                                 </span>
                                 <input
@@ -103,19 +113,20 @@ export default function TeacherLogin() {
                                     type="email"
                                     autoComplete="email"
                                     required
-                                    className="block w-full pl-10 pr-3 py-3 border border-white/10 rounded-lg bg-black/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all sm:text-sm backdrop-blur-sm"
+                                    className="block w-full pl-10 pr-3.5 py-3 border border-slate-200/90 rounded-xl bg-[#F8FAFC] text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] transition-[background-color,border-color,box-shadow] duration-200 sm:text-sm"
                                     placeholder="teacher@icst.com"
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                 />
                             </div>
                         </div>
+
                         <div className="group">
-                            <label htmlFor="password" className="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2 ml-1">
+                            <label htmlFor="password" className="block text-xs font-medium text-[#475569] mb-1.5">
                                 Password
                             </label>
                             <div className="relative">
-                                <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-white transition-colors">
+                                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Lock size={18} />
                                 </span>
                                 <input
@@ -124,7 +135,7 @@ export default function TeacherLogin() {
                                     type="password"
                                     autoComplete="current-password"
                                     required
-                                    className="block w-full pl-10 pr-3 py-3 border border-white/10 rounded-lg bg-black/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all sm:text-sm backdrop-blur-sm"
+                                    className="block w-full pl-10 pr-3.5 py-3 border border-slate-200/90 rounded-xl bg-[#F8FAFC] text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-[#FFFFFF] focus:ring-2 focus:ring-[#2572AB]/15 focus:border-[#2572AB] transition-[background-color,border-color,box-shadow] duration-200 sm:text-sm"
                                     placeholder="••••••••"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -134,9 +145,9 @@ export default function TeacherLogin() {
                     </div>
 
                     {error && (
-                        <div className="flex items-center gap-2 text-red-300 text-sm bg-red-500/10 p-3 rounded-lg border border-red-500/20">
-                            <AlertCircle size={16} />
-                            {error}
+                        <div className="flex items-start gap-2.5 text-red-700 text-sm bg-red-50 p-3.5 rounded-xl border border-red-200">
+                            <AlertCircle size={17} className="shrink-0 mt-0.5 text-red-600" />
+                            <span>{error}</span>
                         </div>
                     )}
 
@@ -144,10 +155,10 @@ export default function TeacherLogin() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-emerald-600 hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all duration-300 shadow-lg shadow-emerald-600/30 hover:shadow-emerald-500/50 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full flex items-center justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-xl text-white bg-[#0F172A] hover:bg-[#2572AB] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#2572AB] transition-[background-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[0_10px_24px_-10px_rgba(15,23,42,0.28)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                         >
                             {loading && (
-                                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <svg className="animate-spin -ml-1 mr-2.5 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
@@ -158,7 +169,7 @@ export default function TeacherLogin() {
                 </form>
             </div>
 
-            <div className="absolute bottom-6 text-center text-slate-500 text-xs">
+            <div className="mt-8 text-center text-slate-500 text-xs relative z-10">
                 &copy; {new Date().getFullYear()} ICST Chowberia. All rights reserved.
             </div>
         </div>

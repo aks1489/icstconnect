@@ -16,9 +16,9 @@ import {
     IconCalendarTime as CalendarTime,
     IconBuildingBank as SchoolIcon,
     IconCheck as Check,
-    IconClock as Clock,
-    IconSparkles as Sparkles
+    IconClock as Clock
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { scholarshipService } from '../../services/scholarshipService'
 import type {
     ScholarshipSettings,
@@ -639,31 +639,31 @@ export default function AdminScholarships() {
 
     if (loading) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[450px] gap-3">
-                <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
-                <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">Loading Scholarship Control Center...</p>
+            <div className="flex flex-col items-center justify-center min-h-[450px] gap-3 bg-[#FFFFFF] rounded-2xl border border-slate-200/90">
+                <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                <p className="text-sm font-medium text-[#475569]">Loading Scholarship Control Center...</p>
             </div>
         )
     }
 
     return (
-        <div className="space-y-8 font-inter">
+        <div className="space-y-8">
 
             {/* TOP HEADER & CONTROLS */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-indigo-50 dark:bg-indigo-950/50 rounded-2xl border border-indigo-200 dark:border-indigo-900/50 text-indigo-600 dark:text-indigo-400">
+                    <div className="p-3 bg-[#EFF6FF] rounded-2xl border border-[#BFDBFE]/90 text-[#2572AB]">
                         <GraduationCap size={28} />
                     </div>
                     <div>
-                        <div className="flex items-center gap-3">
-                            <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">ICST Scholarships & Publisher</h1>
-                            <span className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5 ${settings.masterEnabled ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60'}`}>
-                                <span className={`w-2 h-2 rounded-full ${settings.masterEnabled ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></span>
+                        <div className="flex items-center gap-3 flex-wrap">
+                            <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">ICST Scholarships & Publisher</h1>
+                            <span className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 border ${settings.masterEnabled ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`}>
+                                <span className={`w-2 h-2 rounded-full ${settings.masterEnabled ? 'bg-emerald-500' : 'bg-rose-500'}`}></span>
                                 {settings.masterEnabled ? 'System Active' : 'System Disabled'}
                             </span>
                         </div>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p className="text-sm text-[#475569] mt-0.5">
                             Step-by-step scholarship creation, school registration, scheduled publication dates, and position holders.
                         </p>
                     </div>
@@ -673,17 +673,17 @@ export default function AdminScholarships() {
                     <button
                         onClick={handleSyncToSupabase}
                         disabled={isSyncing}
-                        className={`px-4 py-2.5 font-semibold rounded-xl shadow-md transition-all flex items-center gap-2 transform hover:-translate-y-0.5 disabled:opacity-50 ${
+                        className={`px-4 py-2.5 font-semibold rounded-xl shadow-xs transition-[background-color,color,box-shadow] duration-150 flex items-center gap-2 disabled:opacity-50 cursor-pointer ${
                             pendingCount > 0
-                                ? 'bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 shadow-amber-500/20 animate-pulse'
-                                : 'bg-slate-800 hover:bg-slate-700 active:bg-slate-900 text-white border border-slate-700 dark:border-slate-700'
+                                ? 'bg-amber-500 hover:bg-amber-600 text-[#0F172A]'
+                                : 'bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[#0F172A] border border-slate-200/90'
                         }`}
                         title={pendingCount > 0 ? `${pendingCount} pending local changes waiting to sync to Supabase` : 'Sync all pending local operations to Supabase'}
                     >
                         <RefreshCw size={18} className={isSyncing ? 'animate-spin' : ''} />
                         <span>{isSyncing ? 'Syncing...' : 'Sync to Supabase'}</span>
                         {pendingCount > 0 && (
-                            <span className="px-2 py-0.5 text-xs font-bold bg-slate-950 text-amber-300 rounded-full">
+                            <span className="px-2 py-0.5 text-xs font-bold bg-[#0F172A] text-white rounded-full tabular-nums">
                                 {pendingCount} Pending
                             </span>
                         )}
@@ -692,7 +692,7 @@ export default function AdminScholarships() {
                     <button
                         onClick={handleSaveSettings}
                         disabled={saving}
-                        className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-medium rounded-xl shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2 transform hover:-translate-y-0.5 disabled:opacity-50"
+                        className="px-6 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold rounded-xl shadow-xs transition-colors duration-150 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
                     >
                         <Save size={18} />
                         <span>{saving ? 'Saving...' : 'Save Settings'}</span>
@@ -701,31 +701,31 @@ export default function AdminScholarships() {
             </div>
 
             {/* NAVIGATION TABS */}
-            <div className="flex border-b border-slate-200 dark:border-slate-800 gap-2 overflow-x-auto">
+            <div className="flex border-b border-slate-200 gap-2 overflow-x-auto">
                 <button
                     onClick={() => setActiveTab('flow')}
-                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${activeTab === 'flow' ? 'border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'flow' ? 'border-[#2572AB] text-[#2572AB] bg-[#FFFFFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}`}
                 >
-                    <Sparkles size={18} />
+                    <Layers size={18} />
                     <span>Publishing Flow & Schools</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('winners')}
-                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${activeTab === 'winners' ? 'border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'winners' ? 'border-[#2572AB] text-[#2572AB] bg-[#FFFFFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}`}
                 >
                     <Trophy size={18} />
                     <span>All Position Holders ({winners.length})</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('settings')}
-                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${activeTab === 'settings' ? 'border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'settings' ? 'border-[#2572AB] text-[#2572AB] bg-[#FFFFFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}`}
                 >
-                    <Layers size={18} />
+                    <Power size={18} />
                     <span>Control Panel & Banner</span>
                 </button>
                 <button
                     onClick={() => setActiveTab('examPhotos')}
-                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap ${activeTab === 'examPhotos' ? 'border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-white dark:bg-slate-900' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
+                    className={`px-5 py-3 font-semibold text-sm rounded-t-xl transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${activeTab === 'examPhotos' ? 'border-[#2572AB] text-[#2572AB] bg-[#FFFFFF]' : 'border-transparent text-[#64748B] hover:text-[#0F172A]'}`}
                 >
                     <ImageIcon size={18} />
                     <span>Exam Photos & Moments ({examImages.length})</span>
@@ -737,21 +737,21 @@ export default function AdminScholarships() {
                 <div className="space-y-8">
 
                     {/* STEP 1: SCHOLARSHIP CAMPAIGN SELECTOR / CREATOR */}
-                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                    <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">1</span>
-                                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">Select or Create Scholarship Campaign</h2>
+                                    <span className="w-6 h-6 rounded-full bg-[#2572AB] text-white font-semibold text-xs flex items-center justify-center tabular-nums">1</span>
+                                    <h2 className="text-lg font-semibold text-[#0F172A]">Select or Create Scholarship Campaign</h2>
                                 </div>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <p className="text-xs text-[#475569] mt-1">
                                     Choose the scholarship examination or year to attach participating schools and schedule winner releases.
                                 </p>
                             </div>
 
                             <button
                                 onClick={() => handleOpenCampaignModal()}
-                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow transition-all flex items-center gap-1.5 self-start md:self-auto"
+                                className="px-4 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 self-start md:self-auto cursor-pointer"
                             >
                                 <Plus size={16} />
                                 <span>Create New Scholarship</span>
@@ -759,15 +759,15 @@ export default function AdminScholarships() {
                         </div>
 
                         {campaigns.length === 0 ? (
-                            <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
+                            <div className="p-8 text-center bg-[#F8FAFC] rounded-2xl border border-dashed border-slate-300 space-y-3">
                                 <GraduationCap size={36} className="mx-auto text-slate-400" />
-                                <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Scholarship Campaigns Found</h3>
-                                <p className="text-xs text-slate-500 max-w-md mx-auto">
+                                <h3 className="text-base font-semibold text-[#0F172A]">No Scholarship Campaigns Found</h3>
+                                <p className="text-xs text-[#475569] max-w-md mx-auto">
                                     Click the button above to create your first scholarship examination (e.g. "ICST Merit Exam 2026").
                                 </p>
                                 <button
                                     onClick={() => handleOpenCampaignModal()}
-                                    className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow"
+                                    className="px-5 py-2.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-xs rounded-xl shadow-xs cursor-pointer"
                                 >
                                     + Create First Scholarship
                                 </button>
@@ -781,19 +781,19 @@ export default function AdminScholarships() {
                                         <div
                                             key={camp.id}
                                             onClick={() => setSelectedCampaignId(camp.id)}
-                                            className={`p-4 rounded-2xl border-2 transition-all cursor-pointer relative ${
+                                            className={`p-4 rounded-2xl border-2 transition-[border-color,background-color,box-shadow] duration-150 cursor-pointer relative ${
                                                 isSelected
-                                                    ? 'border-indigo-600 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md shadow-indigo-600/10'
-                                                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900'
+                                                    ? 'border-[#2572AB] bg-[#EFF6FF]/65 shadow-sm'
+                                                    : 'border-slate-200/90 hover:border-[#2572AB]/40 bg-[#FFFFFF]'
                                             }`}
                                         >
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="space-y-1">
-                                                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-[#475569]">
                                                         {camp.session}
                                                     </span>
-                                                    <h3 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">{camp.title}</h3>
-                                                    <p className="text-xs text-slate-500 dark:text-slate-400">Year {camp.year} • {countParticipating} Schools Linked</p>
+                                                    <h3 className="font-semibold text-sm text-[#0F172A] line-clamp-1">{camp.title}</h3>
+                                                    <p className="text-xs text-[#64748B] tabular-nums">Year {camp.year} • {countParticipating} Schools Linked</p>
                                                 </div>
 
                                                 <div className="flex items-center gap-1">
@@ -802,7 +802,7 @@ export default function AdminScholarships() {
                                                             e.stopPropagation()
                                                             handleOpenCampaignModal(camp)
                                                         }}
-                                                        className="p-1 text-slate-400 hover:text-indigo-600 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors"
+                                                        className="p-1 text-slate-400 hover:text-[#2572AB] rounded-lg hover:bg-[#FFFFFF] transition-colors cursor-pointer"
                                                         title="Edit Scholarship"
                                                     >
                                                         <Edit3 size={15} />
@@ -812,7 +812,7 @@ export default function AdminScholarships() {
                                                             e.stopPropagation()
                                                             handleDeleteCampaign(camp.id, camp.title)
                                                         }}
-                                                        className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors"
+                                                        className="p-1 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-[#FFFFFF] transition-colors cursor-pointer"
                                                         title="Delete Scholarship"
                                                     >
                                                         <Trash2 size={15} />
@@ -821,7 +821,7 @@ export default function AdminScholarships() {
                                             </div>
 
                                             {isSelected && (
-                                                <div className="mt-3 pt-2 border-t border-indigo-200 dark:border-indigo-800/60 flex items-center justify-between text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                                                <div className="mt-3 pt-2 border-t border-[#BFDBFE]/80 flex items-center justify-between text-xs font-semibold text-[#2572AB]">
                                                     <span>Active Campaign for Management</span>
                                                     <CheckCircle2 size={16} />
                                                 </div>
@@ -835,23 +835,23 @@ export default function AdminScholarships() {
 
                     {/* STEP 2: PARTICIPATING SCHOOLS & ANNOUNCEMENT SCHEDULER */}
                     {currentCampaign && (
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">2</span>
-                                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                                        <span className="w-6 h-6 rounded-full bg-[#2572AB] text-white font-semibold text-xs flex items-center justify-center tabular-nums">2</span>
+                                        <h2 className="text-lg font-semibold text-[#0F172A]">
                                             Schools & Scheduled Winner Publication
                                         </h2>
                                     </div>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    <p className="text-xs text-[#475569] mt-1">
                                         Click custom cards below to toggle participation for <strong>{currentCampaign.title}</strong>. Set winner publication date & time for each school.
                                     </p>
                                 </div>
 
                                 <button
                                     onClick={() => handleOpenSchoolModal()}
-                                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow transition-all flex items-center gap-1.5 self-start md:self-auto"
+                                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 self-start md:self-auto cursor-pointer"
                                 >
                                     <Plus size={16} />
                                     <span>Register New School</span>
@@ -859,15 +859,15 @@ export default function AdminScholarships() {
                             </div>
 
                             {schools.length === 0 ? (
-                                <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 space-y-3">
+                                <div className="p-8 text-center bg-[#F8FAFC] rounded-2xl border border-dashed border-slate-300 space-y-3">
                                     <SchoolIcon size={36} className="mx-auto text-slate-400" />
-                                    <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">School Directory is Empty</h3>
-                                    <p className="text-xs text-slate-500 max-w-md mx-auto">
+                                    <h3 className="text-base font-semibold text-[#0F172A]">School Directory is Empty</h3>
+                                    <p className="text-xs text-[#475569] max-w-md mx-auto">
                                         Register schools once to build your permanent directory. You can then select them across all scholarship years.
                                     </p>
                                     <button
                                         onClick={() => handleOpenSchoolModal()}
-                                        className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow"
+                                        className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-xl shadow-xs cursor-pointer"
                                     >
                                         + Register First School
                                     </button>
@@ -883,31 +883,30 @@ export default function AdminScholarships() {
                                         return (
                                             <div
                                                 key={school.id}
-                                                className={`p-4 rounded-2xl border-2 transition-all flex flex-col justify-between gap-3 relative ${
+                                                className={`p-4 rounded-2xl border-2 transition-[border-color,background-color,box-shadow,opacity] duration-150 flex flex-col justify-between gap-3 relative ${
                                                     isParticipating
-                                                        ? 'border-indigo-600 bg-indigo-50/40 dark:bg-indigo-950/30 shadow-md'
-                                                        : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 opacity-80 hover:opacity-100'
+                                                        ? 'border-[#2572AB] bg-[#EFF6FF]/45 shadow-xs'
+                                                        : 'border-slate-200/90 bg-[#F8FAFC] opacity-85 hover:opacity-100'
                                                 }`}
                                             >
-                                                {/* Header row with custom toggle button (NOT HTML checkbox) */}
+                                                {/* Header row with custom toggle button */}
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div
                                                         onClick={() => handleToggleSchoolParticipation(school)}
                                                         className="flex items-center gap-2.5 cursor-pointer select-none group"
                                                     >
-                                                        {/* CUSTOM STYLED CARD CHECKBOX */}
-                                                        <div className={`w-6 h-6 rounded-lg flex items-center justify-center transition-all ${
+                                                        <div className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
                                                             isParticipating
-                                                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 ring-2 ring-indigo-400/40'
-                                                                : 'bg-white dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 group-hover:border-indigo-400'
+                                                                ? 'bg-[#2572AB] text-white ring-2 ring-[#BFDBFE]'
+                                                                : 'bg-[#FFFFFF] border-2 border-slate-300 group-hover:border-[#2572AB]'
                                                         }`}>
                                                             {isParticipating && <Check size={16} strokeWidth={3} />}
                                                         </div>
                                                         <div>
-                                                            <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                                            <h3 className="font-semibold text-sm text-[#0F172A] group-hover:text-[#2572AB] transition-colors">
                                                                 {school.name}
                                                             </h3>
-                                                            <p className="text-xs text-slate-500 dark:text-slate-400">{school.district}</p>
+                                                            <p className="text-xs text-[#64748B]">{school.district}</p>
                                                         </div>
                                                     </div>
 
@@ -915,14 +914,14 @@ export default function AdminScholarships() {
                                                     <div className="flex items-center gap-1 shrink-0">
                                                         <button
                                                             onClick={() => handleOpenSchoolModal(school)}
-                                                            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition-colors"
+                                                            className="p-1.5 text-slate-400 hover:text-[#2572AB] hover:bg-[#FFFFFF] rounded-lg transition-colors cursor-pointer"
                                                             title="Edit School Details"
                                                         >
                                                             <Edit3 size={15} />
                                                         </button>
                                                         <button
                                                             onClick={() => handleDeleteSchool(school.id, school.name)}
-                                                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition-colors"
+                                                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-[#FFFFFF] rounded-lg transition-colors cursor-pointer"
                                                             title="Delete School from Directory"
                                                         >
                                                             <Trash2 size={15} />
@@ -932,38 +931,38 @@ export default function AdminScholarships() {
 
                                                 {/* Participation Status & Scheduling Area */}
                                                 {isParticipating ? (
-                                                    <div className="space-y-2 pt-2 border-t border-indigo-100 dark:border-indigo-900/50">
+                                                    <div className="space-y-2 pt-2 border-t border-[#BFDBFE]/70">
                                                         <div className="flex items-center justify-between text-xs">
-                                                            <span className="font-semibold text-slate-600 dark:text-slate-300">
+                                                            <span className="font-semibold text-[#475569] tabular-nums">
                                                                 {schoolWinnersCount} Winner(s) Ready
                                                             </span>
 
                                                             {/* Status Badge */}
                                                             {status.badgeType === 'announced' ? (
-                                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
-                                                                    ● LIVE / ANNOUNCED
+                                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                                    Live / Announced
                                                                 </span>
                                                             ) : status.badgeType === 'scheduled' ? (
-                                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-800">
-                                                                    🕒 SCHEDULED
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                                                                    <Clock size={10} /> Scheduled
                                                                 </span>
                                                             ) : (
-                                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
-                                                                    ⏳ WILL BE ANNOUNCED SOON
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-[#475569] border border-slate-200">
+                                                                    <Clock size={10} /> Pending Release
                                                                 </span>
                                                             )}
                                                         </div>
 
                                                         {/* Public Visitor Preview Text */}
-                                                        <div className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-indigo-100 dark:border-indigo-900/60 text-[11px] text-slate-600 dark:text-slate-300">
-                                                            <span className="font-bold text-indigo-600 dark:text-indigo-400 block mb-0.5">Visitor Notice:</span>
+                                                        <div className="p-2.5 rounded-xl bg-[#FFFFFF] border border-[#BFDBFE]/80 text-[11px] text-[#475569]">
+                                                            <span className="font-semibold text-[#2572AB] block mb-0.5">Visitor Notice:</span>
                                                             <p className="italic line-clamp-2">"{status.displayText}"</p>
                                                         </div>
 
                                                         <div className="flex items-center gap-2 pt-1">
                                                             <button
                                                                 onClick={() => handleOpenScheduleModal(school)}
-                                                                className="flex-1 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center justify-center gap-1.5"
+                                                                className="flex-1 px-3 py-1.5 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                                                             >
                                                                 <CalendarTime size={14} />
                                                                 <span>{part?.announcementDate ? 'Change Date & Time' : 'Set Release Date'}</span>
@@ -971,7 +970,7 @@ export default function AdminScholarships() {
 
                                                             <button
                                                                 onClick={() => handleOpenWinnerModal(undefined, school)}
-                                                                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-1"
+                                                                className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-xs rounded-xl transition-colors flex items-center gap-1 cursor-pointer"
                                                                 title="Add position holder for this school"
                                                             >
                                                                 <Plus size={14} />
@@ -980,7 +979,7 @@ export default function AdminScholarships() {
                                                         </div>
                                                     </div>
                                                 ) : (
-                                                    <div className="text-xs text-slate-400 italic pt-2 border-t border-slate-200 dark:border-slate-800">
+                                                    <div className="text-xs text-[#64748B] pt-2 border-t border-slate-200">
                                                         Not participating in this campaign. Click checkbox above to include.
                                                     </div>
                                                 )}
@@ -994,16 +993,16 @@ export default function AdminScholarships() {
 
                     {/* STEP 3: POSITION HOLDERS FOR PARTICIPATING SCHOOLS */}
                     {currentCampaign && (
-                        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-4">
+                            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">3</span>
-                                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                                        <span className="w-6 h-6 rounded-full bg-[#2572AB] text-white font-semibold text-xs flex items-center justify-center tabular-nums">3</span>
+                                        <h2 className="text-lg font-semibold text-[#0F172A]">
                                             Winners for {currentCampaign.title}
                                         </h2>
                                     </div>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                    <p className="text-xs text-[#475569] mt-1">
                                         Position holders will automatically become visible to visitors once their school's publication date & time is reached.
                                     </p>
                                 </div>
@@ -1021,7 +1020,7 @@ export default function AdminScholarships() {
 
                                     <button
                                         onClick={() => handleOpenWinnerModal()}
-                                        className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow flex items-center gap-1.5 transition-all"
+                                        className="px-4 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                                     >
                                         <Plus size={16} />
                                         <span>Add Position Holder</span>
@@ -1030,9 +1029,9 @@ export default function AdminScholarships() {
                             </div>
 
                             {/* Winners Table */}
-                            <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                            <div className="overflow-x-auto rounded-xl border border-slate-200/90">
                                 <table className="w-full text-left text-sm">
-                                    <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                    <thead className="bg-[#F8FAFC] text-[#475569] text-xs font-semibold border-b border-slate-200">
                                         <tr>
                                             <th className="px-6 py-4">Student</th>
                                             <th className="px-6 py-4">Rank</th>
@@ -1042,10 +1041,10 @@ export default function AdminScholarships() {
                                             <th className="px-6 py-4 text-right">Actions</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100">
                                         {filteredWinners.length === 0 ? (
                                             <tr>
-                                                <td colSpan={6} className="px-6 py-10 text-center text-slate-400 text-xs">
+                                                <td colSpan={6} className="px-6 py-10 text-center text-[#64748B] text-xs">
                                                     No winners added yet for this filter. Click "+ Add Position Holder" to create one.
                                                 </td>
                                             </tr>
@@ -1055,41 +1054,41 @@ export default function AdminScholarships() {
                                                 const pubStatus = scholarshipService.evaluatePublicationStatus(currentCampaign.title, winner.schoolName, part)
 
                                                 return (
-                                                    <tr key={winner.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
-                                                        <td className="px-6 py-4 font-medium text-slate-900 dark:text-white flex items-center gap-3">
+                                                    <tr key={winner.id} className="hover:bg-[#F8FAFC]">
+                                                        <td className="px-6 py-4 font-medium text-[#0F172A] flex items-center gap-3">
                                                             <img
                                                                 src={winner.photo}
                                                                 alt={winner.studentName}
-                                                                className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+                                                                className="w-10 h-10 rounded-full object-cover border border-slate-200"
                                                             />
                                                             <div>
-                                                                <span className="font-bold text-sm block">{winner.studentName}</span>
-                                                                <span className="text-[11px] text-slate-500">Order #{winner.displayOrder}</span>
+                                                                <span className="font-semibold text-sm block">{winner.studentName}</span>
+                                                                <span className="text-[11px] text-[#64748B] tabular-nums">Order #{winner.displayOrder}</span>
                                                             </div>
                                                         </td>
                                                         <td className="px-6 py-4">
-                                                            <span className="px-2.5 py-1 rounded-full text-xs font-black bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800/80">
+                                                            <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums">
                                                                 Rank #{winner.rank}
                                                             </span>
                                                         </td>
-                                                        <td className="px-6 py-4 text-slate-700 dark:text-slate-300 font-medium">
+                                                        <td className="px-6 py-4 text-[#475569] font-medium">
                                                             {winner.schoolName} ({winner.district})
                                                         </td>
-                                                        <td className="px-6 py-4 font-bold text-emerald-600 dark:text-emerald-400">
+                                                        <td className="px-6 py-4 font-semibold text-emerald-700 tabular-nums">
                                                             {winner.marks}
                                                         </td>
                                                         <td className="px-6 py-4">
                                                             {pubStatus.badgeType === 'announced' ? (
-                                                                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                                                                    <CheckCircle2 size={14} /> LIVE on website
+                                                                <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
+                                                                    <CheckCircle2 size={14} /> Live on website
                                                                 </span>
                                                             ) : pubStatus.badgeType === 'scheduled' ? (
-                                                                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1" title={pubStatus.displayText}>
+                                                                <span className="text-xs font-semibold text-amber-700 flex items-center gap-1" title={pubStatus.displayText}>
                                                                     <Clock size={14} /> Releases {pubStatus.dateText}
                                                                 </span>
                                                             ) : (
-                                                                <span className="text-xs font-semibold text-slate-400">
-                                                                    ⏳ Pending schedule
+                                                                <span className="text-xs font-medium text-[#64748B] inline-flex items-center gap-1">
+                                                                    <Clock size={13} /> Pending schedule
                                                                 </span>
                                                             )}
                                                         </td>
@@ -1097,13 +1096,13 @@ export default function AdminScholarships() {
                                                             <div className="flex items-center justify-end gap-2">
                                                                 <button
                                                                     onClick={() => handleOpenWinnerModal(winner)}
-                                                                    className="p-1.5 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg transition-colors"
+                                                                    className="p-1.5 text-[#475569] hover:text-[#2572AB] hover:bg-[#EFF6FF] rounded-lg transition-colors cursor-pointer"
                                                                 >
                                                                     <Edit3 size={16} />
                                                                 </button>
                                                                 <button
                                                                     onClick={() => handleDeleteWinner(winner.id, winner.studentName)}
-                                                                    className="p-1.5 text-slate-600 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-lg transition-colors"
+                                                                    className="p-1.5 text-[#475569] hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                                                                 >
                                                                     <Trash2 size={16} />
                                                                 </button>
@@ -1124,29 +1123,29 @@ export default function AdminScholarships() {
             {/* TAB 2: ALL POSITION HOLDERS LIST */}
             {activeTab === 'winners' && (
                 <div className="space-y-6">
-                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                            <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200 dark:border-amber-800/60 text-amber-600 dark:text-amber-400">
+                            <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-600">
                                 <Trophy size={24} />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Master Position Holders Directory</h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">View and manage all registered student awardees across all campaigns.</p>
+                                <h3 className="text-lg font-semibold text-[#0F172A]">Master Position Holders Directory</h3>
+                                <p className="text-xs text-[#475569]">View and manage all registered student awardees across all campaigns.</p>
                             </div>
                         </div>
 
                         <button
                             onClick={() => handleOpenWinnerModal()}
-                            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl shadow-md flex items-center gap-2 transition-all"
+                            className="px-5 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-sm rounded-xl shadow-xs flex items-center gap-2 transition-colors cursor-pointer"
                         >
                             <Plus size={18} />
                             <span>Add Position Holder</span>
                         </button>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
                         <table className="w-full text-left text-sm">
-                            <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 uppercase text-[11px] font-bold tracking-wider border-b border-slate-200 dark:border-slate-800">
+                            <thead className="bg-[#F8FAFC] text-[#475569] text-xs font-semibold border-b border-slate-200">
                                 <tr>
                                     <th className="px-6 py-4">Student</th>
                                     <th className="px-6 py-4">Year</th>
@@ -1156,34 +1155,34 @@ export default function AdminScholarships() {
                                     <th className="px-6 py-4 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tbody className="divide-y divide-slate-100">
                                 {winners.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="px-6 py-12 text-center text-slate-400 text-sm">
+                                        <td colSpan={6} className="px-6 py-12 text-center text-[#64748B] text-sm">
                                             No winners found. Use the Publishing Flow tab or button above to add position holders.
                                         </td>
                                     </tr>
                                 ) : (
                                     winners.map(w => (
-                                        <tr key={w.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/50">
-                                            <td className="px-6 py-4 font-medium text-slate-900 dark:text-white flex items-center gap-3">
-                                                <img src={w.photo} alt={w.studentName} className="w-10 h-10 rounded-full object-cover border" />
-                                                <span className="font-bold">{w.studentName}</span>
+                                        <tr key={w.id} className="hover:bg-[#F8FAFC]">
+                                            <td className="px-6 py-4 font-medium text-[#0F172A] flex items-center gap-3">
+                                                <img src={w.photo} alt={w.studentName} className="w-10 h-10 rounded-full object-cover border border-slate-200" />
+                                                <span className="font-semibold">{w.studentName}</span>
                                             </td>
-                                            <td className="px-6 py-4 text-slate-600 dark:text-slate-400 font-semibold">{w.year}</td>
+                                            <td className="px-6 py-4 text-[#475569] font-medium tabular-nums">{w.year}</td>
                                             <td className="px-6 py-4">
-                                                <span className="px-2.5 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-300">
+                                                <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums">
                                                     Rank #{w.rank}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-slate-700 dark:text-slate-300">{w.schoolName} ({w.district})</td>
-                                            <td className="px-6 py-4 font-bold text-emerald-600">{w.marks}</td>
+                                            <td className="px-6 py-4 text-[#475569]">{w.schoolName} ({w.district})</td>
+                                            <td className="px-6 py-4 font-semibold text-emerald-700 tabular-nums">{w.marks}</td>
                                             <td className="px-6 py-4 text-right">
                                                 <div className="flex items-center justify-end gap-2">
-                                                    <button onClick={() => handleOpenWinnerModal(w)} className="p-1.5 hover:text-indigo-600">
+                                                    <button onClick={() => handleOpenWinnerModal(w)} className="p-1.5 text-[#475569] hover:text-[#2572AB] cursor-pointer">
                                                         <Edit3 size={16} />
                                                     </button>
-                                                    <button onClick={() => handleDeleteWinner(w.id, w.studentName)} className="p-1.5 hover:text-rose-600">
+                                                    <button onClick={() => handleDeleteWinner(w.id, w.studentName)} className="p-1.5 text-[#475569] hover:text-rose-600 cursor-pointer">
                                                         <Trash2 size={16} />
                                                     </button>
                                                 </div>
@@ -1201,43 +1200,43 @@ export default function AdminScholarships() {
             {activeTab === 'settings' && (
                 <div className="space-y-8">
                     {/* MASTER SWITCH CARD */}
-                    <div className={`p-6 rounded-2xl border transition-all duration-300 ${settings.masterEnabled ? 'bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border-slate-800 shadow-xl' : 'bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-slate-700 dark:text-slate-300'}`}>
+                    <div className={`p-6 rounded-2xl border transition-[background-color,border-color,box-shadow] duration-200 ${settings.masterEnabled ? 'bg-[#FFFFFF] border-[#BFDBFE] shadow-[0_14px_34px_-16px_rgba(37,114,171,0.18)]' : 'bg-[#F8FAFC] border-slate-200/90'}`}>
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                             <div className="flex items-start gap-4">
-                                <div className={`p-3.5 rounded-2xl ${settings.masterEnabled ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/40' : 'bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>
+                                <div className={`p-3.5 rounded-2xl border ${settings.masterEnabled ? 'bg-[#EFF6FF] border-[#BFDBFE] text-[#2572AB]' : 'bg-slate-200/70 border-slate-200 text-slate-500'}`}>
                                     <Power size={28} />
                                 </div>
                                 <div>
-                                    <div className="flex items-center gap-2">
-                                        <h2 className="text-xl font-bold">Scholarship System Master Switch</h2>
-                                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${settings.masterEnabled ? 'bg-indigo-500/30 text-indigo-200 border border-indigo-400/30' : 'bg-slate-300 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                        <h2 className="text-xl font-semibold text-[#0F172A]">Scholarship System Master Switch</h2>
+                                        <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium border ${settings.masterEnabled ? 'bg-[#EFF6FF] text-[#2572AB] border-[#BFDBFE]/90' : 'bg-slate-200 text-[#475569] border-slate-300'}`}>
                                             Global Control
                                         </span>
                                     </div>
-                                    <p className={`text-sm mt-1 max-w-2xl ${settings.masterEnabled ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'}`}>
+                                    <p className="text-sm mt-1 max-w-2xl text-[#475569]">
                                         Master switch controls all public scholarship features. Turning this OFF hides all banners, results, navigation items, and winner showcases site-wide immediately.
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 bg-slate-800/40 dark:bg-slate-950/60 p-3 rounded-2xl border border-white/10 dark:border-slate-800 shrink-0">
-                                <span className="text-sm font-semibold tracking-wide">
-                                    {settings.masterEnabled ? 'Scholarship System [ ON ]' : 'Scholarship System [ OFF ]'}
+                            <div className="flex items-center gap-4 bg-[#F8FAFC] p-3 rounded-2xl border border-slate-200/90 shrink-0">
+                                <span className="text-sm font-semibold text-[#0F172A]">
+                                    {settings.masterEnabled ? 'Scholarship System: ON' : 'Scholarship System: OFF'}
                                 </span>
                                 <button
                                     type="button"
                                     onClick={() => setSettings(prev => ({ ...prev, masterEnabled: !prev.masterEnabled }))}
-                                    className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${settings.masterEnabled ? 'bg-emerald-500' : 'bg-slate-400 dark:bg-slate-700'}`}
+                                    className={`relative inline-flex h-8 w-16 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[#2572AB] focus:ring-offset-2 cursor-pointer ${settings.masterEnabled ? 'bg-emerald-600' : 'bg-slate-300'}`}
                                 >
-                                    <span className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${settings.masterEnabled ? 'translate-x-9' : 'translate-x-1'}`} />
+                                    <span className={`inline-block h-6 w-6 transform rounded-full bg-[#FFFFFF] shadow-xs transition-transform ${settings.masterEnabled ? 'translate-x-9' : 'translate-x-1'}`} />
                                 </button>
                             </div>
                         </div>
                     </div>
 
                     {/* HOMEPAGE BANNER CONTROLS */}
-                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">Homepage Hero Banner & Redirect</h3>
+                    <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs space-y-6">
+                        <h3 className="text-lg font-semibold text-[#0F172A]">Homepage Hero Banner & Redirect</h3>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-4">
@@ -1255,22 +1254,22 @@ export default function AdminScholarships() {
                             </div>
 
                             <div className="space-y-4">
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Banner Click Destination</label>
+                                <label className="block text-xs font-semibold text-[#0F172A]">Banner Click Destination</label>
                                 <input
                                     type="text"
                                     value={settings.bannerRedirectUrl}
                                     onChange={(e) => setSettings(prev => ({ ...prev, bannerRedirectUrl: e.target.value }))}
                                     placeholder="https://icst-isms.netlify.app/"
-                                    className="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-xs bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                                 <div className="pt-2">
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Result Button Target URL</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Result Button Target URL</label>
                                     <input
                                         type="text"
                                         value={settings.resultUrl}
                                         onChange={(e) => setSettings(prev => ({ ...prev, resultUrl: e.target.value }))}
                                         placeholder="https://icst-isms.netlify.app/"
-                                        className="w-full px-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-xs bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                             </div>
@@ -1282,20 +1281,20 @@ export default function AdminScholarships() {
             {/* TAB 4: EXAM PHOTOS GALLERY */}
             {activeTab === 'examPhotos' && (
                 <div className="space-y-6">
-                    <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                            <div className="p-3 bg-indigo-50 dark:bg-indigo-950/50 rounded-xl border border-indigo-200 dark:border-indigo-900/50 text-indigo-600 dark:text-indigo-400">
+                            <div className="p-3 bg-[#EFF6FF] rounded-xl border border-[#BFDBFE]/90 text-[#2572AB]">
                                 <ImageIcon size={24} />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Scholarship Examination Gallery</h3>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">Upload and manage examination hall photos, sessions, and school event moments.</p>
+                                <h3 className="text-lg font-semibold text-[#0F172A]">Scholarship Examination Gallery</h3>
+                                <p className="text-xs text-[#475569]">Upload and manage examination hall photos, sessions, and school event moments.</p>
                             </div>
                         </div>
 
                         <button
                             onClick={() => handleOpenExamModal()}
-                            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl shadow-md flex items-center gap-2 transition-all"
+                            className="px-5 py-2.5 bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-sm rounded-xl shadow-xs flex items-center gap-2 transition-colors cursor-pointer"
                         >
                             <Plus size={18} />
                             <span>Add Exam Photo</span>
@@ -1304,18 +1303,18 @@ export default function AdminScholarships() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {examImages.map(item => (
-                            <div key={item.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-                                <div className="aspect-video relative overflow-hidden bg-slate-100 dark:bg-slate-800">
+                            <div key={item.id} className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs">
+                                <div className="aspect-video relative overflow-hidden bg-[#F8FAFC]">
                                     <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                                 </div>
                                 <div className="p-4 space-y-2">
-                                    <h4 className="font-bold text-sm text-slate-900 dark:text-white line-clamp-1">{item.title}</h4>
-                                    <p className="text-xs text-slate-500">{item.schoolName} • Year {item.year}</p>
-                                    <div className="flex items-center justify-end gap-2 pt-2 border-t">
-                                        <button onClick={() => handleOpenExamModal(item)} className="p-1.5 hover:text-indigo-600">
+                                    <h4 className="font-semibold text-sm text-[#0F172A] line-clamp-1">{item.title}</h4>
+                                    <p className="text-xs text-[#64748B] tabular-nums">{item.schoolName} • Year {item.year}</p>
+                                    <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                                        <button onClick={() => handleOpenExamModal(item)} className="p-1.5 text-[#475569] hover:text-[#2572AB] cursor-pointer">
                                             <Edit3 size={15} />
                                         </button>
-                                        <button onClick={() => handleDeleteExamImage(item.id)} className="p-1.5 hover:text-rose-600">
+                                        <button onClick={() => handleDeleteExamImage(item.id)} className="p-1.5 text-[#475569] hover:text-rose-600 cursor-pointer">
                                             <Trash2 size={15} />
                                         </button>
                                     </div>
@@ -1328,69 +1327,69 @@ export default function AdminScholarships() {
 
             {/* MODAL: CREATE / EDIT SCHOLARSHIP CAMPAIGN */}
             {isCampaignModalOpen && (
-                <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <GraduationCap className="text-indigo-600 dark:text-indigo-400" size={20} />
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1100] flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-lg w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className="flex items-center justify-between p-6 border-b border-slate-200/80 bg-[#F8FAFC]">
+                            <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
+                                <GraduationCap className="text-[#2572AB]" size={20} />
                                 {editingCampaign ? 'Edit Scholarship Campaign' : 'Create Scholarship Campaign'}
                             </h3>
-                            <button onClick={() => setIsCampaignModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsCampaignModalOpen(false)} className="p-1 text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                 <X size={20} />
                             </button>
                         </div>
 
                         <form onSubmit={handleSaveCampaign} className="p-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Scholarship Title *</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Scholarship Title *</label>
                                 <input
                                     type="text"
                                     required
                                     value={campaignForm.title}
                                     onChange={(e) => setCampaignForm(prev => ({ ...prev, title: e.target.value }))}
                                     placeholder="e.g. ICST Merit Scholarship Examination 2026"
-                                    className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Year *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Year *</label>
                                     <input
                                         type="number"
                                         required
                                         value={campaignForm.year}
                                         onChange={(e) => setCampaignForm(prev => ({ ...prev, year: Number(e.target.value) }))}
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Academic Session *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Academic Session *</label>
                                     <input
                                         type="text"
                                         required
                                         value={campaignForm.session}
                                         onChange={(e) => setCampaignForm(prev => ({ ...prev, session: e.target.value }))}
                                         placeholder="2026-2027 Session"
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Description</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Description</label>
                                 <textarea
                                     rows={3}
                                     value={campaignForm.description}
                                     onChange={(e) => setCampaignForm(prev => ({ ...prev, description: e.target.value }))}
                                     placeholder="Annual talent hunt examination across participating secondary schools..."
-                                    className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t">
-                                <button type="button" onClick={() => setIsCampaignModalOpen(false)} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-                                <button type="submit" className="px-6 py-2 bg-indigo-600 text-white font-bold text-sm rounded-xl shadow">Save Campaign</button>
+                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onClick={() => setIsCampaignModalOpen(false)} className="px-4 py-2 text-sm text-[#475569] hover:text-[#0F172A] cursor-pointer">Cancel</button>
+                                <button type="submit" className="px-6 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-sm rounded-xl shadow-xs cursor-pointer">Save Campaign</button>
                             </div>
                         </form>
                     </div>
@@ -1399,58 +1398,58 @@ export default function AdminScholarships() {
 
             {/* MODAL: REGISTER / MODIFY SCHOOL DIRECTORY ENTRY */}
             {isSchoolModalOpen && (
-                <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <SchoolIcon className="text-emerald-600 dark:text-emerald-400" size={20} />
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1100] flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-lg w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className="flex items-center justify-between p-6 border-b border-slate-200/80 bg-[#F8FAFC]">
+                            <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
+                                <SchoolIcon className="text-emerald-600" size={20} />
                                 {editingSchool ? 'Edit School Details' : 'Register School to Directory'}
                             </h3>
-                            <button onClick={() => setIsSchoolModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsSchoolModalOpen(false)} className="p-1 text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                 <X size={20} />
                             </button>
                         </div>
 
                         <form onSubmit={handleSaveSchool} className="p-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">School Name *</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">School Name *</label>
                                 <input
                                     type="text"
                                     required
                                     value={schoolForm.name}
                                     onChange={(e) => setSchoolForm(prev => ({ ...prev, name: e.target.value }))}
                                     placeholder="e.g. Chowberia High School"
-                                    className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">District *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">District *</label>
                                     <input
                                         type="text"
                                         required
                                         value={schoolForm.district}
                                         onChange={(e) => setSchoolForm(prev => ({ ...prev, district: e.target.value }))}
                                         placeholder="e.g. Nadia"
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Address / Landmark</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Address / Landmark</label>
                                     <input
                                         type="text"
                                         value={schoolForm.address}
                                         onChange={(e) => setSchoolForm(prev => ({ ...prev, address: e.target.value }))}
                                         placeholder="e.g. Chowberia, Ranaghat"
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t">
-                                <button type="button" onClick={() => setIsSchoolModalOpen(false)} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-                                <button type="submit" className="px-6 py-2 bg-emerald-600 text-white font-bold text-sm rounded-xl shadow">Save School</button>
+                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onClick={() => setIsSchoolModalOpen(false)} className="px-4 py-2 text-sm text-[#475569] hover:text-[#0F172A] cursor-pointer">Cancel</button>
+                                <button type="submit" className="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-xs cursor-pointer">Save School</button>
                             </div>
                         </form>
                     </div>
@@ -1459,40 +1458,40 @@ export default function AdminScholarships() {
 
             {/* MODAL: SET WINNER PUBLICATION DATE & TIME FOR A SCHOOL */}
             {isScheduleModalOpen && schedulingParticipation && currentCampaign && (
-                <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1100] flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-lg w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className="flex items-center justify-between p-6 border-b border-slate-200/80 bg-[#F8FAFC]">
                             <div>
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                    <CalendarTime className="text-indigo-600 dark:text-indigo-400" size={20} />
+                                <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
+                                    <CalendarTime className="text-[#2572AB]" size={20} />
                                     Winner Publication Schedule
                                 </h3>
-                                <p className="text-xs text-slate-500 mt-0.5">{schedulingParticipation.school.name} • {currentCampaign.title}</p>
+                                <p className="text-xs text-[#475569] mt-0.5">{schedulingParticipation.school.name} • {currentCampaign.title}</p>
                             </div>
-                            <button onClick={() => setIsScheduleModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsScheduleModalOpen(false)} className="p-1 text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                 <X size={20} />
                             </button>
                         </div>
 
                         <form onSubmit={handleSaveSchedule} className="p-6 space-y-5">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1.5">
                                     Release Date & Exact Time (Local Time)
                                 </label>
                                 <input
                                     type="datetime-local"
                                     value={schedulingParticipation.announcementDate}
                                     onChange={(e) => setSchedulingParticipation(prev => prev ? ({ ...prev, announcementDate: e.target.value }) : null)}
-                                    className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
-                                <span className="text-[11px] text-slate-500 mt-1 block">
+                                <span className="text-[11px] text-[#64748B] mt-1 block">
                                     Winners from this school will automatically go live when this exact time arrives.
                                 </span>
                             </div>
 
                             {/* Quick Presets */}
                             <div className="space-y-1.5">
-                                <span className="text-xs font-semibold text-slate-500">Quick Presets:</span>
+                                <span className="text-xs font-semibold text-[#475569]">Quick Presets:</span>
                                 <div className="flex flex-wrap gap-2">
                                     <button
                                         type="button"
@@ -1502,7 +1501,7 @@ export default function AdminScholarships() {
                                             d.setHours(10, 0, 0, 0)
                                             setSchedulingParticipation(prev => prev ? ({ ...prev, announcementDate: d.toISOString().slice(0, 16) }) : null)
                                         }}
-                                        className="px-2.5 py-1 text-xs bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                                        className="px-2.5 py-1 text-xs bg-slate-100 text-[#475569] rounded-lg hover:bg-[#EFF6FF] hover:text-[#2572AB] transition-colors cursor-pointer"
                                     >
                                         +2 Days (10:00 AM)
                                     </button>
@@ -1514,14 +1513,14 @@ export default function AdminScholarships() {
                                             d.setHours(12, 0, 0, 0)
                                             setSchedulingParticipation(prev => prev ? ({ ...prev, announcementDate: d.toISOString().slice(0, 16) }) : null)
                                         }}
-                                        className="px-2.5 py-1 text-xs bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+                                        className="px-2.5 py-1 text-xs bg-slate-100 text-[#475569] rounded-lg hover:bg-[#EFF6FF] hover:text-[#2572AB] transition-colors cursor-pointer"
                                     >
                                         +1 Week (12:00 PM)
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setSchedulingParticipation(prev => prev ? ({ ...prev, announcementDate: '' }) : null)}
-                                        className="px-2.5 py-1 text-xs bg-rose-50 dark:bg-rose-950/40 text-rose-600 rounded-lg transition-colors"
+                                        className="px-2.5 py-1 text-xs bg-rose-50 text-rose-600 rounded-lg transition-colors cursor-pointer"
                                     >
                                         Clear (Announce Soon)
                                     </button>
@@ -1529,22 +1528,22 @@ export default function AdminScholarships() {
                             </div>
 
                             {/* Manual Force Live Checkbox */}
-                            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border flex items-center justify-between">
+                            <div className="p-3 bg-[#F8FAFC] rounded-xl border border-slate-200 flex items-center justify-between">
                                 <div>
-                                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Manual Override: Publish Immediately</span>
-                                    <span className="text-[11px] text-slate-500">Bypasses schedule and reveals winners right now</span>
+                                    <span className="text-xs font-semibold text-[#0F172A] block">Manual Override: Publish Immediately</span>
+                                    <span className="text-[11px] text-[#64748B]">Bypasses schedule and reveals winners right now</span>
                                 </div>
                                 <input
                                     type="checkbox"
                                     checked={schedulingParticipation.isOverride}
                                     onChange={(e) => setSchedulingParticipation(prev => prev ? ({ ...prev, isOverride: e.target.checked }) : null)}
-                                    className="w-4 h-4 rounded text-indigo-600"
+                                    className="w-4 h-4 rounded accent-[#2572AB]"
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t">
-                                <button type="button" onClick={() => setIsScheduleModalOpen(false)} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-                                <button type="submit" className="px-6 py-2 bg-indigo-600 text-white font-bold text-sm rounded-xl shadow">Save Schedule</button>
+                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onClick={() => setIsScheduleModalOpen(false)} className="px-4 py-2 text-sm text-[#475569] hover:text-[#0F172A] cursor-pointer">Cancel</button>
+                                <button type="submit" className="px-6 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-sm rounded-xl shadow-xs cursor-pointer">Save Schedule</button>
                             </div>
                         </form>
                     </div>
@@ -1553,14 +1552,14 @@ export default function AdminScholarships() {
 
             {/* MODAL: ADD / EDIT POSITION HOLDER */}
             {isWinnerModalOpen && (
-                <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1100] flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-xl w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className="flex items-center justify-between p-6 border-b border-slate-200/80 bg-[#F8FAFC]">
+                            <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
                                 <Trophy className="text-amber-500" size={20} />
                                 {editingWinner ? 'Edit Position Holder' : 'Add Position Holder & Winner'}
                             </h3>
-                            <button onClick={() => setIsWinnerModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsWinnerModalOpen(false)} className="p-1 text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                 <X size={20} />
                             </button>
                         </div>
@@ -1568,7 +1567,7 @@ export default function AdminScholarships() {
                         <form onSubmit={handleSaveWinner} className="p-6 space-y-4">
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Participating School *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Participating School *</label>
                                     <select
                                         value={winnerForm.schoolId}
                                         onChange={(e) => {
@@ -1580,7 +1579,7 @@ export default function AdminScholarships() {
                                                 district: sch ? sch.district : prev.district
                                             }))
                                         }}
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     >
                                         <option value="">Select School</option>
                                         {schools.map(s => (
@@ -1590,40 +1589,40 @@ export default function AdminScholarships() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Rank / Position *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Rank / Position *</label>
                                     <input
                                         type="number"
                                         required
                                         min={1}
                                         value={winnerForm.rank}
                                         onChange={(e) => setWinnerForm(prev => ({ ...prev, rank: Number(e.target.value), displayOrder: Number(e.target.value) }))}
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Student Name *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Student Name *</label>
                                     <input
                                         type="text"
                                         required
                                         value={winnerForm.studentName}
                                         onChange={(e) => setWinnerForm(prev => ({ ...prev, studentName: e.target.value }))}
                                         placeholder="e.g. Subhadip Roy"
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Score / Percentage *</label>
+                                    <label className="block text-xs font-semibold text-[#0F172A] mb-1">Score / Percentage *</label>
                                     <input
                                         type="text"
                                         required
                                         value={winnerForm.marks}
                                         onChange={(e) => setWinnerForm(prev => ({ ...prev, marks: e.target.value }))}
                                         placeholder="e.g. 98.8%"
-                                        className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                        className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                     />
                                 </div>
                             </div>
@@ -1642,19 +1641,19 @@ export default function AdminScholarships() {
                             />
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Award Citation / Achievement Note</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Award Citation / Achievement Note</label>
                                 <textarea
                                     rows={2}
                                     value={winnerForm.description}
                                     onChange={(e) => setWinnerForm(prev => ({ ...prev, description: e.target.value }))}
                                     placeholder="Secured 1st rank with exemplary performance in Mathematics..."
-                                    className="w-full px-4 py-2 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
-                            <div className="flex justify-end gap-3 pt-4 border-t">
-                                <button type="button" onClick={() => setIsWinnerModalOpen(false)} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-                                <button type="submit" className="px-6 py-2 bg-indigo-600 text-white font-bold text-sm rounded-xl shadow">Save Winner</button>
+                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onClick={() => setIsWinnerModalOpen(false)} className="px-4 py-2 text-sm text-[#475569] hover:text-[#0F172A] cursor-pointer">Cancel</button>
+                                <button type="submit" className="px-6 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-sm rounded-xl shadow-xs cursor-pointer">Save Winner</button>
                             </div>
                         </form>
                     </div>
@@ -1663,28 +1662,28 @@ export default function AdminScholarships() {
 
             {/* MODAL: EXAM PHOTO */}
             {isExamModalOpen && (
-                <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-[1100] flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                                <ImageIcon className="text-indigo-600" size={20} />
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1100] flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-lg w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className="flex items-center justify-between p-6 border-b border-slate-200/80 bg-[#F8FAFC]">
+                            <h3 className="text-lg font-semibold text-[#0F172A] flex items-center gap-2">
+                                <ImageIcon className="text-[#2572AB]" size={20} />
                                 {editingExamImage ? 'Edit Exam Photo' : 'Add Examination Photo'}
                             </h3>
-                            <button onClick={() => setIsExamModalOpen(false)} className="p-1 text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setIsExamModalOpen(false)} className="p-1 text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                 <X size={20} />
                             </button>
                         </div>
 
                         <form onSubmit={handleSaveExamPhoto} className="p-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Event / Hall Title *</label>
+                                <label className="block text-xs font-semibold text-[#0F172A] mb-1">Event / Hall Title *</label>
                                 <input
                                     type="text"
                                     required
                                     value={examForm.title}
                                     onChange={(e) => setExamForm(prev => ({ ...prev, title: e.target.value }))}
                                     placeholder="ICST Talent Search Examination Hall"
-                                    className="w-full px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-800 border rounded-xl"
+                                    className="w-full px-4 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl text-[#0F172A] focus:outline-none focus:border-[#2572AB]"
                                 />
                             </div>
 
@@ -1701,9 +1700,9 @@ export default function AdminScholarships() {
                                 placeholder="https://images.unsplash.com/... or click to upload"
                             />
 
-                            <div className="flex justify-end gap-3 pt-4 border-t">
-                                <button type="button" onClick={() => setIsExamModalOpen(false)} className="px-4 py-2 text-sm text-slate-500">Cancel</button>
-                                <button type="submit" className="px-6 py-2 bg-indigo-600 text-white font-bold text-sm rounded-xl shadow">Save Photo</button>
+                            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                                <button type="button" onClick={() => setIsExamModalOpen(false)} className="px-4 py-2 text-sm text-[#475569] hover:text-[#0F172A] cursor-pointer">Cancel</button>
+                                <button type="submit" className="px-6 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-sm rounded-xl shadow-xs cursor-pointer">Save Photo</button>
                             </div>
                         </form>
                     </div>
@@ -1712,42 +1711,42 @@ export default function AdminScholarships() {
 
             {/* SYNC TO SUPABASE ACKNOWLEDGMENT MODAL */}
             {syncModalResult && (
-                <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[1200] flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
-                    <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-8">
-                        <div className={`p-6 border-b ${syncModalResult.errors.length === 0 ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-100 dark:border-emerald-900/40' : 'bg-amber-50/60 dark:bg-amber-950/30 border-amber-100 dark:border-amber-900/40'}`}>
+                <div className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs z-[1200] flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
+                    <div className="bg-[#FFFFFF] rounded-3xl max-w-xl w-full shadow-[0_24px_54px_-16px_rgba(15,23,42,0.22)] border border-slate-200/90 overflow-hidden my-8">
+                        <div className={`p-6 border-b ${syncModalResult.errors.length === 0 ? 'bg-emerald-50/75 border-emerald-200' : 'bg-amber-50/75 border-amber-200'}`}>
                             <div className="flex items-start justify-between gap-4">
                                 <div className="flex items-center gap-3">
-                                    <div className={`p-2.5 rounded-2xl ${syncModalResult.errors.length === 0 ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' : 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/30'}`}>
+                                    <div className={`p-2.5 rounded-2xl ${syncModalResult.errors.length === 0 ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-[#0F172A]'}`}>
                                         {syncModalResult.errors.length === 0 ? <CheckCircle2 size={24} /> : <AlertCircle size={24} />}
                                     </div>
                                     <div>
-                                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                                        <h3 className="text-lg font-semibold text-[#0F172A]">
                                             {syncModalResult.errors.length === 0 ? 'Supabase Sync Acknowledgment' : 'Sync Acknowledgment with Issues'}
                                         </h3>
-                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        <p className="text-xs text-[#475569] mt-0.5">
                                             {syncModalResult.errors.length === 0
                                                 ? 'All pending operations processed and synced with Supabase.'
                                                 : 'Some local operations encountered issues while syncing with Supabase.'}
                                         </p>
                                     </div>
                                 </div>
-                                <button onClick={() => setSyncModalResult(null)} className="p-1 rounded-xl text-slate-400 hover:text-slate-600">
+                                <button onClick={() => setSyncModalResult(null)} className="p-1 rounded-xl text-slate-400 hover:text-[#0F172A] cursor-pointer">
                                     <X size={20} />
                                 </button>
                             </div>
 
                             <div className="grid grid-cols-3 gap-2.5 mt-5">
-                                <div className="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
-                                    <span className="block text-2xl font-black text-emerald-600 dark:text-emerald-400">{syncModalResult.syncedCount}</span>
-                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Synced</span>
+                                <div className="bg-[#FFFFFF] p-3 rounded-2xl border border-slate-200 text-center shadow-xs">
+                                    <span className="block text-2xl font-bold text-emerald-600 tabular-nums">{syncModalResult.syncedCount}</span>
+                                    <span className="text-[11px] font-semibold text-[#64748B]">Synced</span>
                                 </div>
-                                <div className="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
-                                    <span className={`block text-2xl font-black ${syncModalResult.remainingCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-600 dark:text-slate-300'}`}>{syncModalResult.remainingCount}</span>
-                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Remaining</span>
+                                <div className="bg-[#FFFFFF] p-3 rounded-2xl border border-slate-200 text-center shadow-xs">
+                                    <span className={`block text-2xl font-bold tabular-nums ${syncModalResult.remainingCount > 0 ? 'text-amber-600' : 'text-[#475569]'}`}>{syncModalResult.remainingCount}</span>
+                                    <span className="text-[11px] font-semibold text-[#64748B]">Remaining</span>
                                 </div>
-                                <div className="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-center shadow-sm">
-                                    <span className={`block text-2xl font-black ${syncModalResult.errors.length > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>{syncModalResult.errors.length}</span>
-                                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Errors</span>
+                                <div className="bg-[#FFFFFF] p-3 rounded-2xl border border-slate-200 text-center shadow-xs">
+                                    <span className={`block text-2xl font-bold tabular-nums ${syncModalResult.errors.length > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>{syncModalResult.errors.length}</span>
+                                    <span className="text-[11px] font-semibold text-[#64748B]">Errors</span>
                                 </div>
                             </div>
                         </div>
@@ -1755,14 +1754,14 @@ export default function AdminScholarships() {
                         <div className="p-6 space-y-4 max-h-[50vh] overflow-y-auto">
                             {syncModalResult.details.length > 0 && (
                                 <div>
-                                    <h4 className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                                        <CheckCircle2 size={14} className="text-emerald-500" />
+                                    <h4 className="text-xs font-semibold text-[#475569] mb-2.5 flex items-center gap-1.5">
+                                        <CheckCircle2 size={14} className="text-emerald-600" />
                                         <span>Acknowledged Operations ({syncModalResult.details.length})</span>
                                     </h4>
                                     <ul className="space-y-2">
                                         {syncModalResult.details.map((detail, idx) => (
-                                            <li key={idx} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center gap-2.5 text-slate-800 dark:text-slate-100 font-medium text-xs shadow-sm">
-                                                <div className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                            <li key={idx} className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-center gap-2.5 text-[#0F172A] font-medium text-xs">
+                                                <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                                                     <CheckCircle2 size={14} />
                                                 </div>
                                                 <span className="leading-snug">{detail}</span>
@@ -1774,8 +1773,8 @@ export default function AdminScholarships() {
 
                             {syncModalResult.errors.length > 0 && (
                                 <div>
-                                    <h4 className="text-xs font-bold text-rose-600 uppercase mb-2">Sync Errors</h4>
-                                    <ul className="space-y-1.5 text-xs text-rose-700 dark:text-rose-300">
+                                    <h4 className="text-xs font-semibold text-rose-600 mb-2">Sync Errors</h4>
+                                    <ul className="space-y-1.5 text-xs text-rose-700">
                                         {syncModalResult.errors.map((err, idx) => (
                                             <li key={idx} className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2">
                                                 <AlertCircle size={14} className="text-rose-500 shrink-0" />
@@ -1788,28 +1787,28 @@ export default function AdminScholarships() {
                         </div>
 
                         {syncModalResult.errors.some(e => e.includes('Could not find the table')) && (
-                            <div className="mx-6 mb-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-2">
-                                <div className="flex items-center gap-2 font-bold">
+                            <div className="mx-6 mb-4 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+                                <div className="flex items-center gap-2 font-semibold">
                                     <AlertCircle size={16} className="text-amber-600 shrink-0" />
                                     <span>Action Required: Run SQL Migration in Supabase</span>
                                 </div>
                                 <p className="leading-relaxed">
-                                    These new tables (<code className="bg-amber-200/50 dark:bg-amber-900/50 px-1 py-0.5 rounded">scholarship_campaigns</code>, <code className="bg-amber-200/50 dark:bg-amber-900/50 px-1 py-0.5 rounded">scholarship_schools</code>, <code className="bg-amber-200/50 dark:bg-amber-900/50 px-1 py-0.5 rounded">scholarship_school_participations</code>) do not exist in your Supabase project yet.
+                                    These new tables (<code className="bg-amber-200/50 px-1 py-0.5 rounded">scholarship_campaigns</code>, <code className="bg-amber-200/50 px-1 py-0.5 rounded">scholarship_schools</code>, <code className="bg-amber-200/50 px-1 py-0.5 rounded">scholarship_school_participations</code>) do not exist in your Supabase project yet.
                                 </p>
                                 <p className="leading-relaxed font-semibold">
-                                    👉 Open your Supabase Dashboard &gt; <strong>SQL Editor</strong>, paste and run <code className="bg-amber-200/50 dark:bg-amber-900/50 px-1 py-0.5 rounded">scholarship_migration.sql</code>, then click <strong>"Retry Sync Now"</strong> below!
+                                    Open your Supabase Dashboard &gt; <strong>SQL Editor</strong>, paste and run <code className="bg-amber-200/50 px-1 py-0.5 rounded">scholarship_migration.sql</code>, then click <strong>"Retry Sync Now"</strong>.
                                 </p>
                             </div>
                         )}
 
-                        <div className="p-4 bg-slate-50 dark:bg-slate-800/50 border-t flex justify-end gap-3">
+                        <div className="p-4 bg-[#F8FAFC] border-t border-slate-200/80 flex justify-end gap-3">
                             {syncModalResult.remainingCount > 0 && (
                                 <button
                                     onClick={() => {
                                         setSyncModalResult(null)
                                         handleSyncToSupabase()
                                     }}
-                                    className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5"
+                                    className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-[#0F172A] font-semibold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                                 >
                                     <RefreshCw size={14} />
                                     <span>Retry Sync Now</span>
@@ -1817,7 +1816,7 @@ export default function AdminScholarships() {
                             )}
                             <button
                                 onClick={() => setSyncModalResult(null)}
-                                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs rounded-xl shadow transition-colors"
+                                className="px-5 py-2 bg-[#2572AB] hover:bg-[#1E5E91] text-white font-semibold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
                             >
                                 Acknowledge & Dismiss
                             </button>

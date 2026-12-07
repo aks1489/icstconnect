@@ -44,28 +44,28 @@ export default function TailwindDropdown<T extends string | number>({
     }, [])
 
     return (
-        <div className={`relative inline-block text-left font-inter ${className}`} ref={dropdownRef}>
+        <div className={`relative inline-block text-left ${className}`} ref={dropdownRef}>
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className={`
-                    px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-200
-                    flex items-center justify-between gap-3 shadow-sm border focus:outline-none focus:ring-2 focus:ring-indigo-500/20
+                    px-4 py-2.5 rounded-xl font-semibold text-sm transition-[background-color,border-color,box-shadow] duration-200 cursor-pointer
+                    flex items-center justify-between gap-3 shadow-xs border focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20
                     ${isOpen
-                        ? 'bg-white dark:bg-slate-900 border-indigo-500 dark:border-indigo-400 text-indigo-900 dark:text-indigo-300 shadow-md ring-2 ring-indigo-500/20'
-                        : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100'
+                        ? 'bg-[#FFFFFF] border-[#2572AB] text-[#2572AB] shadow-sm ring-2 ring-[#2572AB]/20'
+                        : 'bg-[#FFFFFF] hover:bg-[#F8FAFC] border-slate-200 text-[#0F172A]'
                     }
                     ${buttonClassName}
                 `}
             >
                 <span className="flex items-center gap-2 truncate">
-                    {labelPrefix && <span className="font-medium text-slate-500 dark:text-slate-400">{labelPrefix}</span>}
+                    {labelPrefix && <span className="font-medium text-[#64748B]">{labelPrefix}</span>}
                     {selectedOption?.icon}
-                    <span className="font-extrabold text-indigo-900 dark:text-indigo-400">{selectedOption ? selectedOption.label : placeholder}</span>
+                    <span className="font-semibold text-[#0F172A]">{selectedOption ? selectedOption.label : placeholder}</span>
                 </span>
                 <ChevronDown
                     size={16}
-                    className={`text-slate-500 dark:text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-indigo-600 dark:text-indigo-400' : ''}`}
+                    className={`text-slate-500 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-[#2572AB]' : ''}`}
                 />
             </button>
 
@@ -73,7 +73,7 @@ export default function TailwindDropdown<T extends string | number>({
                 <div
                     className={`
                         absolute ${menuAlignment === 'right' ? 'right-0' : 'left-0'} top-full mt-2
-                        min-w-[180px] sm:w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/90 dark:border-slate-800
+                        min-w-[180px] sm:w-full bg-[#FFFFFF] rounded-2xl shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)] border border-slate-200/90
                         z-50 py-1.5 overflow-hidden animate-in fade-in zoom-in-95 duration-150
                     `}
                 >
@@ -89,11 +89,11 @@ export default function TailwindDropdown<T extends string | number>({
                                         setIsOpen(false)
                                     }}
                                     className={`
-                                        w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-150
+                                        w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-[background-color,color] duration-150 cursor-pointer
                                         flex items-center justify-between gap-3 text-left
                                         ${isSelected
-                                            ? 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 font-extrabold'
-                                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                                            ? 'bg-[#EFF6FF] text-[#2572AB] font-semibold'
+                                            : 'text-[#475569] hover:bg-slate-100 hover:text-[#0F172A]'
                                         }
                                     `}
                                 >
@@ -102,7 +102,7 @@ export default function TailwindDropdown<T extends string | number>({
                                         <span>{option.label}</span>
                                     </span>
                                     {isSelected && (
-                                        <Check size={16} className="text-indigo-600 dark:text-indigo-400 shrink-0" />
+                                        <Check size={16} className="text-[#2572AB] shrink-0" />
                                     )}
                                 </button>
                             )

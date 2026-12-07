@@ -125,39 +125,39 @@ export default function DetailedExpenditures({
         <div className="space-y-6">
             {/* Top Cards: Total Expenditure & High Spend Categories */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs flex items-center justify-between">
                     <div>
-                        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Institute Expenditure</p>
-                        <p className="text-2xl font-black text-red-600 dark:text-red-400 mt-1">
+                        <p className="text-xs font-semibold text-[#64748B]">Total Institute Expenditure</p>
+                        <p className="text-2xl font-bold tabular-nums text-red-600 mt-1">
                             ₹{categoryBreakdown.grandTotal.toLocaleString()}
                         </p>
-                        <p className="text-xs text-slate-400 mt-1">{expenseList.length} recorded expense entries</p>
+                        <p className="text-xs text-[#64748B] mt-1">{expenseList.length} recorded expense entries</p>
                     </div>
-                    <div className="w-12 h-12 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center border border-red-500/20">
+                    <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center border border-red-200">
                         <TrendingDown size={24} />
                     </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm col-span-2">
+                <div className="p-5 rounded-2xl bg-[#FFFFFF] border border-slate-200/90 shadow-xs col-span-2">
                     <div className="flex justify-between items-center mb-2">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                             Key Expenditure Allocations
                         </h3>
-                        <span className="text-xs text-slate-400">Top Categories</span>
+                        <span className="text-xs text-[#64748B]">Top Categories</span>
                     </div>
                     {categoryBreakdown.list.length === 0 ? (
-                        <p className="text-xs text-slate-400 py-3">No expenses recorded yet. Add an expense to view breakdown.</p>
+                        <p className="text-xs text-[#64748B] py-3">No expenses recorded yet. Add an expense to view breakdown.</p>
                     ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                             {categoryBreakdown.list.slice(0, 4).map(item => (
                                 <div key={item.category} className="space-y-1">
                                     <div className="flex justify-between text-xs font-medium">
-                                        <span className="truncate max-w-44 text-slate-700 dark:text-slate-300">{item.category}</span>
-                                        <span className="font-bold text-slate-900 dark:text-white">₹{item.total.toLocaleString()} ({item.percentage}%)</span>
+                                        <span className="truncate max-w-44 text-[#475569]">{item.category}</span>
+                                        <span className="font-bold tabular-nums text-[#0F172A]">₹{item.total.toLocaleString()} ({item.percentage}%)</span>
                                     </div>
-                                    <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-red-500 h-full rounded-full transition-all duration-500"
+                                            className="bg-red-500 h-full rounded-full transition-[width] duration-500"
                                             style={{ width: `${item.percentage}%` }}
                                         />
                                     </div>
@@ -178,7 +178,7 @@ export default function DetailedExpenditures({
                             placeholder="Search expenses by category, payee, voucher..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white placeholder-slate-400 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all font-medium"
+                            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] placeholder-slate-400 text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none transition-[border-color,box-shadow] font-medium"
                         />
                     </div>
                 </div>
@@ -188,7 +188,7 @@ export default function DetailedExpenditures({
                     <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-semibold outline-none"
+                        className="px-3 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#475569] text-xs font-semibold outline-none focus:border-[#2572AB]"
                     >
                         <option value="all">All Categories</option>
                         {categoryBreakdown.list.map(c => (
@@ -200,7 +200,7 @@ export default function DetailedExpenditures({
                     <select
                         value={selectedMode}
                         onChange={(e) => setSelectedMode(e.target.value)}
-                        className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-semibold outline-none"
+                        className="px-3 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#475569] text-xs font-semibold outline-none focus:border-[#2572AB]"
                     >
                         <option value="all">All Payment Modes</option>
                         <option value="cash">Cash In Hand</option>
@@ -211,7 +211,7 @@ export default function DetailedExpenditures({
 
                     <button
                         onClick={handleExportCSV}
-                        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors"
+                        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] hover:bg-slate-50 text-[#475569] text-xs font-semibold transition-colors cursor-pointer"
                     >
                         <Download size={15} />
                         <span>Export CSV</span>
@@ -219,7 +219,7 @@ export default function DetailedExpenditures({
 
                     <button
                         onClick={onOpenAddExpense}
-                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-md shadow-red-600/25 transition-all cursor-pointer"
+                        className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
                     >
                         <Plus size={16} />
                         <span>Record Expense</span>
@@ -228,10 +228,10 @@ export default function DetailedExpenditures({
             </div>
 
             {/* Expenditure Records Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                        <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 font-semibold text-xs border-b border-slate-100 dark:border-slate-800">
+                        <thead className="bg-[#F8FAFC] text-[#64748B] font-semibold text-xs border-b border-slate-200/90">
                             <tr>
                                 <th className="px-4 py-3.5">Date</th>
                                 <th className="px-4 py-3.5">Category</th>
@@ -243,45 +243,45 @@ export default function DetailedExpenditures({
                                 <th className="px-4 py-3.5 w-10"></th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
+                        <tbody className="divide-y divide-slate-100 font-medium">
                             {filteredExpenses.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="py-12 text-center text-slate-400 dark:text-slate-500">
+                                    <td colSpan={8} className="py-12 text-center text-[#64748B]">
                                         No expense records found. Click "+ Record Expense" to add your first expense.
                                     </td>
                                 </tr>
                             ) : (
                                 filteredExpenses.map((tx) => (
-                                    <tr key={tx.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
-                                        <td className="px-4 py-3.5 text-slate-600 dark:text-slate-300 text-xs">
+                                    <tr key={tx.id} className="hover:bg-slate-50 transition-colors group">
+                                        <td className="px-4 py-3.5 text-[#475569] text-xs tabular-nums">
                                             {new Date(tx.transaction_date).toLocaleDateString('en-IN', {
                                                 day: '2-digit',
                                                 month: 'short',
                                                 year: 'numeric'
                                             })}
                                         </td>
-                                        <td className="px-4 py-3.5 font-bold text-slate-800 dark:text-white text-xs">
+                                        <td className="px-4 py-3.5 font-semibold text-[#0F172A] text-xs">
                                             {tx.category}
                                         </td>
-                                        <td className="px-4 py-3.5 text-slate-500 dark:text-slate-400 text-xs">
+                                        <td className="px-4 py-3.5 text-[#64748B] text-xs">
                                             {tx.sub_category || '-'}
                                         </td>
-                                        <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300 text-xs max-w-xs truncate">
+                                        <td className="px-4 py-3.5 text-[#475569] text-xs max-w-xs truncate">
                                             {tx.description || '-'}
                                         </td>
-                                        <td className="px-4 py-3.5 text-slate-500 dark:text-slate-400 text-xs font-mono">
+                                        <td className="px-4 py-3.5 text-[#64748B] text-xs font-mono">
                                             {tx.remarks || '-'}
                                         </td>
-                                        <td className="px-4 py-3.5 capitalize text-xs text-slate-600 dark:text-slate-300">
+                                        <td className="px-4 py-3.5 capitalize text-xs text-[#475569]">
                                             {tx.payment_mode?.replace('_', ' ')}
                                         </td>
-                                        <td className="px-4 py-3.5 text-right font-extrabold text-red-600 dark:text-red-400 text-sm">
+                                        <td className="px-4 py-3.5 text-right font-bold tabular-nums text-red-600 text-sm">
                                             ₹{tx.amount.toLocaleString()}
                                         </td>
                                         <td className="px-4 py-3.5 text-right">
                                             <button
                                                 onClick={() => setDeleteModal({ id: tx.id, isOpen: true })}
-                                                className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
+                                                className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg opacity-0 group-hover:opacity-100 transition-[opacity,colors] cursor-pointer"
                                                 title="Delete expense"
                                             >
                                                 <Trash2 size={16} />

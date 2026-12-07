@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { hasConsentFor } from '../../utils/consent'
 
 /**
  * Global Scroll Restoration and Scroll-to-Top Management
@@ -96,6 +97,7 @@ export default function ScrollToTop() {
 
     const savePosition = () => {
       if (typeof window === 'undefined' || typeof sessionStorage === 'undefined') return
+      if (!hasConsentFor('functional')) return
       try {
         const windowY = window.scrollY || document.documentElement.scrollTop || 0
         const mainY = getMainScrollTop()
@@ -167,9 +169,10 @@ export default function ScrollToTop() {
 
     if (isFirstMount) {
       // Check if this was a refresh on the same page
+      const allowFunctionalStorage = hasConsentFor('functional')
       const isReload = isPageReload()
-      const lastPath = sessionStorage.getItem(STORAGE_LAST_PATH)
-      const isSamePageReload = isReload && lastPath === currentPath
+      const lastPath = allowFunctionalStorage ? sessionStorage.getItem(STORAGE_LAST_PATH) : null
+      const isSamePageReload = allowFunctionalStorage && isReload && lastPath === currentPath
 
       if (isSamePageReload) {
         // RESUME WHERE LEFT: Retrieve saved position
@@ -233,7 +236,9 @@ export default function ScrollToTop() {
 
       // Fresh landing / initial load: ALWAYS start at top
       scrollToTopInstant()
-      sessionStorage.setItem(STORAGE_LAST_PATH, currentPath)
+      if (hasConsentFor('functional')) {
+        sessionStorage.setItem(STORAGE_LAST_PATH, currentPath)
+      }
       prevPathRef.current = currentPath
       return
     }
@@ -246,7 +251,9 @@ export default function ScrollToTop() {
       // Clear any stale cached position for the target page so it starts fresh at top
       try {
         sessionStorage.removeItem(STORAGE_POS_PREFIX + currentPath)
-        sessionStorage.setItem(STORAGE_LAST_PATH, currentPath)
+        if (hasConsentFor('functional')) {
+          sessionStorage.setItem(STORAGE_LAST_PATH, currentPath)
+        }
       } catch {
         // Ignore
       }

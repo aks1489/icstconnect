@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { IconFileText as FileText, IconSearch as Search, IconFilter as Filter, IconCheck as Check, IconX as X } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 import { enrollmentService } from '../../services/enrollmentService'
 import type { EnrollmentApplication } from '../../types'
@@ -93,16 +94,16 @@ export default function EnrollmentApplications() {
     )
 
     return (
-        <div className="space-y-6 font-inter">
+        <div className="space-y-6">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#FFFFFF] p-6 rounded-2xl shadow-sm border border-slate-200/90">
                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] rounded-xl flex items-center justify-center shrink-0">
                         <FileText size={24} />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Enrollment Applications</h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">Review and approve new student enrollments</p>
+                        <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Enrollment Applications</h1>
+                        <p className="text-sm text-[#475569]">Review and approve new student enrollments</p>
                     </div>
                 </div>
             </div>
@@ -116,20 +117,20 @@ export default function EnrollmentApplications() {
                         placeholder="Search by name, phone, or Ref ID..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 outline-none text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-sm"
+                        className="w-full pl-10 pr-4 py-2.5 bg-[#FFFFFF] border border-slate-200/90 rounded-xl focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] outline-none text-[#0F172A] placeholder-slate-400 text-sm transition-colors"
                     />
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors cursor-pointer">
+                <button className="flex items-center gap-2 px-4 py-2.5 bg-[#FFFFFF] border border-slate-200/90 rounded-xl text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] font-medium text-sm transition-colors cursor-pointer">
                     <Filter size={18} />
                     Filter
                 </button>
             </div>
 
             {/* Content Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="bg-[#FFFFFF] rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full whitespace-nowrap">
-                        <thead className="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        <thead className="bg-[#F8FAFC] border-b border-slate-200/90 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">
                             <tr>
                                 <th className="px-6 py-4">Reference ID</th>
                                 <th className="px-6 py-4">Student Details</th>
@@ -139,49 +140,51 @@ export default function EnrollmentApplications() {
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-100">
                             {loading ? (
                                 <tr>
                                     <td colSpan={6} className="px-6 py-12 text-center">
-                                        <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-                                        <p className="text-slate-500 dark:text-slate-400 text-sm">Loading applications...</p>
+                                        <div className="flex flex-col items-center justify-center gap-3">
+                                            <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
+                                            <p className="text-[#475569] text-sm font-medium">Loading applications...</p>
+                                        </div>
                                     </td>
                                 </tr>
                             ) : filtered.length === 0 ? (
                                 <tr>
-                                    <td colSpan={6} className="px-6 py-12 text-center text-slate-500 dark:text-slate-400">
+                                    <td colSpan={6} className="px-6 py-12 text-center text-[#475569]">
                                         No pending applications found.
                                     </td>
                                 </tr>
                             ) : (
                                 filtered.map((app) => (
-                                    <tr key={app.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                                    <tr key={app.id} className="hover:bg-[#F8FAFC] transition-colors">
                                         <td className="px-6 py-4">
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-sm font-semibold border border-slate-200 dark:border-slate-700">
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] text-[#0F172A] font-mono text-sm font-semibold border border-slate-200/90">
                                                 {app.reference_id}
                                             </span>
-                                            <div className="text-xs text-slate-400 mt-1">
+                                            <div className="text-xs text-slate-500 mt-1 tabular-nums">
                                                 {new Date(app.created_at).toLocaleDateString()}
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="font-bold text-slate-900 dark:text-white">{app.full_name}</div>
-                                            <div className="text-sm text-slate-500 dark:text-slate-400">{app.phone}</div>
+                                            <div className="font-semibold text-[#0F172A]">{app.full_name}</div>
+                                            <div className="text-sm text-[#475569] tabular-nums">{app.phone}</div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="font-semibold text-slate-800 dark:text-slate-200">{app.course?.course_name || 'Unknown Course'}</div>
+                                            <div className="font-semibold text-[#0F172A]">{app.course?.course_name || 'Unknown Course'}</div>
                                             {app.opt_spoken_english && (
-                                                <span className="text-[10px] bg-green-100 dark:bg-emerald-950/60 text-green-700 dark:text-emerald-400 border border-green-200 dark:border-emerald-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider mt-1 inline-block">
+                                                <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200/90 px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider mt-1 inline-block">
                                                     + Spoken English
                                                 </span>
                                             )}
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="capitalize font-medium text-slate-700 dark:text-slate-300">{app.payment_plan.replace('_', ' ')}</span>
+                                            <span className="capitalize font-medium text-[#475569]">{app.payment_plan.replace('_', ' ')}</span>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 font-bold text-xs">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></div>
+                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/90 font-semibold text-xs">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
                                                 {app.status}
                                             </span>
                                         </td>
@@ -189,21 +192,21 @@ export default function EnrollmentApplications() {
                                             <div className="flex justify-end gap-2">
                                                 <button 
                                                     onClick={() => handleInfoClick(app)}
-                                                    className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-600 hover:text-white border border-indigo-200 dark:border-indigo-800 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                                                    className="w-8 h-8 rounded-lg bg-[#EFF6FF] text-[#2572AB] hover:bg-[#2572AB] hover:text-white border border-[#BFDBFE]/90 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
                                                     title="View Full Details"
                                                 >
                                                     <FileText size={18} />
                                                 </button>
                                                 <button 
                                                     onClick={() => handleApproveClick(app)}
-                                                    className="w-8 h-8 rounded-lg bg-green-50 dark:bg-emerald-950/60 text-green-600 dark:text-emerald-400 hover:bg-green-600 hover:text-white border border-green-200 dark:border-emerald-800 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                                                    className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white border border-emerald-200/90 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
                                                     title="Approve"
                                                 >
                                                     <Check size={18} />
                                                 </button>
                                                 <button 
                                                     onClick={() => handleRejectClick(app)}
-                                                    className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white border border-red-200 dark:border-red-800 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
+                                                    className="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-200/90 flex items-center justify-center transition-colors shadow-sm cursor-pointer"
                                                     title="Reject"
                                                 >
                                                     <X size={18} />

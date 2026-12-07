@@ -22,23 +22,23 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
     return (
         <div
             role="alert"
-            className={`flex flex-col items-center justify-center p-8 sm:p-10 text-center rounded-2xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 ${className}`}
+            className={`flex flex-col items-center justify-center p-8 sm:p-10 text-center rounded-2xl border border-rose-200 bg-rose-50/50 ${className}`}
         >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 mb-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 text-rose-600 mb-3">
                 <IconAlertTriangle size={24} />
             </div>
 
-            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
+            <h3 className="text-base font-semibold text-[#0F172A] mb-1">
                 {title}
             </h3>
 
-            <p className="max-w-md text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-3">
+            <p className="max-w-md text-xs sm:text-sm text-[#475569] mb-3">
                 {message}
             </p>
 
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300 mb-5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-slate-200 text-[11px] font-mono font-medium text-[#475569] mb-5">
                 <span>Code:</span>
-                <span className="font-bold text-[#2572AB] dark:text-[#4C96C2]">{errorCode}</span>
+                <span className="font-bold text-[#2572AB]">{errorCode}</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3">

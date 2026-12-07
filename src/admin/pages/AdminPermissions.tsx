@@ -267,28 +267,28 @@ export default function AdminPermissions() {
                     canonical="/admin/permissions"
                     noindex={true}
                 />
-                <div className="max-w-md w-full p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-center space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+                <div className="max-w-md w-full p-8 rounded-3xl bg-[#FFFFFF] border border-slate-200/90 shadow-lg text-center space-y-4">
+                    <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-700 mx-auto flex items-center justify-center">
                         <IconShieldLock size={36} />
                     </div>
                     <div className="space-y-1">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
                             Super Administrator Only
                         </span>
-                        <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                        <h2 className="text-xl font-semibold text-[#0F172A]">
                             Permissions Matrix Gate
                         </h2>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-[#475569] leading-relaxed">
                         Access Restricted: Role-Based Access Control (RBAC) governance and capability matrices are strictly reserved for the <strong>Super Administrator (Owner & Lead Dev)</strong>.
                     </p>
-                    <p className="text-[11px] text-slate-400 italic">
-                        Signed in role: <span className="font-bold text-slate-700 dark:text-slate-300">{profile?.role || 'Guest'}</span>
+                    <p className="text-[11px] text-slate-500">
+                        Signed in role: <span className="font-semibold text-[#0F172A]">{profile?.role || 'Guest'}</span>
                     </p>
                     <div className="pt-2">
                         <Link
                             to="/admin/dashboard"
-                            className="inline-block px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-colors shadow-md"
+                            className="inline-block px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#2572AB] text-white font-semibold text-xs transition-colors"
                         >
                             Return to Admin Dashboard
                         </Link>
@@ -306,21 +306,21 @@ export default function AdminPermissions() {
                 noindex={true}
             />
             {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#FFFFFF] p-6 rounded-2xl border border-slate-200/90 shadow-sm">
                 <div>
                     <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-100 text-purple-700 dark:bg-purple-950/70 dark:text-purple-300 border border-purple-200 dark:border-purple-800 flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#2572AB] border border-[#BFDBFE]/90 flex items-center gap-1">
                             <IconCrown size={13} />
                             Super Admin Exclusive Control
                         </span>
                     </div>
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 rounded-xl">
+                        <div className="p-2.5 bg-[#EFF6FF] border border-[#BFDBFE]/90 text-[#2572AB] rounded-xl">
                             <IconShield size={24} />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-800 dark:text-white">Permissions Matrix</h1>
-                            <p className="text-slate-500 dark:text-slate-400 text-sm">
+                            <h1 className="text-2xl font-semibold text-[#0F172A] tracking-tight">Permissions Matrix</h1>
+                            <p className="text-[#475569] text-sm">
                                 Centralized Role-Based Access Control (RBAC) & Capability Governance
                             </p>
                         </div>
@@ -330,7 +330,7 @@ export default function AdminPermissions() {
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                     <button
                         onClick={handleReset}
-                        className="flex items-center gap-2 px-4 py-2 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl text-sm font-medium transition-colors"
+                        className="flex items-center gap-2 px-4 py-2 text-[#475569] bg-[#F8FAFC] border border-slate-200/90 hover:bg-slate-100 hover:text-[#0F172A] rounded-xl text-sm font-medium transition-colors cursor-pointer"
                         title="Revert to factory default permissions"
                     >
                         <IconRotate2 size={18} />
@@ -339,7 +339,7 @@ export default function AdminPermissions() {
                     <button
                         onClick={handleSave}
                         disabled={isSaving}
-                        className="flex items-center gap-2 px-5 py-2 text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl text-sm font-semibold shadow-md shadow-indigo-600/20 transition-all disabled:opacity-50"
+                        className="flex items-center gap-2 px-5 py-2 text-white bg-[#0F172A] hover:bg-[#2572AB] rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                     >
                         <IconDeviceFloppy size={18} />
                         <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
@@ -356,21 +356,21 @@ export default function AdminPermissions() {
                         <button
                             key={role}
                             onClick={() => setActiveRole(role)}
-                            className={`p-3 rounded-xl border text-left transition-all ${isActive
-                                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/20'
-                                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-slate-700'
+                            className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${isActive
+                                ? 'bg-[#2572AB] text-white border-[#2572AB]'
+                                : 'bg-[#FFFFFF] text-[#0F172A] border-slate-200/90 hover:border-[#2572AB]/50 hover:bg-[#EFF6FF]/40'
                                 }`}
                         >
                             <div className="flex items-center justify-between mb-1">
-                                <span className="text-[10px] uppercase font-bold tracking-wider opacity-80">
+                                <span className="text-[10px] uppercase font-semibold tracking-wider opacity-80">
                                     {role === 'super_admin' ? 'Root' : 'Role'}
                                 </span>
                                 {role === 'super_admin' && <IconLock size={14} />}
                             </div>
-                            <div className="text-sm font-bold capitalize truncate">
+                            <div className="text-sm font-semibold capitalize truncate">
                                 {role.replace('_', ' ')}
                             </div>
-                            <div className={`text-[11px] mt-1 ${isActive ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                            <div className={`text-[11px] mt-1 tabular-nums ${isActive ? 'text-white/90' : 'text-[#475569]'}`}>
                                 {count} perms
                             </div>
                         </button>
@@ -380,7 +380,7 @@ export default function AdminPermissions() {
 
 
             {/* Filter & Search Bar */}
-            <div className="flex flex-col sm:flex-row gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div className="flex flex-col sm:flex-row gap-4 bg-[#FFFFFF] p-4 rounded-2xl border border-slate-200/90">
                 <div className="relative flex-1">
                     <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                     <input
@@ -388,7 +388,7 @@ export default function AdminPermissions() {
                         placeholder="Search capabilities by name, key, or scope..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full pl-10 pr-4 py-2 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] focus:bg-[#FFFFFF] transition-colors"
                     />
                 </div>
                 <div className="flex items-center gap-2">
@@ -396,10 +396,10 @@ export default function AdminPermissions() {
                     <select
                         value={selectedModule}
                         onChange={(e) => setSelectedModule(e.target.value)}
-                        className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        className="px-3 py-2 bg-[#F8FAFC] border border-slate-200/90 rounded-xl text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] focus:bg-[#FFFFFF] transition-colors"
                     >
                         {modules.map(mod => (
-                            <option key={mod} value={mod} className="dark:bg-slate-800">
+                            <option key={mod} value={mod}>
                                 {mod === 'all' ? 'All Modules' : mod}
                             </option>
                         ))}
@@ -408,8 +408,8 @@ export default function AdminPermissions() {
             </div>
 
             {/* Permissions Matrix Content */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div className="divide-y divide-slate-100">
                     {/* Module groups */}
                     {modules.filter(m => m !== 'all').map(mod => {
                         const permsInModule = filteredPermissions.filter(p => p.module === mod)
@@ -421,11 +421,11 @@ export default function AdminPermissions() {
                         return (
                             <div key={mod} className="p-6">
                                 {/* Module Header */}
-                                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                                     <div className="flex items-center gap-2">
-                                        <IconLayersLinked size={20} className="text-indigo-600 dark:text-indigo-400" />
-                                        <h3 className="font-bold text-slate-800 dark:text-white text-base">{mod} Module</h3>
-                                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                        <IconLayersLinked size={20} className="text-[#2572AB]" />
+                                        <h3 className="font-semibold text-[#0F172A] text-base">{mod} Module</h3>
+                                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-slate-200/90 text-[#475569] tabular-nums">
                                             {permsInModule.length} privileges
                                         </span>
                                     </div>
@@ -435,14 +435,14 @@ export default function AdminPermissions() {
                                             <button
                                                 onClick={() => handleModuleToggle(mod, true)}
                                                 disabled={allGranted}
-                                                className="text-xs px-2.5 py-1 rounded-md font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 disabled:opacity-40 transition-colors"
+                                                className="text-xs px-2.5 py-1 rounded-md font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/90 hover:bg-emerald-100 disabled:opacity-40 transition-colors cursor-pointer"
                                             >
                                                 Grant All
                                             </button>
                                             <button
                                                 onClick={() => handleModuleToggle(mod, false)}
                                                 disabled={!someGranted}
-                                                className="text-xs px-2.5 py-1 rounded-md font-medium text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-900/60 disabled:opacity-40 transition-colors"
+                                                className="text-xs px-2.5 py-1 rounded-md font-medium text-red-700 bg-red-50 border border-red-200/90 hover:bg-red-100 disabled:opacity-40 transition-colors cursor-pointer"
                                             >
                                                 Revoke All
                                             </button>
@@ -460,28 +460,28 @@ export default function AdminPermissions() {
                                             <div
                                                 key={perm.key}
                                                 onClick={() => !isLocked && handleToggle(perm.key)}
-                                                className={`p-4 rounded-xl border transition-all ${isLocked ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'
+                                                className={`p-4 rounded-xl border transition-colors ${isLocked ? 'cursor-not-allowed opacity-90' : 'cursor-pointer'
                                                     } ${granted
-                                                        ? 'bg-indigo-50/50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-900/60 hover:border-indigo-300 dark:hover:border-indigo-700'
-                                                        : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                                                        ? 'bg-[#EFF6FF]/60 border-[#BFDBFE]/90 hover:border-[#2572AB]'
+                                                        : 'bg-[#FFFFFF] border-slate-200/90 hover:border-slate-300'
                                                     }`}
                                             >
                                                 <div className="flex items-start justify-between gap-3">
                                                     <div className="flex-1 min-w-0">
-                                                        <p className="font-semibold text-sm text-slate-800 dark:text-white truncate">
+                                                        <p className="font-semibold text-sm text-[#0F172A] truncate">
                                                             {perm.name}
                                                         </p>
-                                                        <p className="font-mono text-xs text-slate-400 truncate mt-0.5">
+                                                        <p className="font-mono text-xs text-slate-500 truncate mt-0.5">
                                                             {perm.key}
                                                         </p>
-                                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-2 leading-relaxed">
+                                                        <p className="text-xs text-[#475569] mt-2 line-clamp-2 leading-relaxed">
                                                             {perm.description}
                                                         </p>
                                                     </div>
 
                                                     <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${granted
-                                                        ? 'bg-indigo-600 text-white'
-                                                        : 'bg-slate-100 dark:bg-slate-800 text-slate-300 dark:text-slate-600'
+                                                        ? 'bg-[#2572AB] text-white'
+                                                        : 'bg-[#F8FAFC] border border-slate-200/90 text-slate-300'
                                                         }`}>
                                                         {granted ? <IconCheck size={16} /> : <IconX size={16} />}
                                                     </div>
@@ -495,7 +495,7 @@ export default function AdminPermissions() {
                     })}
 
                     {filteredPermissions.length === 0 && (
-                        <div className="p-12 text-center text-slate-400 dark:text-slate-500">
+                        <div className="p-12 text-center text-[#475569]">
                             No permissions match your search query.
                         </div>
                     )}

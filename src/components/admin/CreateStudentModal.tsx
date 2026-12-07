@@ -4,6 +4,7 @@ import { useToast } from '../../contexts/ToastContext'
 import { auditService } from '../../services/auditService'
 import { feesService } from '../../services/feesService'
 import { IconX as X, IconUserPlus, IconCopy, IconCheck, IconEye, IconEyeOff, IconRefresh, IconSchool, IconCurrencyRupee, IconMapPin, IconShield } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import CourseSearchSelect from './CourseSearchSelect'
 
 interface CreateStudentModalProps {
@@ -256,20 +257,20 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose}></div>
-            <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+            <div className="absolute inset-0 bg-slate-900/45 backdrop-blur-sm" onClick={onClose}></div>
+            <div className="relative w-full max-w-2xl bg-[#FFFFFF] rounded-3xl shadow-xl overflow-hidden border border-slate-200/90 max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
                 {/* Header */}
-                <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white dark:bg-slate-900 shrink-0">
+                <div className="p-6 border-b border-slate-200/90 flex justify-between items-center bg-[#F8FAFC] shrink-0">
                     <div className="flex items-center gap-3">
-                        <div className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400">
+                        <div className="p-2.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2572AB]">
                             <IconUserPlus size={22} />
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Direct Student Registration</h2>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">Complete admission and account provisioning</p>
+                            <h2 className="text-xl font-semibold text-[#0F172A]">Direct Student Registration</h2>
+                            <p className="text-xs text-[#64748B]">Complete admission and account provisioning</p>
                         </div>
                     </div>
-                    <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors">
+                    <button onClick={onClose} className="p-2 rounded-xl bg-[#FFFFFF] border border-slate-200 text-slate-500 hover:text-[#0F172A] transition-colors cursor-pointer">
                         <X size={18} />
                     </button>
                 </div>
@@ -277,30 +278,30 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                 {/* Content */}
                 <div className="p-6 overflow-y-auto flex-1 space-y-6">
                     {createdStudentData ? (
-                        <div className="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 space-y-4">
-                            <div className="flex items-center gap-3 text-emerald-800 dark:text-emerald-300 font-semibold text-base">
-                                <div className="p-2 rounded-lg bg-emerald-200 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-100">
+                        <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-4">
+                            <div className="flex items-center gap-3 text-emerald-800 font-semibold text-base">
+                                <div className="p-2 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-200">
                                     <IconCheck size={20} />
                                 </div>
                                 <span>Student Account Created Successfully</span>
                             </div>
-                            <p className="text-sm text-slate-700 dark:text-slate-300">
+                            <p className="text-sm text-[#475569]">
                                 The student has been enrolled and configured with temporary login credentials. They will be prompted to rotate their password on initial login.
                             </p>
 
-                            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-sm space-y-2">
-                                <p><span className="text-slate-400">Student:</span> <strong className="text-slate-800 dark:text-slate-100">{createdStudentData.name}</strong></p>
-                                <p><span className="text-slate-400">Email:</span> <strong className="text-slate-800 dark:text-slate-100">{createdStudentData.email}</strong></p>
-                                <p><span className="text-slate-400">Temporary Password:</span> <strong className="text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950 px-2 py-0.5 rounded">{createdStudentData.tempPass}</strong></p>
-                                {createdStudentData.courseName && <p><span className="text-slate-400">Course:</span> <strong className="text-slate-800 dark:text-slate-100">{createdStudentData.courseName}</strong></p>}
-                                {createdStudentData.batchName && <p><span className="text-slate-400">Batch:</span> <strong className="text-slate-800 dark:text-slate-100">{createdStudentData.batchName}</strong></p>}
+                            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-slate-200/90 font-mono text-sm space-y-2">
+                                <p><span className="text-[#64748B]">Student:</span> <strong className="text-[#0F172A]">{createdStudentData.name}</strong></p>
+                                <p><span className="text-[#64748B]">Email:</span> <strong className="text-[#0F172A]">{createdStudentData.email}</strong></p>
+                                <p><span className="text-[#64748B]">Temporary Password:</span> <strong className="text-[#2572AB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded">{createdStudentData.tempPass}</strong></p>
+                                {createdStudentData.courseName && <p><span className="text-[#64748B]">Course:</span> <strong className="text-[#0F172A]">{createdStudentData.courseName}</strong></p>}
+                                {createdStudentData.batchName && <p><span className="text-[#64748B]">Batch:</span> <strong className="text-[#0F172A]">{createdStudentData.batchName}</strong></p>}
                             </div>
 
                             <div className="flex items-center justify-end gap-3 pt-2">
                                 <button
                                     type="button"
                                     onClick={copyCredentials}
-                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-sm transition-all"
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer"
                                 >
                                     {copied ? <IconCheck size={16} /> : <IconCopy size={16} />}
                                     <span>{copied ? 'Copied to Clipboard' : 'Copy Credentials'}</span>
@@ -308,7 +309,7 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#475569] text-sm font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
                                 >
                                     Done
                                 </button>
@@ -317,57 +318,57 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                     ) : (
                         <form onSubmit={handleSubmit} className="space-y-6">
                             {error && (
-                                <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 text-sm border border-red-200 dark:border-red-900/50">
+                                <div className="p-4 rounded-xl bg-red-50 text-red-700 text-sm border border-red-200">
                                     {error}
                                 </div>
                             )}
 
                             {/* Section 1: Personal Details */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconUserPlus size={16} /> Personal Information
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconUserPlus size={16} className="text-[#2572AB]" /> Personal Information
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Full Name *</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Full Name *</label>
                                         <input
                                             type="text"
                                             required
                                             value={formData.full_name}
                                             onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="Subhadip Roy"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Email Address *</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Email Address *</label>
                                         <input
                                             type="email"
                                             required
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="student@example.com"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Contact Phone *</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Contact Phone *</label>
                                         <input
                                             type="tel"
                                             required
                                             value={formData.phone}
                                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="9876543210"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Date of Birth</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Date of Birth</label>
                                         <input
                                             type="date"
                                             value={formData.dob}
                                             onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                         />
                                     </div>
                                 </div>
@@ -375,27 +376,27 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
                             {/* Section 2: Guardian Details */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconShield size={16} /> Guardian Information
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconShield size={16} className="text-[#2572AB]" /> Guardian Information
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Guardian Name</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Guardian Name</label>
                                         <input
                                             type="text"
                                             value={formData.guardian_name}
                                             onChange={(e) => setFormData({ ...formData, guardian_name: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="Father / Mother / Guardian Name"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Guardian Phone</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Guardian Phone</label>
                                         <input
                                             type="tel"
                                             value={formData.guardian_phone}
                                             onChange={(e) => setFormData({ ...formData, guardian_phone: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="Guardian contact number"
                                         />
                                     </div>
@@ -404,8 +405,8 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
                             {/* Section 3: Academic Setup */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconSchool size={16} /> Academic Target & Batch
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconSchool size={16} className="text-[#2572AB]" /> Academic Target & Batch
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
@@ -420,12 +421,12 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Batch Class *</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Batch Class *</label>
                                         <select
                                             required
                                             value={formData.class_id}
                                             onChange={(e) => setFormData({ ...formData, class_id: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             disabled={!formData.course_id}
                                         >
                                             <option value="">Select Active Batch...</option>
@@ -439,45 +440,45 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
                             {/* Section 4: Address Details */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconMapPin size={16} /> Address Details
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconMapPin size={16} className="text-[#2572AB]" /> Address Details
                                 </h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <div className="sm:col-span-3">
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Street Address</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Street Address</label>
                                         <input
                                             type="text"
                                             value={formData.address}
                                             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="Vill / Road / House number"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">District</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">District</label>
                                         <input
                                             type="text"
                                             value={formData.district}
                                             onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">State</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">State</label>
                                         <input
                                             type="text"
                                             value={formData.state}
                                             onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">PIN Code</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">PIN Code</label>
                                         <input
                                             type="text"
                                             value={formData.pincode}
                                             onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                             placeholder="741222"
                                         />
                                     </div>
@@ -486,8 +487,8 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
                             {/* Section 5: Credentials */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconShield size={16} /> Temporary Login Credentials
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconShield size={16} className="text-[#2572AB]" /> Temporary Login Credentials
                                 </h3>
                                 <div className="flex items-center gap-2">
                                     <div className="relative flex-1">
@@ -496,12 +497,12 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                                             required
                                             value={formData.password}
                                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                                            className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                                            className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] font-mono text-sm focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                                         />
                                         <button
                                             type="button"
                                             onClick={() => setShowPassword(!showPassword)}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A] cursor-pointer"
                                         >
                                             {showPassword ? <IconEyeOff size={16} /> : <IconEye size={16} />}
                                         </button>
@@ -509,7 +510,7 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                                     <button
                                         type="button"
                                         onClick={() => setFormData(prev => ({ ...prev, password: generateTempPass() }))}
-                                        className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 text-slate-600 dark:text-slate-300 transition-colors"
+                                        className="p-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[#475569] transition-colors cursor-pointer"
                                         title="Generate random temporary password"
                                     >
                                         <IconRefresh size={16} />
@@ -519,40 +520,40 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
 
                             {/* Section 6: Fee Setup */}
                             <div>
-                                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
-                                    <IconCurrencyRupee size={16} /> Fee Configuration & Plan
+                                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-3 flex items-center gap-2">
+                                    <IconCurrencyRupee size={16} className="text-[#2572AB]" /> Fee Configuration & Plan
                                 </h3>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Base Fee (₹)</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Base Fee (₹)</label>
                                         <input
                                             type="number"
                                             value={formData.base_fee}
                                             onChange={(e) => setFormData({ ...formData, base_fee: Number(e.target.value) })}
-                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm"
+                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Admission Fee (₹)</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Admission Fee (₹)</label>
                                         <input
                                             type="number"
                                             value={formData.admission_fee}
                                             onChange={(e) => setFormData({ ...formData, admission_fee: Number(e.target.value) })}
-                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm"
+                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Discount (₹)</label>
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Discount (₹)</label>
                                         <input
                                             type="number"
                                             value={formData.discount_on_base}
                                             onChange={(e) => setFormData({ ...formData, discount_on_base: Number(e.target.value) })}
-                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm"
+                                            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#0F172A] text-sm tabular-nums focus:border-[#2572AB] outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Final Fee (₹)</label>
-                                        <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold text-sm">
+                                        <label className="block text-xs font-semibold text-[#475569] mb-1">Final Fee (₹)</label>
+                                        <div className="px-3 py-2 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#2572AB] font-bold tabular-nums text-sm">
                                             ₹{finalTotalFee}
                                         </div>
                                     </div>
@@ -560,22 +561,22 @@ export default function CreateStudentModal({ isOpen, onClose, onSuccess }: Creat
                             </div>
 
                             {/* Actions */}
-                            <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-100 dark:border-slate-800">
+                            <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-200/90">
                                 <button
                                     type="button"
                                     onClick={onClose}
-                                    className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                                    className="px-4 py-2.5 rounded-xl border border-slate-200 bg-[#FFFFFF] text-[#475569] text-sm font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium shadow-md transition-all disabled:opacity-50 inline-flex items-center gap-2"
+                                    className="px-6 py-2.5 rounded-xl bg-[#2572AB] hover:bg-[#1E5E91] text-white text-sm font-semibold shadow-xs transition-colors disabled:opacity-50 inline-flex items-center gap-2 cursor-pointer"
                                 >
                                     {loading ? (
                                         <>
-                                            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                                            <ThinkingOrb state="working" size={20} theme="dark" color="#FFFFFF" aria-label="Registering" />
                                             <span>Registering...</span>
                                         </>
                                     ) : (

@@ -16,7 +16,7 @@ export const STUDENT_ACTIONS: NavItem[] = [
         label: 'My Dashboard',
         path: '/student/dashboard',
         icon: LayoutDashboard,
-        color: 'text-indigo-600',
+        color: 'text-[#2572AB]',
         description: 'View your progress and enrolled courses'
     },
     {
@@ -37,7 +37,7 @@ export const STUDENT_ACTIONS: NavItem[] = [
         label: 'Online Tests',
         path: '/student/tests',
         icon: Laptop,
-        color: 'text-blue-600',
+        color: 'text-[#2572AB]',
         description: 'Take practice exams and view results'
     },
     {
@@ -54,7 +54,7 @@ export const TEACHER_ACTIONS: NavItem[] = [
         label: 'Teacher Dashboard',
         path: '/teacher/dashboard',
         icon: LayoutDashboard,
-        color: 'text-violet-600',
+        color: 'text-[#2572AB]',
         description: 'Overview of your classes and students',
         requiredPermission: 'dashboard.view'
     },
@@ -62,7 +62,7 @@ export const TEACHER_ACTIONS: NavItem[] = [
         label: 'Schedule Class',
         path: '/teacher/calendar',
         icon: CalendarPlus,
-        color: 'text-pink-600',
+        color: 'text-[#2572AB]',
         description: 'Manage your teaching schedule',
         requiredPermission: 'classes.schedule.manage'
     },
@@ -70,7 +70,7 @@ export const TEACHER_ACTIONS: NavItem[] = [
         label: 'Active Classes',
         path: '/teacher/active-classes',
         icon: Presentation,
-        color: 'text-red-600',
+        color: 'text-[#2572AB]',
         description: 'Manage currently running sessions',
         requiredPermission: 'classes.view'
     },
@@ -78,7 +78,7 @@ export const TEACHER_ACTIONS: NavItem[] = [
         label: 'Create Test',
         path: '/teacher/exams',
         icon: FileText,
-        color: 'text-cyan-600',
+        color: 'text-[#2572AB]',
         description: 'Design new assessments for students',
         requiredPermission: 'tests.view'
     },
@@ -97,7 +97,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Admin Dashboard',
         path: '/admin/dashboard',
         icon: Shield,
-        color: 'text-slate-800',
+        color: 'text-[#0F172A]',
         description: 'System overview and controls',
         requiredPermission: 'dashboard.view'
     },
@@ -105,7 +105,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Institution Mailbox',
         path: '/admin/mailbox',
         icon: Mail,
-        color: 'text-blue-600',
+        color: 'text-[#2572AB]',
         description: 'Read, send & reply from info@icstconnect.in',
         requiredPermission: 'dashboard.view'
     },
@@ -113,7 +113,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Manage Students',
         path: '/admin/students',
         icon: Users,
-        color: 'text-indigo-600',
+        color: 'text-[#2572AB]',
         description: 'View and manage student records',
         requiredPermission: 'students.view'
     },
@@ -129,7 +129,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Manage Courses',
         path: '/admin/courses',
         icon: Library,
-        color: 'text-orange-600',
+        color: 'text-[#2572AB]',
         description: 'Create and edit course content',
         requiredPermission: 'courses.view'
     },
@@ -137,7 +137,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Manage Classes',
         path: '/admin/classes',
         icon: LayoutGrid,
-        color: 'text-indigo-600',
+        color: 'text-[#2572AB]',
         description: 'View and manage all batches',
         requiredPermission: 'classes.view'
     },
@@ -145,7 +145,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Calendar',
         path: '/admin/calendar',
         icon: CalendarDays,
-        color: 'text-purple-600',
+        color: 'text-[#2572AB]',
         description: 'Manage schedules and events',
         requiredPermission: 'classes.schedule.manage'
     },
@@ -153,7 +153,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Tests',
         path: '/admin/tests',
         icon: FileText,
-        color: 'text-cyan-600',
+        color: 'text-[#2572AB]',
         description: 'Manage assessments',
         requiredPermission: 'tests.view'
     },
@@ -169,7 +169,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Discount Claims',
         path: '/admin/discount-claims',
         icon: Discount,
-        color: 'text-amber-500',
+        color: 'text-amber-600',
         description: 'Review and manage student discount inquiries',
         requiredPermission: 'finance.view'
     },
@@ -177,7 +177,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Enrollment Apps',
         path: '/admin/enrollments',
         icon: FileText,
-        color: 'text-indigo-600',
+        color: 'text-[#2572AB]',
         description: 'Review and approve student enrollments',
         requiredPermission: 'admissions.view'
     },
@@ -185,7 +185,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'ICST Scholarships',
         path: '/admin/scholarships',
         icon: GraduationCap,
-        color: 'text-amber-500',
+        color: 'text-amber-600',
         description: 'Manage scholarship banners, settings, and winners',
         requiredPermission: 'scholarships.view'
     },
@@ -193,7 +193,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Gallery Management',
         path: '/admin/gallery',
         icon: Image,
-        color: 'text-pink-600',
+        color: 'text-[#2572AB]',
         description: 'Manage images and layout styles',
         requiredPermission: 'gallery.view'
     },
@@ -201,7 +201,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Home Page Images',
         path: '/admin/home-media',
         icon: Image,
-        color: 'text-purple-600',
+        color: 'text-[#2572AB]',
         description: 'Update, crop, and configure homepage section images',
         requiredPermission: 'home.media.manage'
     },
@@ -209,7 +209,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Permissions Matrix',
         path: '/admin/permissions',
         icon: KeyRound,
-        color: 'text-indigo-600',
+        color: 'text-[#2572AB]',
         description: 'Manage role capabilities and RBAC governance (Super Admin)',
         superAdminOnly: true,
         requiredPermission: 'permissions.manage'
@@ -226,7 +226,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Companion Ecosystem',
         path: '/admin/ecosystem',
         icon: Globe,
-        color: 'text-cyan-600',
+        color: 'text-[#2572AB]',
         description: 'Manage registered companion websites and simulators',
         requiredPermission: 'external_sites.view'
     },
@@ -234,7 +234,7 @@ export const ADMIN_ACTIONS: NavItem[] = [
         label: 'Management Accounts',
         path: '/admin/management-accounts',
         icon: ShieldLock,
-        color: 'text-purple-600',
+        color: 'text-[#2572AB]',
         description: 'Provision & manage staff & admin accounts (Super Admin)',
         superAdminOnly: true,
         requiredPermission: 'admins.manage'

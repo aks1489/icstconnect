@@ -4,9 +4,9 @@ import {
     IconCamera,
     IconCrop,
     IconX,
-    IconEye,
-    IconSparkles
+    IconEye
 } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import ImageCropModal from './ImageCropModal'
 import { getCroppedImg, type PixelCrop } from '../../utils/imageCropUtils'
 import { scholarshipService } from '../../services/scholarshipService'
@@ -126,11 +126,10 @@ export default function ImageCropUploadField({
         <div className={`space-y-1.5 ${className}`}>
             {label && (
                 <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <label className="block text-xs font-semibold text-[#0F172A]">
                         {label}
                     </label>
-                    <span className="text-[10px] text-indigo-500 dark:text-indigo-400 font-medium flex items-center gap-1">
-                        <IconSparkles size={11} />
+                    <span className="text-[10px] text-[#2572AB] font-medium flex items-center gap-1">
                         Auto WebP Crop
                     </span>
                 </div>
@@ -149,7 +148,7 @@ export default function ImageCropUploadField({
                             }
                         }}
                         title={value ? 'Click to preview enlarged photo' : 'Click to select and crop photo'}
-                        className="relative w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-indigo-500/30 dark:border-indigo-500/40 hover:border-indigo-600 dark:hover:border-indigo-400 overflow-hidden shadow-sm transition-all flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                        className="relative w-12 h-12 rounded-2xl bg-[#F8FAFC] border-2 border-[#BFDBFE] hover:border-[#2572AB] overflow-hidden shadow-xs transition-[border-color,box-shadow] flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2572AB]/25"
                     >
                         {value ? (
                             <img
@@ -162,22 +161,22 @@ export default function ImageCropUploadField({
                                 }}
                             />
                         ) : (
-                            <div className="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-                                <IconCamera size={18} className="group-hover:text-indigo-500 transition-colors" />
+                            <div className="flex flex-col items-center justify-center text-slate-400">
+                                <IconCamera size={18} className="group-hover:text-[#2572AB] transition-colors" />
                                 <span className="text-[8px] font-bold tracking-tighter mt-0.5 uppercase">DP</span>
                             </div>
                         )}
 
                         {/* Processing overlay spinner */}
                         {isProcessing && (
-                            <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center z-10">
-                                <div className="w-5 h-5 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin" />
+                            <div className="absolute inset-0 bg-[#FFFFFF]/85 backdrop-blur-xs flex items-center justify-center z-10">
+                                <ThinkingOrb state="working" size={20} theme="light" color="#2572AB" />
                             </div>
                         )}
 
                         {/* Hover overlay hint */}
                         {!isProcessing && (
-                            <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white z-10">
+                            <div className="absolute inset-0 bg-[#0F172A]/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white z-10">
                                 {value ? <IconEye size={16} /> : <IconCrop size={16} />}
                             </div>
                         )}
@@ -192,7 +191,7 @@ export default function ImageCropUploadField({
                                 fileInputRef.current?.click()
                             }}
                             title="Crop new photo"
-                            className="absolute -bottom-1 -right-1 w-5 h-5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full flex items-center justify-center shadow-md border-2 border-white dark:border-slate-900 transition-transform hover:scale-110 cursor-pointer"
+                            className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#2572AB] hover:bg-[#1E5E91] text-white rounded-full flex items-center justify-center shadow-sm border-2 border-[#FFFFFF] transition-transform hover:scale-110 cursor-pointer"
                         >
                             <IconCrop size={10} />
                         </button>
@@ -204,9 +203,9 @@ export default function ImageCropUploadField({
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={isProcessing}
-                    className="flex-shrink-0 px-3.5 py-2.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 font-semibold text-xs rounded-xl border border-indigo-200/80 dark:border-indigo-800/80 flex items-center gap-2 transition-colors whitespace-nowrap shadow-xs disabled:opacity-50 cursor-pointer"
+                    className="flex-shrink-0 px-3.5 py-2.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2572AB] font-semibold text-xs rounded-xl border border-[#BFDBFE] flex items-center gap-2 transition-colors whitespace-nowrap shadow-2xs disabled:opacity-50 cursor-pointer"
                 >
-                    <IconUpload size={14} className={isProcessing ? 'animate-bounce' : ''} />
+                    <IconUpload size={14} />
                     <span>{isProcessing ? 'Optimizing...' : uploadButtonText}</span>
                 </button>
 
@@ -218,14 +217,14 @@ export default function ImageCropUploadField({
                         onChange={(e) => onChange(e.target.value)}
                         placeholder={placeholder}
                         required={required}
-                        className="w-full px-3 py-2.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all font-mono"
+                        className="w-full px-3 py-2.5 text-xs bg-[#FFFFFF] border border-slate-200/90 rounded-xl text-[#0F172A] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2572AB]/20 focus:border-[#2572AB] transition-[border-color,box-shadow] font-mono"
                     />
                     {value && (
                         <button
                             type="button"
                             onClick={() => onChange('')}
                             title="Clear image URL"
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-red-500 transition-colors cursor-pointer"
                         >
                             <IconX size={14} />
                         </button>
@@ -243,9 +242,9 @@ export default function ImageCropUploadField({
             </div>
 
             {/* Subtitle helper */}
-            <div className="flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 px-0.5">
+            <div className="flex items-center justify-between text-[10px] text-[#475569] px-0.5">
                 <span>{computedInstruction}</span>
-                <span className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Any dimension accepted</span>
+                <span className="text-[10px] text-[#475569] font-medium">Any dimension accepted</span>
             </div>
 
             {/* Cropping Modal Dialog */}
@@ -264,24 +263,24 @@ export default function ImageCropUploadField({
             {/* Modal for Zooming / Previewing DP Fullsize */}
             {previewZoomModal && value && (
                 <div
-                    className="fixed inset-0 z-[1250] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
+                    className="fixed inset-0 z-[1250] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
                     onClick={() => setPreviewZoomModal(false)}
                 >
                     <div
-                        className="relative max-w-lg w-full bg-slate-900 border border-slate-800 rounded-3xl p-4 shadow-2xl overflow-hidden"
+                        className="relative max-w-lg w-full bg-[#FFFFFF] border border-slate-200/90 rounded-3xl p-5 shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)] overflow-hidden"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
-                            <span className="text-xs font-semibold text-slate-300">Image Preview</span>
+                        <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/90">
+                            <span className="text-xs font-semibold text-[#0F172A]">Image Preview</span>
                             <button
                                 type="button"
                                 onClick={() => setPreviewZoomModal(false)}
-                                className="p-1 text-slate-400 hover:text-white rounded-lg"
+                                className="p-1 text-[#475569] hover:text-[#0F172A] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                             >
                                 <IconX size={18} />
                             </button>
                         </div>
-                        <div className="w-full h-80 rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
+                        <div className="w-full h-80 rounded-2xl overflow-hidden bg-[#F8FAFC] border border-slate-200/90 flex items-center justify-center">
                             <img src={value} alt="Preview enlarged" className="max-w-full max-h-full object-contain" />
                         </div>
                         <div className="mt-3 flex items-center justify-between">
@@ -291,12 +290,12 @@ export default function ImageCropUploadField({
                                     setPreviewZoomModal(false)
                                     fileInputRef.current?.click()
                                 }}
-                                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5"
+                                className="text-xs font-semibold text-[#2572AB] hover:text-[#1E5E91] flex items-center gap-1.5 transition-colors cursor-pointer"
                             >
                                 <IconCrop size={14} />
                                 Change / Crop New Photo
                             </button>
-                            <span className="text-[11px] text-slate-500 font-mono truncate max-w-xs">{value}</span>
+                            <span className="text-[11px] text-[#475569] font-mono truncate max-w-xs">{value}</span>
                         </div>
                     </div>
                 </div>

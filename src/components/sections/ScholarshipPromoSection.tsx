@@ -479,39 +479,14 @@ export default function ScholarshipPromoSection() {
                         })}
                     </div>
 
-                    {/* Active Moment Strip & 01-07 Quick Stepper */}
+                    {/* Active Moment Strip */}
                     <div className="pt-3 mt-3 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
                         <div ref={statusTextRef} className="flex items-center gap-2 text-xs text-slate-600 min-w-0">
-                            <span className="font-semibold text-[#0F172A] tabular-nums shrink-0">
-                                {activeSlot.num} · {activeSlot.tag}
+                            <span className="font-semibold text-[#0F172A] shrink-0">
+                                {activeSlot.tag}
                             </span>
                             <span className="text-slate-300" aria-hidden="true">|</span>
                             <span className="truncate">{activeItem.title}</span>
-                        </div>
-
-                        <div className="flex items-center gap-1" role="tablist" aria-label="Select school scholarship moment">
-                            {SCHOLARSHIP_SLOTS.map((slot, idx) => {
-                                const selected = idx === activeIdx
-                                return (
-                                    <button
-                                        key={slot.key}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={selected}
-                                        aria-label={`View moment ${slot.num}: ${slot.tag}`}
-                                        onMouseEnter={() => setActiveIdx(idx)}
-                                        onFocus={() => setActiveIdx(idx)}
-                                        onClick={() => setActiveIdx(idx)}
-                                        className={`h-7 px-2.5 rounded-lg text-[11px] font-medium tabular-nums transition-[background-color,color] duration-150 cursor-pointer ${
-                                            selected
-                                                ? 'bg-[#2572AB] text-white'
-                                                : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-[#0F172A]'
-                                        }`}
-                                    >
-                                        {slot.num}
-                                    </button>
-                                )
-                            })}
                         </div>
                     </div>
                 </div>

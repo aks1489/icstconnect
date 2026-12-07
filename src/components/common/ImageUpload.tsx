@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { supabase } from '../../lib/supabase'
-import { IconUser as User, IconCrop as Crop, IconUpload as Upload, IconSparkles as Sparkles } from '@tabler/icons-react'
+import { IconUser as User, IconCrop as Crop, IconUpload as Upload, IconMoodSmile as AvatarIcon } from '@tabler/icons-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { useToast } from '../../contexts/ToastContext'
 import ImageCropModal from './ImageCropModal'
 import AvatarPickerModal from './AvatarPickerModal'
@@ -108,7 +109,7 @@ export default function ImageUpload({ currentImageUrl, onUploadComplete, userId,
             <div className="relative group w-20 h-20 flex-shrink-0">
                 <div
                     onClick={() => fileInputRef.current?.click()}
-                    className={`w-full h-full ${shapeClass} overflow-hidden bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-indigo-500/40 hover:border-indigo-600 dark:hover:border-indigo-400 shadow-sm transition-all cursor-pointer flex items-center justify-center ${uploading ? 'opacity-50' : ''}`}
+                    className={`w-full h-full ${shapeClass} overflow-hidden bg-[#F8FAFC] border-2 border-dashed border-[#BFDBFE] hover:border-[#2572AB] shadow-xs transition-colors cursor-pointer flex items-center justify-center ${uploading ? 'opacity-50' : ''}`}
                     title="Click to select & crop photo"
                 >
                     {previewUrl ? (
@@ -118,7 +119,7 @@ export default function ImageUpload({ currentImageUrl, onUploadComplete, userId,
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         />
                     ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
                             <User className="w-8 h-8" />
                             <span className="text-[9px] font-bold tracking-tight mt-0.5">DP</span>
                         </div>
@@ -126,8 +127,8 @@ export default function ImageUpload({ currentImageUrl, onUploadComplete, userId,
                 </div>
 
                 {uploading && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs rounded-2xl">
-                        <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="absolute inset-0 flex items-center justify-center bg-[#FFFFFF]/85 backdrop-blur-xs rounded-2xl">
+                        <ThinkingOrb state="working" size={32} theme="light" color="#2572AB" />
                     </div>
                 )}
 
@@ -135,7 +136,7 @@ export default function ImageUpload({ currentImageUrl, onUploadComplete, userId,
                     <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className={`absolute inset-0 flex items-center justify-center bg-black/40 ${shapeClass} opacity-0 group-hover:opacity-100 transition-all cursor-pointer text-white`}
+                        className={`absolute inset-0 flex items-center justify-center bg-[#0F172A]/45 ${shapeClass} opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-white`}
                         title="Change photo"
                     >
                         <Crop size={20} />
@@ -150,22 +151,22 @@ export default function ImageUpload({ currentImageUrl, onUploadComplete, userId,
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={uploading}
-                        className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-semibold text-xs rounded-xl border border-indigo-200 dark:border-indigo-800 flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
+                        className="px-3.5 py-2 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2572AB] font-semibold text-xs rounded-xl border border-[#BFDBFE] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
                     >
-                        <Upload size={14} className={uploading ? 'animate-bounce' : ''} />
+                        <Upload size={14} />
                         <span>{uploading ? 'Optimizing...' : 'Upload Photo'}</span>
                     </button>
 
                     <button
                         type="button"
                         onClick={() => setIsAvatarPickerOpen(true)}
-                        className="px-3.5 py-2 bg-gradient-to-r from-violet-50 to-indigo-50 hover:from-violet-100 hover:to-indigo-100 dark:from-violet-950/40 dark:to-indigo-950/40 text-violet-700 dark:text-violet-300 font-semibold text-xs rounded-xl border border-violet-200 dark:border-violet-800/80 flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs"
+                        className="px-3.5 py-2 bg-[#FFFFFF] hover:bg-[#EFF6FF] text-[#2572AB] font-semibold text-xs rounded-xl border border-slate-200/90 hover:border-[#BFDBFE] flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
                     >
-                        <Sparkles size={14} />
+                        <AvatarIcon size={14} />
                         <span>Choose Avatar</span>
                     </button>
                 </div>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                <p className="text-[11px] text-[#475569]">
                     Upload your picture or choose a creative avatar.
                 </p>
             </div>

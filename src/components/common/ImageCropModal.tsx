@@ -8,8 +8,7 @@ import {
     IconRotateClockwise,
     IconCheck,
     IconX,
-    IconInfoCircle,
-    IconSparkles
+    IconInfoCircle
 } from '@tabler/icons-react'
 import type { PixelCrop } from '../../utils/imageCropUtils'
 
@@ -63,21 +62,20 @@ export default function ImageCropModal({
             : `${aspectRatio.toFixed(2)}:1 Ratio`
 
     return (
-        <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-200">
+            <div className="bg-[#FFFFFF] border border-slate-200/90 rounded-3xl max-w-xl w-full shadow-[0_24px_56px_-16px_rgba(15,23,42,0.22)] overflow-hidden flex flex-col max-h-[90vh]">
                 {/* Header */}
-                <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/60 dark:bg-slate-800/40">
+                <div className="p-5 border-b border-slate-200/90 flex items-center justify-between bg-[#F8FAFC]">
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                        <div className="w-10 h-10 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2572AB]">
                             <IconCrop size={20} />
                         </div>
                         <div>
-                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <h3 className="text-base font-semibold text-[#0F172A] flex items-center gap-2">
                                 {title}
                             </h3>
                             <div className="flex items-center gap-2 mt-0.5">
-                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-800">
-                                    <IconSparkles size={11} />
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2572AB] bg-[#EFF6FF] px-2 py-0.5 rounded-full border border-[#BFDBFE]">
                                     Target: {aspectLabel}
                                 </span>
                             </div>
@@ -88,7 +86,7 @@ export default function ImageCropModal({
                         type="button"
                         onClick={onCancel}
                         disabled={isProcessing}
-                        className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="p-2 text-[#475569] hover:text-[#0F172A] rounded-xl hover:bg-slate-200/70 transition-colors cursor-pointer"
                         title="Close"
                     >
                         <IconX size={20} />
@@ -96,15 +94,15 @@ export default function ImageCropModal({
                 </div>
 
                 {/* Instruction banner */}
-                <div className="px-5 py-2.5 bg-indigo-50/50 dark:bg-indigo-950/30 border-b border-indigo-100 dark:border-indigo-900/50 flex items-start gap-2.5 text-xs text-indigo-900 dark:text-indigo-200">
-                    <IconInfoCircle size={16} className="text-indigo-600 dark:text-indigo-400 flex-shrink-0 mt-0.5" />
+                <div className="px-5 py-2.5 bg-[#EFF6FF] border-b border-[#BFDBFE] flex items-start gap-2.5 text-xs text-[#0F172A]">
+                    <IconInfoCircle size={16} className="text-[#2572AB] flex-shrink-0 mt-0.5" />
                     <span>
-                        <strong>Required Framing:</strong> {instruction} User can upload any dimensions; pan or zoom to align cleanly before uploading.
+                        <strong className="font-semibold">Required Framing:</strong> {instruction} User can upload any dimensions; pan or zoom to align cleanly before uploading.
                     </span>
                 </div>
 
                 {/* Cropper Viewport */}
-                <div className="relative w-full h-80 sm:h-96 bg-slate-950 overflow-hidden select-none">
+                <div className="relative w-full h-80 sm:h-96 bg-[#F8FAFC] overflow-hidden select-none">
                     <Cropper
                         image={imageSrc}
                         crop={crop}
@@ -121,12 +119,12 @@ export default function ImageCropModal({
                 </div>
 
                 {/* Toolbar Controls */}
-                <div className="p-4 bg-slate-50/70 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div className="p-4 bg-[#F8FAFC] border-t border-slate-200/90 space-y-3">
                     <div className="flex items-center gap-3">
                         <button
                             type="button"
                             onClick={() => setZoom(prev => Math.max(1, prev - 0.2))}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                            className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70 transition-colors cursor-pointer"
                             title="Zoom Out"
                         >
                             <IconZoomOut size={18} />
@@ -138,27 +136,27 @@ export default function ImageCropModal({
                             step={0.05}
                             value={zoom}
                             onChange={(e) => setZoom(Number(e.target.value))}
-                            className="flex-1 accent-indigo-600 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                            className="flex-1 accent-[#2572AB] h-1.5 bg-slate-200 rounded-lg cursor-pointer"
                         />
                         <button
                             type="button"
                             onClick={() => setZoom(prev => Math.min(3, prev + 0.2))}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                            className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70 transition-colors cursor-pointer"
                             title="Zoom In"
                         >
                             <IconZoomIn size={18} />
                         </button>
 
-                        <span className="text-xs font-mono font-medium text-slate-500 min-w-[42px] text-right">
+                        <span className="text-xs font-mono font-medium text-[#475569] min-w-[42px] text-right">
                             {Math.round(zoom * 100)}%
                         </span>
 
-                        <div className="h-4 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1" />
+                        <div className="h-4 w-[1px] bg-slate-200 mx-1" />
 
                         <button
                             type="button"
                             onClick={() => setRotation(prev => (prev + 90) % 360)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1 text-xs"
+                            className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-slate-200/70 transition-colors flex items-center gap-1 text-xs cursor-pointer"
                             title="Rotate 90°"
                         >
                             <IconRotateClockwise size={16} />
@@ -168,12 +166,12 @@ export default function ImageCropModal({
                 </div>
 
                 {/* Footer Actions */}
-                <div className="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-white dark:bg-slate-900">
+                <div className="p-4 border-t border-slate-200/90 flex items-center justify-between gap-3 bg-[#FFFFFF]">
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isProcessing}
-                        className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                        className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                         Cancel
                     </button>
@@ -182,7 +180,7 @@ export default function ImageCropModal({
                         type="button"
                         onClick={handleApply}
                         disabled={isProcessing || !croppedAreaPixels}
-                        className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer"
+                        className="px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#2572AB] hover:bg-[#1E5E91] disabled:opacity-50 transition-colors flex items-center gap-2 shadow-sm cursor-pointer"
                     >
                         {isProcessing ? (
                             <>
