@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { IconX as X } from '@tabler/icons-react'
 import { supabase } from '../../lib/supabase'
 import { useToast } from '../../contexts/ToastContext'
+import { refreshSitemapAfterCourseChange } from '../../services/sitemapService'
 import CourseEditorForm, {
     type CourseFormValues,
     createEmptyCourseValues,
@@ -52,6 +53,7 @@ export default function CreateCourseModal({ isOpen, onClose, onSuccess }: Create
 
             setValues(createEmptyCourseValues())
             showToast('Course created', 'success')
+            void refreshSitemapAfterCourseChange()
             onSuccess()
             onClose()
         } catch (error: unknown) {

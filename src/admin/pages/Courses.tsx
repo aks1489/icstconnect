@@ -19,6 +19,7 @@ import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useToast } from '../../contexts/ToastContext'
 import { getIcon } from '../../utils/iconMapper'
 import { isAdminSubdomain } from '../../utils/subdomain'
+import { refreshSitemapAfterCourseChange } from '../../services/sitemapService'
 
 interface Course {
     id: number
@@ -183,6 +184,7 @@ export default function AdminCourses() {
 
             setCourses((prev) => prev.filter((c) => c.id !== courseToDelete.id))
             showToast(`Course "${courseToDelete.course_name}" deleted`, 'success')
+            void refreshSitemapAfterCourseChange()
             setCourseToDelete(null)
             fetchCourses()
         } catch (error: unknown) {

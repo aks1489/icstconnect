@@ -10,6 +10,7 @@ import {
   startBackgroundSync
 } from './server/mailboxEngine.js'
 import { handlePasswordResetOtp } from './server/otpEngine.js'
+import { buildSitemapXml, writeLocalSitemapFiles } from './server/sitemapEngine.js'
 
 dotenv.config()
 
@@ -195,6 +196,40 @@ export function apiDevPlugin(): Plugin {
           } catch (err: any) {
             console.error('[Vite Reset OTP] Error:', err.message)
             sendJsonResponse(500, { success: false, error: err.message || 'Failed to process 4-digit OTP request' })
+          }
+          return
+        }
+
+        // ==============================================================================
+        // 8. LIVE DYNAMIC SITEMAP & REFRESH
+        // ==============================================================================
+        if (req.method === 'GET' && url === '/sitemap.xml') {
+          try {
+            const result = await buildSitemapXml()
+            res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+            res.setHeader('Cache-Control', 'no-store')
+            res.statusCode = 200
+            res.end(result.xml)
+          } catch (err: any) {
+            console.error('[Vite Sitemap] Error:', err.message)
+            res.statusCode = 500
+            res.end('Failed to generate sitemap')
+          }
+          return
+        }
+
+        if (req.method === 'POST' && url === '/api/sitemap/refresh') {
+          try {
+            const result = await writeLocalSitemapFiles()
+            sendJsonResponse(200, {
+              success: true,
+              urlCount: result.urlCount,
+              courseCount: result.courseCount,
+              generatedAt: result.generatedAt
+            })
+          } catch (err: any) {
+            console.error('[Vite Sitemap Refresh] Error:', err.message)
+            sendJsonResponse(500, { success: false, error: err.message || 'Failed to refresh sitemap' })
           }
           return
         }

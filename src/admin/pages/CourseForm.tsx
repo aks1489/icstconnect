@@ -5,6 +5,7 @@ import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
 import { isAdminSubdomain } from '../../utils/subdomain'
 import { useToast } from '../../contexts/ToastContext'
+import { refreshSitemapAfterCourseChange } from '../../services/sitemapService'
 import CourseEditorForm, {
     type CourseFormValues,
     createEmptyCourseValues,
@@ -81,6 +82,7 @@ export default function CourseForm() {
             }
 
             showToast(isEditing ? 'Course updated' : 'Course created', 'success')
+            void refreshSitemapAfterCourseChange()
             navigate(coursesBase)
         } catch (error: unknown) {
             const msg = error instanceof Error ? error.message : 'Failed to save course'
