@@ -42,8 +42,24 @@ export interface SendMailboxPayload {
     references?: string;
 }
 
+async function parseJsonSafe(res: Response): Promise<any> {
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+        const text = await res.text().catch(() => '');
+        return {
+            success: false,
+            error: res.ok
+                ? 'Unexpected non-JSON response from mailbox endpoint'
+                : `HTTP ${res.status}: ${text.slice(0, 120) || 'Mailbox service error'}`,
+        };
+    }
+    return res.json().catch(() => ({ success: false, error: `HTTP ${res.status}: Invalid JSON response` }));
+}
+
 export const fetchMailbox = async (folder: string = 'inbox', search: string = ''): Promise<MailboxResponse> => {
-    // 1. First attempt: Direct Supabase query (blazing fast, reactive across localhost & production)
+    const cleanSearch = search.trim().replace(/[(),]/g, ' ').trim();
+
+    // 1. First attempt: Direct Supabase query
     try {
         let query = supabase
             .from('institution_emails')
@@ -51,24 +67,27 @@ export const fetchMailbox = async (folder: string = 'inbox', search: string = ''
             .order('received_at', { ascending: false });
 
         if (folder === 'starred') {
-            query = query.eq('is_starred', true);
+            query = query.eq('is_starred', true).neq('folder', 'trash');
         } else {
             query = query.eq('folder', folder);
         }
 
-        if (search) {
-            query = query.or(`subject.ilike.%${search}%,from_name.ilike.%${search}%,from_email.ilike.%${search}%,snippet.ilike.%${search}%`);
+        if (cleanSearch) {
+            query = query.or(
+                `subject.ilike.%${cleanSearch}%,from_name.ilike.%${cleanSearch}%,from_email.ilike.%${cleanSearch}%,to_email.ilike.%${cleanSearch}%,snippet.ilike.%${cleanSearch}%`
+            );
         }
 
-        const { data, error } = await query.limit(50);
-
-        if (!error && data && data.length >= 0) {
-            const { count: unreadCount } = await supabase
+        const [{ data, error }, { count: unreadCount }] = await Promise.all([
+            query.limit(50),
+            supabase
                 .from('institution_emails')
                 .select('*', { count: 'exact', head: true })
                 .eq('folder', 'inbox')
-                .eq('is_read', false);
+                .eq('is_read', false),
+        ]);
 
+        if (!error && data) {
             return {
                 success: true,
                 folder,
@@ -84,10 +103,20 @@ export const fetchMailbox = async (folder: string = 'inbox', search: string = ''
     // 2. Secondary fallback: local/serverless API endpoint
     try {
         const queryParams = new URLSearchParams({ folder });
-        if (search) queryParams.set('search', search);
+        if (cleanSearch) queryParams.set('search', cleanSearch);
 
         const res = await fetch(`/api/mailbox/messages?${queryParams.toString()}`);
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
+        if (!res.ok || data.success === false) {
+            return {
+                success: false,
+                folder,
+                total: 0,
+                unreadCount: 0,
+                messages: [],
+                error: data.error || `HTTP ${res.status}: Failed to load messages`,
+            };
+        }
         return data;
     } catch (err: any) {
         return {
@@ -104,7 +133,10 @@ export const fetchMailbox = async (folder: string = 'inbox', search: string = ''
 export const syncMailbox = async (): Promise<{ success: boolean; message?: string; error?: string }> => {
     try {
         const res = await fetch('/api/mailbox/sync', { method: 'POST' });
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
+        if (!res.ok && data.success !== false) {
+            return { success: false, error: data.error || `HTTP ${res.status}: Sync failed` };
+        }
         return data;
     } catch (err: any) {
         return { success: false, error: err.message || 'Sync network error' };
@@ -118,7 +150,10 @@ export const sendMailboxMessage = async (payload: SendMailboxPayload): Promise<{
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
+        if (!res.ok && data.success !== false) {
+            return { success: false, error: data.error || `HTTP ${res.status}: Failed to dispatch email` };
+        }
         return data;
     } catch (err: any) {
         return { success: false, error: err.message || 'Error dispatching message' };
@@ -127,86 +162,112 @@ export const sendMailboxMessage = async (payload: SendMailboxPayload): Promise<{
 
 export const updateMailAction = async (
     messageId: string,
-    action: 'read' | 'star' | 'trash' | 'restore' | 'delete_permanent' | 'empty_trash',
+    action: 'read' | 'unread' | 'star' | 'unstar' | 'trash' | 'restore' | 'delete_permanent' | 'empty_trash',
     value?: boolean
 ): Promise<{ success: boolean; error?: string }> => {
     // 1. Direct Supabase operation
     try {
         if (action === 'delete_permanent') {
-            await supabase
+            const { error } = await supabase
                 .from('institution_emails')
                 .delete()
                 .eq('message_id', messageId);
+            if (error) console.warn('[mailboxService] Direct delete warning:', error.message);
         } else if (action === 'empty_trash') {
-            await supabase
+            const { error } = await supabase
                 .from('institution_emails')
                 .delete()
                 .eq('folder', 'trash');
+            if (error) console.warn('[mailboxService] Direct empty_trash warning:', error.message);
         } else {
             const updateData: Record<string, any> = {};
             if (action === 'read') updateData.is_read = value !== false;
+            if (action === 'unread') updateData.is_read = false;
             if (action === 'star') updateData.is_starred = value !== false;
+            if (action === 'unstar') updateData.is_starred = false;
             if (action === 'trash') updateData.folder = 'trash';
             if (action === 'restore') updateData.folder = 'inbox';
 
-            await supabase
-                .from('institution_emails')
-                .update(updateData)
-                .eq('message_id', messageId);
+            if (Object.keys(updateData).length > 0) {
+                const { error } = await supabase
+                    .from('institution_emails')
+                    .update(updateData)
+                    .eq('message_id', messageId);
+                if (error) console.warn('[mailboxService] Direct update warning:', error.message);
+            }
         }
     } catch (dbErr) {
         console.warn('[mailboxService] Direct update warning:', dbErr);
     }
 
-    // 2. Secondary sync with backend server
+    // 2. Sync with backend server / IMAP
     try {
         const res = await fetch('/api/mailbox/action', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ messageId, action, value }),
         });
-        return await res.json();
-    } catch {
-        return { success: true };
+        const data = await parseJsonSafe(res);
+        if (!res.ok || data.success === false) {
+            return { success: false, error: data.error || `HTTP ${res.status}: Server action failed` };
+        }
+        return data;
+    } catch (err: any) {
+        return { success: false, error: err.message || 'Server action failed' };
     }
 };
 
 export const batchMailAction = async (
     messageIds: string[],
-    action: 'read' | 'star' | 'trash' | 'restore' | 'delete_permanent',
+    action: 'read' | 'unread' | 'star' | 'unstar' | 'trash' | 'restore' | 'delete_permanent',
     value?: boolean
 ): Promise<{ success: boolean; error?: string }> => {
     if (!messageIds || messageIds.length === 0) return { success: true };
+
     // 1. Direct Supabase batch execution
     try {
         if (action === 'delete_permanent') {
-            await supabase
+            const { error } = await supabase
                 .from('institution_emails')
                 .delete()
                 .in('message_id', messageIds);
+            if (error) console.warn('[mailboxService] batch delete warning:', error.message);
         } else {
             const updateData: Record<string, any> = {};
             if (action === 'read') updateData.is_read = value !== false;
+            if (action === 'unread') updateData.is_read = false;
             if (action === 'star') updateData.is_starred = value !== false;
+            if (action === 'unstar') updateData.is_starred = false;
             if (action === 'trash') updateData.folder = 'trash';
             if (action === 'restore') updateData.folder = 'inbox';
 
-            await supabase
-                .from('institution_emails')
-                .update(updateData)
-                .in('message_id', messageIds);
+            if (Object.keys(updateData).length > 0) {
+                const { error } = await supabase
+                    .from('institution_emails')
+                    .update(updateData)
+                    .in('message_id', messageIds);
+                if (error) console.warn('[mailboxService] batch update warning:', error.message);
+            }
         }
     } catch (dbErr) {
         console.warn('[mailboxService] batch direct update warning:', dbErr);
     }
 
-    // 2. Parallel individual sync for server fallback
+    // 2. Single-connection batch IMAP sync via server
     try {
-        await Promise.allSettled(messageIds.map(id => updateMailAction(id, action, value)));
-    } catch {
-        // Fallback gracefully
+        const res = await fetch('/api/mailbox/action', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messageIds, action, value }),
+        });
+        const data = await parseJsonSafe(res);
+        if (!res.ok || data.success === false) {
+            return { success: false, error: data.error || `HTTP ${res.status}: Batch server action failed` };
+        }
+        return data;
+    } catch (err: any) {
+        return { success: false, error: err.message || 'Batch server action failed' };
     }
-    return { success: true };
 };
 
 /**

@@ -9,7 +9,7 @@ const headers = {
   'Content-Type': 'application/json',
 };
 
-const normId = (id: string) => (id || '').replace(/^<|>$/g, '').trim().toLowerCase();
+const normId = (id?: string | null) => (id || '').replace(/^<|>$/g, '').trim().toLowerCase();
 
 async function getTrashMailbox(client: ImapFlow): Promise<string> {
   try {
@@ -20,10 +20,57 @@ async function getTrashMailbox(client: ImapFlow): Promise<string> {
   return '[Gmail]/Bin';
 }
 
-async function executeImapAction(action: string, messageId: string) {
-  const imapHost = process.env.IMAP_HOST || 'imap.gmail.com';
+async function findUidsByMessageId(client: ImapFlow, targetMessageIds: string[]): Promise<number[]> {
+  if (!client.mailbox || typeof client.mailbox !== 'object' || !('exists' in client.mailbox)) {
+    return [];
+  }
+  const total = Number(client.mailbox.exists) || 0;
+  if (total === 0) return [];
+
+  const matchedUids = new Set<number>();
+  const targetNorms = new Set(targetMessageIds.map((id) => normId(id)).filter(Boolean));
+  const rawUids = new Set(
+    targetMessageIds
+      .filter((id) => id.startsWith('msg-'))
+      .map((id) => Number(id.replace(/^msg-/, '')))
+      .filter((n) => Number.isFinite(n) && n > 0)
+  );
+
+  // Fast server-side IMAP HEADER Message-ID lookup
+  for (const rawId of targetMessageIds) {
+    const nid = normId(rawId);
+    if (!nid || rawId.startsWith('msg-')) continue;
+    try {
+      const searchCandidates = [`<${nid}>`, nid];
+      for (const candidate of searchCandidates) {
+        const res = await client.search({ header: { 'message-id': candidate } }, { uid: true });
+        if (Array.isArray(res)) {
+          res.forEach((uid) => matchedUids.add(uid));
+        }
+      }
+    } catch {}
+  }
+
+  rawUids.forEach((uid) => matchedUids.add(uid));
+
+  // Fallback scan of the latest 100 messages if server-side search missed any
+  if (matchedUids.size < targetMessageIds.length) {
+    const range = total > 100 ? `${total - 99}:*` : '1:*';
+    for await (const msg of client.fetch(range, { envelope: true, uid: true })) {
+      const envNorm = normId(msg.envelope?.messageId);
+      if (targetNorms.has(envNorm) || rawUids.has(msg.uid)) {
+        matchedUids.add(msg.uid);
+      }
+    }
+  }
+
+  return Array.from(matchedUids);
+}
+
+async function executeImapAction(action: string, messageIds: string[], value = true) {
+  const imapHost = (process.env.IMAP_HOST || 'imap.gmail.com').trim();
   const imapPort = parseInt(process.env.IMAP_PORT || '993', 10);
-  const imapUser = process.env.IMAP_USER || process.env.SMTP_USER || 'info@icstconnect.in';
+  const imapUser = (process.env.IMAP_USER || process.env.SMTP_USER || 'info@icstconnect.in').trim();
   const imapPass = (process.env.IMAP_PASS || process.env.SMTP_PASS || '').replace(/\s+/g, '');
 
   if (!imapUser || !imapPass) return;
@@ -37,20 +84,15 @@ async function executeImapAction(action: string, messageId: string) {
   });
 
   try {
-    const targetNorm = normId(messageId);
     await client.connect();
     const trashFolder = await getTrashMailbox(client);
 
     if (action === 'trash') {
       const lock = await client.getMailboxLock('INBOX');
       try {
-        if (client.mailbox && client.mailbox.exists > 0) {
-          for await (const msg of client.fetch('1:*', { envelope: true, uid: true })) {
-            if (normId(msg.envelope?.messageId) === targetNorm) {
-              await client.messageMove(String(msg.uid), trashFolder, { uid: true });
-              break;
-            }
-          }
+        const uids = await findUidsByMessageId(client, messageIds);
+        if (uids.length > 0) {
+          await client.messageMove(uids.join(','), trashFolder, { uid: true });
         }
       } finally {
         lock.release();
@@ -58,63 +100,40 @@ async function executeImapAction(action: string, messageId: string) {
     } else if (action === 'restore') {
       const lock = await client.getMailboxLock(trashFolder);
       try {
-        if (client.mailbox && client.mailbox.exists > 0) {
-          for await (const msg of client.fetch('1:*', { envelope: true, uid: true })) {
-            if (normId(msg.envelope?.messageId) === targetNorm) {
-              await client.messageMove(String(msg.uid), 'INBOX', { uid: true });
-              break;
-            }
-          }
+        const uids = await findUidsByMessageId(client, messageIds);
+        if (uids.length > 0) {
+          await client.messageMove(uids.join(','), 'INBOX', { uid: true });
         }
       } finally {
         lock.release();
       }
     } else if (action === 'delete_permanent') {
-      let deleted = false;
       const binLock = await client.getMailboxLock(trashFolder);
       try {
-        if (client.mailbox && client.mailbox.exists > 0) {
-          for await (const msg of client.fetch('1:*', { envelope: true, uid: true })) {
-            if (normId(msg.envelope?.messageId) === targetNorm) {
-              await client.messageDelete(String(msg.uid), { uid: true });
-              deleted = true;
-              break;
-            }
-          }
+        const uids = await findUidsByMessageId(client, messageIds);
+        if (uids.length > 0) {
+          await client.messageDelete(uids.join(','), { uid: true });
         }
       } finally {
         binLock.release();
       }
 
-      // Step 2: Also check INBOX
-      if (!deleted) {
-        const inboxLock = await client.getMailboxLock('INBOX');
-        try {
-          if (client.mailbox && client.mailbox.exists > 0) {
-            for await (const msg of client.fetch('1:*', { envelope: true, uid: true })) {
-              if (normId(msg.envelope?.messageId) === targetNorm) {
-                await client.messageDelete(String(msg.uid), { uid: true });
-                deleted = true;
-                break;
-              }
-            }
-          }
-        } finally {
-          inboxLock.release();
+      const inboxLock = await client.getMailboxLock('INBOX');
+      try {
+        const uids = await findUidsByMessageId(client, messageIds);
+        if (uids.length > 0) {
+          await client.messageDelete(uids.join(','), { uid: true });
         }
+      } finally {
+        inboxLock.release();
       }
 
-      // Step 3: Check [Gmail]/All Mail to ensure 100% expunged on Google Workspace
       try {
         const allLock = await client.getMailboxLock('[Gmail]/All Mail');
         try {
-          if (client.mailbox && client.mailbox.exists > 0) {
-            for await (const msg of client.fetch('1:*', { envelope: true, uid: true })) {
-              if (normId(msg.envelope?.messageId) === targetNorm) {
-                await client.messageDelete(String(msg.uid), { uid: true });
-                break;
-              }
-            }
+          const uids = await findUidsByMessageId(client, messageIds);
+          if (uids.length > 0) {
+            await client.messageDelete(uids.join(','), { uid: true });
           }
         } finally {
           allLock.release();
@@ -125,20 +144,58 @@ async function executeImapAction(action: string, messageId: string) {
     } else if (action === 'empty_trash') {
       const lock = await client.getMailboxLock(trashFolder);
       try {
-        const total = client.mailbox?.exists || 0;
+        const total =
+          client.mailbox && typeof client.mailbox === 'object' && 'exists' in client.mailbox
+            ? Number(client.mailbox.exists) || 0
+            : 0;
         if (total > 0) {
           await client.messageDelete('1:*');
         }
       } finally {
         lock.release();
       }
+    } else if (action === 'read' || action === 'unread') {
+      const isRead = action === 'read' ? value !== false : false;
+      const lock = await client.getMailboxLock('INBOX');
+      try {
+        const uids = await findUidsByMessageId(client, messageIds);
+        if (uids.length > 0) {
+          if (isRead) {
+            await client.messageFlagsAdd(uids.join(','), ['\\Seen'], { uid: true });
+          } else {
+            await client.messageFlagsRemove(uids.join(','), ['\\Seen'], { uid: true });
+          }
+        }
+      } finally {
+        lock.release();
+      }
+    } else if (action === 'star' || action === 'unstar') {
+      const isStarred = action === 'star' ? value !== false : false;
+      const mailboxesToCheck = ['INBOX', '[Gmail]/Sent Mail'];
+      for (const box of mailboxesToCheck) {
+        try {
+          const lock = await client.getMailboxLock(box);
+          try {
+            const uids = await findUidsByMessageId(client, messageIds);
+            if (uids.length > 0) {
+              if (isStarred) {
+                await client.messageFlagsAdd(uids.join(','), ['\\Flagged'], { uid: true });
+              } else {
+                await client.messageFlagsRemove(uids.join(','), ['\\Flagged'], { uid: true });
+              }
+            }
+          } finally {
+            lock.release();
+          }
+        } catch {}
+      }
     }
 
     await client.logout();
   } catch (err: any) {
-    if (client) {
-      try { await client.logout(); } catch {}
-    }
+    try {
+      await client.logout();
+    } catch {}
     console.warn('[Netlify mailbox-action IMAP warning]:', err.message);
   }
 }
@@ -171,7 +228,7 @@ const handler: Handler = async (event) => {
     };
   }
 
-  const { messageId, action, value } = body;
+  const { messageId, messageIds, action, value } = body;
   if (!action) {
     return {
       statusCode: 400,
@@ -180,41 +237,53 @@ const handler: Handler = async (event) => {
     };
   }
 
+  const targetIds: string[] = Array.isArray(messageIds)
+    ? messageIds.filter((id): id is string => typeof id === 'string' && id.length > 0)
+    : typeof messageId === 'string' && messageId.length > 0
+      ? [messageId]
+      : [];
+
   const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
   const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
-  const supabase = (supabaseUrl && supabaseAnonKey) ? createClient(supabaseUrl, supabaseAnonKey) : null;
+  const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null;
 
   try {
     if (action === 'delete_permanent') {
-      if (!messageId) {
+      if (targetIds.length === 0) {
         return {
           statusCode: 400,
           headers,
-          body: JSON.stringify({ success: false, error: 'messageId required' }),
+          body: JSON.stringify({ success: false, error: 'messageId or messageIds required' }),
         };
       }
       if (supabase) {
-        await supabase
+        const { error: delErr } = await supabase
           .from('institution_emails')
           .delete()
-          .eq('message_id', messageId);
+          .in('message_id', targetIds);
+        if (delErr) {
+          console.warn('[Netlify mailbox-action delete_permanent DB error]:', delErr.message);
+        }
       }
-      await executeImapAction('delete_permanent', messageId);
+      await executeImapAction('delete_permanent', targetIds);
       return {
         statusCode: 200,
         headers,
-        body: JSON.stringify({ success: true, message: 'Message permanently deleted' }),
+        body: JSON.stringify({ success: true, message: 'Message(s) permanently deleted' }),
       };
     }
 
     if (action === 'empty_trash') {
       if (supabase) {
-        await supabase
+        const { error: emptyErr } = await supabase
           .from('institution_emails')
           .delete()
           .eq('folder', 'trash');
+        if (emptyErr) {
+          console.warn('[Netlify mailbox-action empty_trash DB error]:', emptyErr.message);
+        }
       }
-      await executeImapAction('empty_trash', 'all');
+      await executeImapAction('empty_trash', []);
       return {
         statusCode: 200,
         headers,
@@ -222,29 +291,34 @@ const handler: Handler = async (event) => {
       };
     }
 
-    if (!messageId) {
+    if (targetIds.length === 0) {
       return {
         statusCode: 400,
         headers,
-        body: JSON.stringify({ success: false, error: 'messageId required' }),
+        body: JSON.stringify({ success: false, error: 'messageId or messageIds required' }),
       };
     }
 
     const updateData: Record<string, any> = {};
     if (action === 'read') updateData.is_read = value !== false;
+    if (action === 'unread') updateData.is_read = false;
     if (action === 'star') updateData.is_starred = value !== false;
+    if (action === 'unstar') updateData.is_starred = false;
     if (action === 'trash') updateData.folder = 'trash';
     if (action === 'restore') updateData.folder = 'inbox';
 
-    if (supabase) {
-      await supabase
+    if (supabase && Object.keys(updateData).length > 0) {
+      const { error: updErr } = await supabase
         .from('institution_emails')
         .update(updateData)
-        .eq('message_id', messageId);
+        .in('message_id', targetIds);
+      if (updErr) {
+        console.warn('[Netlify mailbox-action update DB error]:', updErr.message);
+      }
     }
 
-    if (action === 'trash' || action === 'restore') {
-      await executeImapAction(action, messageId);
+    if (['trash', 'restore', 'read', 'unread', 'star', 'unstar'].includes(action)) {
+      await executeImapAction(action, targetIds, value);
     }
 
     return {

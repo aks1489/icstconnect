@@ -221,13 +221,14 @@ export default function EnrollmentForm() {
                 opt_spoken_english: formData.opt_spoken_english
             })
 
-            // Fire off background email directly to email service
+            // Dispatch confirmation email and report delivery status accurately
+            let emailDelivered = false
             if (formData.email) {
-                sendEmail({
+                const emailRes = await sendEmail({
                     to: formData.email,
                     subject: `Enrollment Application Submitted - ${course?.title}`,
                     html: `
-                        <div style="font-family: Arial, sans-serif; padding: 20px;">
+                        <div style="font-family: Arial, sans-serif; padding: 20px; color: #0f172a; background: #ffffff;">
                             <h2>Application Received</h2>
                             <p>Dear ${formData.full_name},</p>
                             <p>Your application for <strong>${course?.title}</strong> is safely submitted.</p>
@@ -239,13 +240,21 @@ export default function EnrollmentForm() {
                             <p>Address: Vill- Chowberia, P.O- Chowberia, P.S- Bongaon, Dist- North 24 Parganas, Pin- 743273</p>
                         </div>
                     `
-                }).catch(err => console.error('Email API failed:', err))
+                })
+                emailDelivered = emailRes.success
+                if (!emailRes.success) {
+                    console.warn('[EnrollmentForm] Confirmation email failed:', emailRes.error)
+                }
             }
 
             setSuccessData(app)
             setShowConfirmModal(false)
             if (formData.email) {
-                showToast('An email with reference details has been sent to you.', 'success')
+                if (emailDelivered) {
+                    showToast('An email with reference details has been sent to you.', 'success')
+                } else {
+                    showToast('Application submitted! Confirmation email could not be delivered—please save your Reference ID.', 'warning')
+                }
             }
             window.scrollTo(0, 0)
         } catch (error: any) {

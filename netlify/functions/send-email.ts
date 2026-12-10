@@ -31,6 +31,15 @@ function htmlToPlainText(html: string): string {
     .trim();
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 const handler: Handler = async (event) => {
   if (event.httpMethod === 'OPTIONS') {
     return {
@@ -59,24 +68,45 @@ const handler: Handler = async (event) => {
     };
   }
 
-  const { to, subject, html, text, inReplyTo, references } = body;
+  const to = typeof body.to === 'string' ? body.to.trim() : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  const rawHtml = typeof body.html === 'string' ? body.html : '';
+  const rawText = typeof body.text === 'string' ? body.text : '';
+  const inReplyTo = typeof body.inReplyTo === 'string' ? body.inReplyTo : undefined;
+  const references = typeof body.references === 'string' ? body.references : undefined;
 
-  if (!to || !subject || !html) {
+  if (!to || !subject || (!rawHtml && !rawText)) {
     return {
       statusCode: 400,
       headers,
-      body: JSON.stringify({ success: false, error: 'Missing required fields: to, subject, html' }),
+      body: JSON.stringify({ success: false, error: 'Missing required fields: to, subject, and html or text' }),
+    };
+  }
+
+  const smtpUser = (process.env.SMTP_USER || '').trim();
+  const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+
+  if (!smtpUser || !smtpPass) {
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({ success: false, error: 'SMTP credentials (SMTP_USER / SMTP_PASS) are not configured on server' }),
     };
   }
 
   try {
     const port = Number(process.env.SMTP_PORT) || 465;
-    const senderAddress = process.env.SMTP_FROM || process.env.SMTP_USER || 'info@icstconnect.in';
-    const plainText = text || htmlToPlainText(html);
-    const isTransactional = /code|otp|verify|verification|password|reset|security|alert/i.test(subject);
+    const senderAddress = (process.env.SMTP_FROM || smtpUser || 'info@icstconnect.in').trim();
+    const html = rawHtml || `<div style="font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #0f172a;">${escapeHtml(rawText).replace(/\n/g, '<br/>')}</div>`;
+    const plainText = rawText || htmlToPlainText(html);
+
+    // Only classify non-reply automated security emails as transactional priority
+    const isTransactional =
+      !inReplyTo &&
+      (body.isTransactional === true ||
+        /verify your icst|otp|password reset|security alert/i.test(subject));
     const senderName = isTransactional ? 'ICST Connect Security' : 'ICST Chowberia';
 
-    // Direct 1-to-1 institutional headers (Prevents landing in Gmail Forums/Promotions category)
     const emailHeaders: Record<string, string> = {};
     if (inReplyTo) {
       emailHeaders['In-Reply-To'] = inReplyTo.trim();
@@ -97,8 +127,8 @@ const handler: Handler = async (event) => {
       port,
       secure: port === 465,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS ? process.env.SMTP_PASS.replace(/\s+/g, '') : '',
+        user: smtpUser,
+        pass: smtpPass,
       },
     });
 
@@ -118,7 +148,7 @@ const handler: Handler = async (event) => {
       const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
       if (supabaseUrl && supabaseAnonKey) {
         const supabase = createClient(supabaseUrl, supabaseAnonKey);
-        await supabase.from('institution_emails').insert({
+        const { error: dbErr } = await supabase.from('institution_emails').insert({
           message_id: info.messageId,
           in_reply_to: inReplyTo || null,
           folder: 'sent',
@@ -135,6 +165,9 @@ const handler: Handler = async (event) => {
           is_starred: false,
           received_at: new Date().toISOString(),
         });
+        if (dbErr) {
+          console.warn('[send-email] Supabase insert error:', dbErr.message);
+        }
       }
     } catch (dbErr) {
       console.warn('[send-email] Supabase logging warning:', dbErr);

@@ -193,13 +193,13 @@ export const enrollmentService = {
                 to: applicationDetails.email,
                 subject: 'Your ICST Enrollment has been Approved!',
                 html: `
-                    <div style="font-family: Arial, sans-serif; padding: 20px;">
+                    <div style="font-family: Arial, sans-serif; padding: 20px; color: #0f172a; background: #ffffff;">
                         <h2 style="color: #16a34a;">Enrollment Approved! 🎉</h2>
                         <p>Dear ${applicationDetails.full_name},</p>
                         <p>Great news! Your enrollment application (Ref: <strong>${applicationDetails.reference_id}</strong>) has been fully approved.</p>
                         <p>You have been assigned to your batch. You can now log in to the Student Portal!</p>
                         
-                        <div style="background-color: #f8fafc; border-left: 4px solid #4f46e5; padding: 15px; margin: 20px 0;">
+                        <div style="background-color: #f8fafc; border-left: 4px solid #2572ab; padding: 15px; margin: 20px 0;">
                             <h3 style="margin-top: 0; color: #1e293b;">Your Temporary Login Credentials</h3>
                             <p style="margin-bottom: 5px;"><strong>Portal Link:</strong> <a href="${portalUrl}">Access Student Portal</a></p>
                             <p style="margin-bottom: 5px;"><strong>Email:</strong> ${applicationDetails.email || `student_${applicationDetails.phone}@icstchowberia.com`}</p>
@@ -212,6 +212,10 @@ export const enrollmentService = {
                         <p><strong>ICST Connect Admin</strong></p>
                     </div>
                 `
+            }).then(res => {
+                if (!res.success) {
+                    console.error('[Enrollment] Approval email failed:', res.error)
+                }
             }).catch(e => console.error('[Enrollment] Approval email error:', e))
         }
 
@@ -232,7 +236,7 @@ export const enrollmentService = {
                 to: applicationDetails.email,
                 subject: 'Update on your ICST Enrollment',
                 html: `
-                    <div style="font-family: Arial, sans-serif; padding: 20px;">
+                    <div style="font-family: Arial, sans-serif; padding: 20px; color: #0f172a; background: #ffffff;">
                         <h2 style="color: #dc2626;">Enrollment Update</h2>
                         <p>Dear ${applicationDetails.full_name},</p>
                         <p>We have reviewed your application (Ref: <strong>${applicationDetails.reference_id}</strong>), but unfortunately we cannot proceed with your enrollment at this time.</p>
@@ -242,6 +246,10 @@ export const enrollmentService = {
                         <p><strong>ICST Connect Admin</strong></p>
                     </div>
                 `
+            }).then(res => {
+                if (!res.success) {
+                    console.error('[Enrollment] Rejection email failed:', res.error)
+                }
             }).catch(e => console.error('[Enrollment] Rejection email error:', e))
         }
 

@@ -76,19 +76,111 @@ const formatEmailTime = (isoString?: string) => {
     }
 }
 
-// Adapts raw email HTML so text is always crystal-clear and high-contrast in both light and dark themes
-const formatEmailBodyForDisplay = (html: string = '') => {
+// Sanitize untrusted email HTML (strip scripts, active embeds, inline event handlers, javascript: URIs)
+const sanitizeEmailHtml = (html: string = ''): string => {
     if (!html) return ''
     return html
-        // Normalize dark inline text colors to inherit theme text color (bright in dark mode, crisp in light mode)
-        .replace(/color\s*:\s*(#1e293b|#0f172a|#000000|#000|black|#111827|#1f2937|#1a202c|#2d3748|#374151|#334155|#475569|rgb\(\s*30\s*,\s*41\s*,\s*59\s*\)|rgb\(\s*15\s*,\s*23\s*,\s*42\s*\)|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))/gi, 'color: inherit')
-        // Normalize muted slate / gray colors to inherit with slight opacity
-        .replace(/color\s*:\s*(#64748b|#6b7280|#666|#555|rgb\(\s*100\s*,\s*116\s*,\s*139\s*\))/gi, 'color: inherit; opacity: 0.85')
-        // Normalize border dividers to subtle currentColor
-        .replace(/border-top\s*:\s*1px\s*solid\s*(#e2e8f0|#e5e7eb|#cbd5e1)/gi, 'border-top: 1px solid currentColor; opacity: 0.2')
-        .replace(/border-bottom\s*:\s*1px\s*solid\s*(#e2e8f0|#e5e7eb|#cbd5e1)/gi, 'border-bottom: 1px solid currentColor; opacity: 0.2')
-        // Strip hardcoded pure white backgrounds that clash in dark mode
-        .replace(/background(-color)?\s*:\s*(#ffffff|#fff|white)/gi, 'background$1: transparent')
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+        .replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi, '')
+        .replace(/<object\b[^>]*>[\s\S]*?<\/object>/gi, '')
+        .replace(/<embed\b[^>]*>/gi, '')
+        .replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh["']?[^>]*>/gi, '')
+        .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+}
+
+// Isolated document wrapper so external HTML styles never leak and text is always high-contrast
+const buildIsolatedEmailDoc = (rawHtml: string): string => {
+    const safeHtml = sanitizeEmailHtml(rawHtml)
+    return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<base target="_blank" />
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+  }
+  a { color: #2572AB; }
+  img { max-width: 100%; height: auto; }
+  table { max-width: 100%; }
+  pre, code { white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>${safeHtml}</body>
+</html>`
+}
+
+const EmailBodyFrame: React.FC<{ html: string }> = ({ html }) => {
+    const iframeRef = useRef<HTMLIFrameElement>(null)
+    const [frameHeight, setFrameHeight] = useState(180)
+    const srcDoc = React.useMemo(() => buildIsolatedEmailDoc(html), [html])
+
+    const updateHeight = useCallback(() => {
+        const iframe = iframeRef.current
+        if (!iframe) return
+        try {
+            const doc = iframe.contentDocument
+            if (!doc) return
+            const h = Math.max(
+                doc.body?.scrollHeight || 0,
+                doc.documentElement?.scrollHeight || 0,
+                140
+            )
+            setFrameHeight(h + 12)
+        } catch {
+            // Fallback height if browser restricts measurement
+        }
+    }, [])
+
+    useEffect(() => {
+        setFrameHeight(180)
+        const timer = setTimeout(updateHeight, 120)
+        const timer2 = setTimeout(updateHeight, 450)
+        return () => {
+            clearTimeout(timer)
+            clearTimeout(timer2)
+        }
+    }, [srcDoc, updateHeight])
+
+    return (
+        <iframe
+            ref={iframeRef}
+            title="Email Message Content"
+            srcDoc={srcDoc}
+            onLoad={updateHeight}
+            sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            style={{ width: '100%', height: `${frameHeight}px`, border: 'none', background: '#ffffff' }}
+            className="block rounded-lg"
+        />
+    )
+}
+
+const getReplyRecipient = (msg: MailboxMessage): string => {
+    const fromLower = (msg.from_email || '').toLowerCase()
+    if (msg.folder === 'sent' || fromLower.includes('info@icstconnect.in')) {
+        return msg.to_email || msg.from_email
+    }
+    return msg.from_email
+}
+
+const doesMessageBelongToFolder = (
+    msg: MailboxMessage,
+    targetFolder: 'inbox' | 'sent' | 'starred' | 'trash'
+): boolean => {
+    if (targetFolder === 'starred') {
+        return Boolean(msg.is_starred) && msg.folder !== 'trash'
+    }
+    return msg.folder === targetFolder
 }
 
 // Quick reply templates
@@ -122,6 +214,8 @@ export default function AdminMailbox() {
     const [loading, setLoading] = useState(true)
     const [isSyncing, setIsSyncing] = useState(false)
     const [lastSyncText, setLastSyncText] = useState('Just now')
+    const [syncStatus, setSyncStatus] = useState<'ok' | 'syncing' | 'error'>('ok')
+    const [syncErrorMsg, setSyncErrorMsg] = useState<string | null>(null)
     const [unreadCount, setUnreadCount] = useState(0)
     const [filterUnreadOnly, setFilterUnreadOnly] = useState(false)
     const [copiedEmail, setCopiedEmail] = useState(false)
@@ -167,21 +261,32 @@ export default function AdminMailbox() {
     const syncButtonRef = useRef<HTMLButtonElement>(null)
     const searchInputRef = useRef<HTMLInputElement>(null)
     const batchBarRef = useRef<HTMLDivElement>(null)
+    const folderRef = useRef(folder)
+    const searchQueryRef = useRef(searchQuery)
+
+    useEffect(() => {
+        folderRef.current = folder
+    }, [folder])
+
+    useEffect(() => {
+        searchQueryRef.current = searchQuery
+    }, [searchQuery])
 
     // =========================================================================
     // 1. LOAD MESSAGES
     // =========================================================================
-    const loadMessages = useCallback(async (targetFolder = folder, search = searchQuery, silent = false) => {
+    const loadMessages = useCallback(async (targetFolder = folderRef.current, search = searchQueryRef.current, silent = false) => {
         if (!silent) setLoading(true)
         try {
             const res = await fetchMailbox(targetFolder, search)
             if (res.success) {
                 setMessages(res.messages || [])
                 setUnreadCount(res.unreadCount || 0)
-                if (selectedMessage) {
-                    const updated = (res.messages || []).find(m => m.message_id === selectedMessage.message_id)
-                    if (updated) setSelectedMessage(updated)
-                }
+                setSelectedMessage(curr => {
+                    if (!curr) return null
+                    const updated = (res.messages || []).find(m => m.message_id === curr.message_id)
+                    return updated || curr
+                })
             } else if (!silent) {
                 showToast(res.error || 'Failed to load messages', 'error')
             }
@@ -190,7 +295,7 @@ export default function AdminMailbox() {
         } finally {
             if (!silent) setLoading(false)
         }
-    }, [folder, searchQuery, selectedMessage, showToast])
+    }, [showToast])
 
     useEffect(() => {
         setSelectedIds(new Set())
@@ -202,33 +307,63 @@ export default function AdminMailbox() {
     // 2. REAL-TIME SUBSCRIPTION
     // =========================================================================
     useEffect(() => {
+        setSyncStatus('syncing')
         syncMailbox()
             .then(res => {
                 if (res.success) {
+                    setSyncStatus('ok')
+                    setSyncErrorMsg(null)
                     setLastSyncText('Just now')
-                    loadMessages(folder, searchQuery, true)
+                    loadMessages(folderRef.current, searchQueryRef.current, true)
+                } else {
+                    setSyncStatus('error')
+                    setSyncErrorMsg(res.error || 'Sync failed')
+                    setLastSyncText('Sync issue')
                 }
             })
-            .catch(() => {})
+            .catch((err) => {
+                setSyncStatus('error')
+                setSyncErrorMsg(err?.message || 'Sync error')
+                setLastSyncText('Sync issue')
+            })
 
         const unsubscribe = subscribeToMailboxChanges((payload) => {
+            const currentFolder = folderRef.current
+
             if (payload.eventType === 'INSERT') {
                 const newRecord = payload.new as MailboxMessage
-                setMessages(prev => {
-                    const exists = prev.some(m => m.message_id === newRecord.message_id)
-                    if (exists) return prev
-                    return [newRecord, ...prev]
-                })
+                if (doesMessageBelongToFolder(newRecord, currentFolder)) {
+                    setMessages(prev => {
+                        const exists = prev.some(m => m.message_id === newRecord.message_id)
+                        if (exists) return prev
+                        return [newRecord, ...prev]
+                    })
+                }
 
                 if (newRecord.folder === 'inbox' && !newRecord.is_read) {
                     setUnreadCount(prev => prev + 1)
                 }
                 setLastSyncText('Just now')
-                showToast(`New email: ${newRecord.subject || '(No Subject)'}`, 'info')
+                if (newRecord.folder === 'inbox') {
+                    showToast(`New email: ${newRecord.subject || '(No Subject)'}`, 'info')
+                }
             } else if (payload.eventType === 'UPDATE') {
                 const updatedRecord = payload.new as MailboxMessage
-                setMessages(prev => prev.map(m => m.message_id === updatedRecord.message_id ? updatedRecord : m))
-                setSelectedMessage(curr => curr?.message_id === updatedRecord.message_id ? updatedRecord : curr)
+                setMessages(prev => {
+                    const belongs = doesMessageBelongToFolder(updatedRecord, currentFolder)
+                    const exists = prev.some(m => m.message_id === updatedRecord.message_id)
+                    if (!belongs) {
+                        return prev.filter(m => m.message_id !== updatedRecord.message_id)
+                    }
+                    if (exists) {
+                        return prev.map(m => m.message_id === updatedRecord.message_id ? updatedRecord : m)
+                    }
+                    return [updatedRecord, ...prev]
+                })
+                setSelectedMessage(curr => {
+                    if (!curr || curr.message_id !== updatedRecord.message_id) return curr
+                    return doesMessageBelongToFolder(updatedRecord, currentFolder) ? updatedRecord : null
+                })
             } else if (payload.eventType === 'DELETE') {
                 const deletedRecord = payload.old as { message_id: string }
                 setMessages(prev => prev.filter(m => m.message_id !== deletedRecord.message_id))
@@ -249,7 +384,7 @@ export default function AdminMailbox() {
             unsubscribe()
             clearInterval(interval)
         }
-    }, [])
+    }, [loadMessages, showToast])
 
     // =========================================================================
     // 3. ANIME.JS V4 MOTION CHOREOGRAPHY
@@ -419,6 +554,7 @@ export default function AdminMailbox() {
     const handleManualSync = async () => {
         if (isSyncing) return
         setIsSyncing(true)
+        setSyncStatus('syncing')
 
         if (syncButtonRef.current) {
             animate(syncButtonRef.current.querySelector('.sync-icon') as HTMLElement, {
@@ -431,13 +567,21 @@ export default function AdminMailbox() {
         try {
             const res = await syncMailbox()
             if (res.success) {
+                setSyncStatus('ok')
+                setSyncErrorMsg(null)
                 setLastSyncText('Just now')
                 await loadMessages(folder, searchQuery, true)
                 showToast('Mailbox synchronized with Google Workspace', 'success')
             } else {
+                setSyncStatus('error')
+                setSyncErrorMsg(res.error || 'Sync failed')
+                setLastSyncText('Sync issue')
                 showToast(res.error || 'Sync failed', 'error')
             }
-        } catch {
+        } catch (err: any) {
+            setSyncStatus('error')
+            setSyncErrorMsg(err?.message || 'Sync error')
+            setLastSyncText('Sync issue')
             showToast('Sync error', 'error')
         } finally {
             setIsSyncing(false)
@@ -489,6 +633,9 @@ export default function AdminMailbox() {
             confirmColor: 'red',
             onConfirm: async () => {
                 setMessages(prev => prev.filter(m => m.message_id !== msg.message_id))
+                if (msg.folder === 'inbox' && !msg.is_read) {
+                    setUnreadCount(prev => Math.max(0, prev - 1))
+                }
                 if (selectedMessage?.message_id === msg.message_id) {
                     setSelectedMessage(null)
                 }
@@ -512,6 +659,9 @@ export default function AdminMailbox() {
         }
 
         setMessages(prev => prev.filter(m => m.message_id !== msg.message_id))
+        if (msg.folder === 'inbox' && !msg.is_read) {
+            setUnreadCount(prev => Math.max(0, prev - 1))
+        }
         if (selectedMessage?.message_id === msg.message_id) {
             setSelectedMessage(null)
         }
@@ -527,6 +677,9 @@ export default function AdminMailbox() {
     const handleRestore = useCallback(async (msg: MailboxMessage, e?: React.MouseEvent) => {
         if (e) e.stopPropagation()
         setMessages(prev => prev.filter(m => m.message_id !== msg.message_id))
+        if (!msg.is_read) {
+            setUnreadCount(prev => prev + 1)
+        }
         if (selectedMessage?.message_id === msg.message_id) {
             setSelectedMessage(null)
         }
@@ -594,14 +747,21 @@ export default function AdminMailbox() {
         const ids = Array.from(selectedIds)
         if (ids.length === 0) return
 
+        const inboxDelta = messages.filter(
+            m => ids.includes(m.message_id) && m.folder === 'inbox' && m.is_read !== readState
+        ).length
+
         setMessages(prev => prev.map(m => ids.includes(m.message_id) ? { ...m, is_read: readState } : m))
+        if (inboxDelta > 0) {
+            setUnreadCount(prev => readState ? Math.max(0, prev - inboxDelta) : prev + inboxDelta)
+        }
         if (selectedMessage && ids.includes(selectedMessage.message_id)) {
             setSelectedMessage(prev => prev ? { ...prev, is_read: readState } : null)
         }
         showToast(`Marked ${ids.length} message${ids.length > 1 ? 's' : ''} as ${readState ? 'read' : 'unread'}`, 'info')
         setSelectedIds(new Set())
         await batchMailAction(ids, 'read', readState)
-    }, [selectedIds, selectedMessage, showToast])
+    }, [messages, selectedIds, selectedMessage, showToast])
 
     const handleBatchToggleStar = useCallback(async () => {
         const ids = Array.from(selectedIds)
@@ -641,6 +801,13 @@ export default function AdminMailbox() {
             return
         }
 
+        const unreadTrashedCount = messages.filter(
+            m => ids.includes(m.message_id) && m.folder === 'inbox' && !m.is_read
+        ).length
+        if (unreadTrashedCount > 0) {
+            setUnreadCount(prev => Math.max(0, prev - unreadTrashedCount))
+        }
+
         setMessages(prev => prev.filter(m => !ids.includes(m.message_id)))
         if (selectedMessage && ids.includes(selectedMessage.message_id)) {
             setSelectedMessage(null)
@@ -648,7 +815,7 @@ export default function AdminMailbox() {
         setSelectedIds(new Set())
         showToast(`Moved ${ids.length} message${ids.length > 1 ? 's' : ''} to trash`, 'info')
         await batchMailAction(ids, 'trash')
-    }, [folder, selectedIds, selectedMessage, showToast])
+    }, [folder, messages, selectedIds, selectedMessage, showToast])
 
     // =========================================================================
     // 7. KEYBOARD SHORTCUTS ENGINE (Superhuman style)
@@ -861,16 +1028,18 @@ export default function AdminMailbox() {
                 ? selectedMessage.subject
                 : `Re: ${selectedMessage.subject}`
 
+            const replyToAddress = getReplyRecipient(selectedMessage)
+
             const res = await sendMailboxMessage({
-                to: selectedMessage.from_email,
+                to: replyToAddress,
                 subject: cleanSubject,
-                html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #0f172a;">
-                    <div style="margin: 0 0 16px 0;">${replyBody.replace(/\n/g, '<br/>')}</div>
-                    <div style="border-top: 1px solid rgba(100, 116, 139, 0.2); padding-top: 14px; margin-top: 20px; color: #64748b; font-size: 12px; line-height: 1.5;">
+                html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #0f172a; background: #ffffff;">
+                    <div style="margin: 0 0 16px 0;">${replyBody.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>')}</div>
+                    <div style="border-top: 1px solid rgba(100, 116, 139, 0.25); padding-top: 14px; margin-top: 20px; color: #64748b; font-size: 12px; line-height: 1.5;">
                         <strong style="color: #0f172a;">ICST Chowberia</strong><br/>
                         Institute of Computer Science and Technology<br/>
                         Vill & P.O. Chowberia, North 24 Parganas, WB 743273<br/>
-                        Email: <a href="mailto:info@icstconnect.in" style="color: #2563eb; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2563eb; text-decoration: none;">https://icstconnect.in</a>
+                        Email: <a href="mailto:info@icstconnect.in" style="color: #2572AB; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2572AB; text-decoration: none;">https://icstconnect.in</a>
                     </div>
                 </div>`,
                 text: `${replyBody}\n\n--\nICST Chowberia\nInstitute of Computer Science and Technology\nVill & P.O. Chowberia, North 24 Parganas, WB 743273\ninfo@icstconnect.in`,
@@ -908,13 +1077,13 @@ export default function AdminMailbox() {
             const res = await sendMailboxMessage({
                 to: composeTo.trim(),
                 subject: composeSubject.trim(),
-                html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #0f172a;">
-                    <div style="margin: 0 0 16px 0;">${composeBody.replace(/\n/g, '<br/>')}</div>
-                    <div style="border-top: 1px solid rgba(100, 116, 139, 0.2); padding-top: 14px; margin-top: 20px; color: #64748b; font-size: 12px; line-height: 1.5;">
+                html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.6; color: #0f172a; background: #ffffff;">
+                    <div style="margin: 0 0 16px 0;">${composeBody.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>')}</div>
+                    <div style="border-top: 1px solid rgba(100, 116, 139, 0.25); padding-top: 14px; margin-top: 20px; color: #64748b; font-size: 12px; line-height: 1.5;">
                         <strong style="color: #0f172a;">ICST Chowberia</strong><br/>
                         Institute of Computer Science and Technology<br/>
                         Vill & P.O. Chowberia, North 24 Parganas, WB 743273<br/>
-                        Email: <a href="mailto:info@icstconnect.in" style="color: #2572ab; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2572ab; text-decoration: none;">https://icstconnect.in</a>
+                        Email: <a href="mailto:info@icstconnect.in" style="color: #2572AB; text-decoration: none;">info@icstconnect.in</a> | Web: <a href="https://icstconnect.in" style="color: #2572AB; text-decoration: none;">https://icstconnect.in</a>
                     </div>
                 </div>`,
                 text: `${composeBody}\n\n--\nICST Chowberia\nInstitute of Computer Science and Technology\nVill & P.O. Chowberia, North 24 Parganas, WB 743273\ninfo@icstconnect.in`
@@ -1004,9 +1173,26 @@ export default function AdminMailbox() {
                     {/* Bottom Status & Mailbox Identity */}
                     <div className="pt-3 border-t border-slate-200/80 space-y-2">
                         <div className="flex items-center justify-between text-[11px] text-[#475569] px-1">
-                            <span className="flex items-center gap-1.5 font-medium">
-                                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                                <span>Live • {lastSyncText}</span>
+                            <span
+                                className={`flex items-center gap-1.5 font-medium ${syncStatus === 'error' ? 'text-red-600' : ''}`}
+                                title={syncErrorMsg || 'Mailbox connected'}
+                            >
+                                <span
+                                    className={`w-2 h-2 rounded-full inline-block ${
+                                        syncStatus === 'error'
+                                            ? 'bg-red-500'
+                                            : syncStatus === 'syncing'
+                                                ? 'bg-amber-400 animate-pulse'
+                                                : 'bg-emerald-500'
+                                    }`}
+                                />
+                                <span>
+                                    {syncStatus === 'error'
+                                        ? lastSyncText
+                                        : syncStatus === 'syncing'
+                                            ? 'Syncing...'
+                                            : `Live • ${lastSyncText}`}
+                                </span>
                             </span>
                             <div className="flex items-center gap-1">
                                 <button
@@ -1039,6 +1225,43 @@ export default function AdminMailbox() {
                 <div className={`w-full md:w-80 lg:w-96 flex flex-col bg-[#FFFFFF] border-r border-slate-200/90 shrink-0 h-full overflow-hidden ${
                     selectedMessage ? 'hidden md:flex' : 'flex'
                 }`}>
+                    {/* Mobile Folder & Quick Actions Bar (< md) */}
+                    <div className="md:hidden px-3 py-2 border-b border-slate-200/80 bg-[#FFFFFF] flex items-center justify-between gap-2 shrink-0">
+                        <div className="flex items-center gap-1 overflow-x-auto">
+                            {(['inbox', 'sent', 'starred', 'trash'] as const).map(f => (
+                                <button
+                                    key={f}
+                                    onClick={() => { setFolder(f); setSelectedMessage(null); }}
+                                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium capitalize shrink-0 cursor-pointer ${
+                                        folder === f
+                                            ? 'bg-[#EFF6FF] text-[#2572AB] font-semibold'
+                                            : 'text-[#475569] hover:bg-slate-100'
+                                    }`}
+                                >
+                                    {f}
+                                    {f === 'inbox' && unreadCount > 0 ? ` (${unreadCount})` : ''}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                            <button
+                                onClick={handleManualSync}
+                                disabled={isSyncing}
+                                className="p-1.5 rounded-md text-[#475569] hover:bg-slate-100 cursor-pointer disabled:opacity-50"
+                                title="Sync"
+                            >
+                                <IconRefresh size={14} className={isSyncing ? 'animate-spin text-[#2572AB]' : ''} />
+                            </button>
+                            <button
+                                onClick={() => setIsComposeOpen(true)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#0F172A] text-white text-[11px] font-medium cursor-pointer"
+                            >
+                                <IconPencil size={12} />
+                                <span>Compose</span>
+                            </button>
+                        </div>
+                    </div>
+
                     {/* Fixed 48px Header */}
                     <div className="h-12 px-3 border-b border-slate-200/80 flex items-center justify-between gap-2 bg-[#F8FAFC] shrink-0">
                         <div className="relative flex-1">
@@ -1158,8 +1381,14 @@ export default function AdminMailbox() {
                             filteredMessages.map(msg => {
                                 const isSelected = selectedMessage?.message_id === msg.message_id
                                 const isChecked = selectedIds.has(msg.message_id)
-                                const avatarStyle = getAvatarStyle(msg.from_email || msg.from_name)
-                                const senderInitial = (msg.from_name || msg.from_email || '?')[0].toUpperCase()
+                                const displayParty = folder === 'sent'
+                                    ? `To: ${msg.to_email || 'Recipient'}`
+                                    : (msg.from_name || msg.from_email)
+                                const avatarKey = folder === 'sent'
+                                    ? (msg.to_email || msg.from_email)
+                                    : (msg.from_email || msg.from_name)
+                                const avatarStyle = getAvatarStyle(avatarKey)
+                                const senderInitial = (avatarKey || '?')[0].toUpperCase()
 
                                 return (
                                     <div
@@ -1201,7 +1430,7 @@ export default function AdminMailbox() {
                                             {/* Line 1: Sender & Date / Hover Action Bar */}
                                             <div className="flex items-center justify-between gap-1 mb-0.5">
                                                 <span className={`text-[13px] truncate ${!msg.is_read ? 'text-[#0F172A] font-semibold' : 'text-[#475569] font-medium'}`}>
-                                                    {msg.from_name || msg.from_email}
+                                                    {displayParty}
                                                 </span>
 
                                                 {/* Timestamp (Normal state) */}
@@ -1392,16 +1621,13 @@ export default function AdminMailbox() {
                                         </div>
                                     </div>
 
-                                    {/* Email Message Content */}
-                                    <div className="email-body-content text-[#0F172A] text-sm leading-relaxed overflow-x-auto min-h-[140px]">
-                                        {selectedMessage.body_html ? (
-                                            <div
-                                                dangerouslySetInnerHTML={{ __html: formatEmailBodyForDisplay(selectedMessage.body_html) }}
-                                                className="prose max-w-none text-sm text-[#0F172A] font-sans leading-relaxed [&_a]:text-[#2572AB] [&_a]:underline"
-                                            />
+                                    {/* Email Message Content (Isolated Sanitized White Canvas) */}
+                                    <div className="email-body-content bg-[#FFFFFF] text-[#0F172A] text-sm leading-relaxed overflow-x-auto min-h-[140px]">
+                                        {selectedMessage.body_html && selectedMessage.body_html.trim() ? (
+                                            <EmailBodyFrame key={selectedMessage.message_id} html={selectedMessage.body_html} />
                                         ) : (
                                             <pre className="whitespace-pre-wrap font-sans text-sm text-[#0F172A] leading-relaxed">
-                                                {selectedMessage.body_text || selectedMessage.snippet}
+                                                {selectedMessage.body_text || selectedMessage.snippet || 'No message body.'}
                                             </pre>
                                         )}
                                     </div>
@@ -1434,7 +1660,7 @@ export default function AdminMailbox() {
                                             <div className="flex items-center justify-between">
                                                 <span className="text-xs font-semibold text-[#2572AB] flex items-center gap-1.5">
                                                     <IconArrowBackUp size={14} />
-                                                    Replying to {selectedMessage.from_name || selectedMessage.from_email}
+                                                    Replying to {getReplyRecipient(selectedMessage)}
                                                 </span>
                                                 <button
                                                     type="button"

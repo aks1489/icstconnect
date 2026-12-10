@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { IconShield as Shield, IconMail as Mail, IconLock as Lock, IconAlertCircle as AlertCircle } from '@tabler/icons-react'
 import { supabase } from '../lib/supabase'
 import SEOHead from '../components/common/SEOHead'
@@ -133,9 +133,17 @@ export default function AdminLogin() {
                         </div>
 
                         <div className="group">
-                            <label htmlFor="password" className="block text-xs font-medium text-[#475569] mb-1.5">
-                                Password
-                            </label>
+                            <div className="flex items-center justify-between mb-1.5">
+                                <label htmlFor="password" className="block text-xs font-medium text-[#475569]">
+                                    Password
+                                </label>
+                                <Link
+                                    to={email.trim() ? `/reset-password?email=${encodeURIComponent(email.trim())}` : '/reset-password'}
+                                    className="text-xs font-medium text-[#2572AB] hover:text-[#1E5E91] transition-colors no-underline"
+                                >
+                                    Forgot Password?
+                                </Link>
+                            </div>
                             <div className="relative">
                                 <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-[#2572AB] transition-colors duration-200">
                                     <Lock size={18} />

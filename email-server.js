@@ -10,6 +10,7 @@ import {
     updateMessageAction,
     startBackgroundSync
 } from './server/mailboxEngine.js'
+import { handlePasswordResetOtp } from './server/otpEngine.js'
 
 dotenv.config()
 
@@ -136,6 +137,19 @@ app.post('/api/create-auth-user', async (req, res) => {
         res.status(200).json({ success: true, user: data.user })
     } catch (error) {
         res.status(500).json({ success: false, error: error.message || 'Server error creating user' })
+    }
+})
+
+// ==============================================================================
+// 6. 4-DIGIT PASSWORD RESET OTP
+// ==============================================================================
+app.post('/api/auth/reset-otp', async (req, res) => {
+    try {
+        const result = await handlePasswordResetOtp(req.body)
+        res.status(result.status).json(result.payload)
+    } catch (error) {
+        console.error('[Email Server Reset OTP] Error:', error)
+        res.status(500).json({ success: false, error: error.message || 'Failed to process 4-digit OTP request' })
     }
 })
 

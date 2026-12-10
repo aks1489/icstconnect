@@ -18,14 +18,28 @@ const handler: Handler = async (event) => {
   }
 
   try {
+    const smtpUser = (process.env.SMTP_USER || '').trim();
+    const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+
+    if (!smtpUser || !smtpPass) {
+      return {
+        statusCode: 500,
+        headers,
+        body: JSON.stringify({
+          success: false,
+          error: 'SMTP credentials (SMTP_USER / SMTP_PASS) are not configured on server',
+        }),
+      };
+    }
+
     const port = Number(process.env.SMTP_PORT) || 465;
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || 'smtp.gmail.com',
+      host: (process.env.SMTP_HOST || 'smtp.gmail.com').trim(),
       port,
       secure: port === 465,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: smtpUser,
+        pass: smtpPass,
       },
     });
 
@@ -39,7 +53,7 @@ const handler: Handler = async (event) => {
         message: 'SMTP connection verified successfully',
         host: process.env.SMTP_HOST || 'smtp.gmail.com',
         port,
-        user: process.env.SMTP_USER,
+        user: smtpUser,
       }),
     };
   } catch (error) {

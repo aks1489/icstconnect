@@ -9,6 +9,7 @@ import {
   updateMessageAction,
   startBackgroundSync
 } from './server/mailboxEngine.js'
+import { handlePasswordResetOtp } from './server/otpEngine.js'
 
 dotenv.config()
 
@@ -179,6 +180,21 @@ export function apiDevPlugin(): Plugin {
           } catch (err: any) {
             console.error('[Vite Auth] Server error creating user:', err.message)
             sendJsonResponse(500, { success: false, error: err.message || 'Server error creating user' })
+          }
+          return
+        }
+
+        // ==============================================================================
+        // 7. 4-DIGIT PASSWORD RESET OTP
+        // ==============================================================================
+        if (req.method === 'POST' && url === '/api/auth/reset-otp') {
+          try {
+            const body = await readJsonBody()
+            const result = await handlePasswordResetOtp(body)
+            sendJsonResponse(result.status, result.payload)
+          } catch (err: any) {
+            console.error('[Vite Reset OTP] Error:', err.message)
+            sendJsonResponse(500, { success: false, error: err.message || 'Failed to process 4-digit OTP request' })
           }
           return
         }

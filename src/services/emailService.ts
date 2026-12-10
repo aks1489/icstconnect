@@ -99,3 +99,54 @@ export const verifySmtpConnection = async (): Promise<SmtpVerifyResult> => {
  * Backward compatibility alias for legacy call sites.
  */
 export const sendCustomEmail = sendEmail;
+
+export interface PasswordResetOtpResponse {
+    success: boolean;
+    message?: string;
+    resetToken?: string;
+    error?: string;
+}
+
+async function callResetOtpEndpoint(payload: Record<string, any>): Promise<PasswordResetOtpResponse> {
+    try {
+        const response = await fetch('/api/auth/reset-otp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+            return {
+                success: false,
+                error: `HTTP ${response.status}: Unexpected response from OTP service`,
+            };
+        }
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === false) {
+            return {
+                success: false,
+                error: data.error || `HTTP ${response.status}: OTP request failed`,
+            };
+        }
+        return data;
+    } catch (error: any) {
+        return {
+            success: false,
+            error: error.message || 'Network error connecting to OTP service',
+        };
+    }
+}
+
+export const requestPasswordResetOtp = (email: string, scope?: 'student') =>
+    callResetOtpEndpoint({ action: 'request', email, ...(scope ? { scope } : {}) });
+
+export const verifyPasswordResetOtp = (email: string, otp: string, scope?: 'student') =>
+    callResetOtpEndpoint({ action: 'verify', email, otp, ...(scope ? { scope } : {}) });
+
+export const completePasswordResetWithOtp = (
+    email: string,
+    resetToken: string,
+    newPassword: string,
+    scope?: 'student'
+) =>
+    callResetOtpEndpoint({ action: 'complete', email, resetToken, newPassword, ...(scope ? { scope } : {}) });

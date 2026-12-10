@@ -40,6 +40,7 @@ export interface SendEmailResult {
 
 export interface ActionPayload {
   messageId?: string
+  messageIds?: string[]
   action: 'read' | 'unread' | 'star' | 'unstar' | 'trash' | 'restore' | 'delete_permanent' | 'empty_trash'
   value?: boolean
 }
@@ -60,7 +61,7 @@ export declare function getTransporter(): any
 export declare function getImapClient(): any
 export declare function getSupabaseClient(): any
 export declare function detectGmailFolders(client: any): Promise<typeof resolvedFolders>
-export declare function executeImapAction(action: string, messageId?: string, value?: boolean): Promise<MailboxActionResult>
+export declare function executeImapAction(action: string, messageId?: string | string[], value?: boolean): Promise<MailboxActionResult>
 export declare function performImapSync(): Promise<MailboxSyncResult>
 export declare function getMailboxMessages(folder?: string, search?: string): Promise<MailboxMessagesResult>
 export declare function sendMailboxEmail(payload: SendEmailPayload): Promise<SendEmailResult>

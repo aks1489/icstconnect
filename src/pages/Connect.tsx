@@ -272,16 +272,6 @@ const Connect: React.FC = () => {
             isExternal: false,
             url: '/staff/login',
             tablerIcon: IconLock
-        },
-        {
-            id: 'portal-admin',
-            label: 'Campus Administration',
-            subLabel: 'SuperAdmin & System Governance Gateway',
-            category: 'portals',
-            badge: 'Admin Login',
-            isExternal: false,
-            url: '/admin/login',
-            tablerIcon: IconShieldCheck
         }
     ], []);
 
