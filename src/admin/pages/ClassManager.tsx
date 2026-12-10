@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { IconArrowLeft as ArrowLeft, IconPlus as Plus, IconUsers as Users, IconTrash as Trash2 } from '@tabler/icons-react'
 import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
+import { isAdminSubdomain } from '../../utils/subdomain'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import { useToast } from '../../contexts/ToastContext'
 
@@ -133,18 +134,22 @@ export default function ClassManager() {
 
         try {
             setIsDeleting(true)
-            const { error } = await supabase
+            const { data: deletedRows, error } = await supabase
                 .from('classes')
                 .delete()
                 .eq('id', batchToDelete.id)
+                .select('id')
 
             if (error) throw error
+            if (!deletedRows || deletedRows.length === 0) {
+                throw new Error('Could not delete batch (0 rows affected by database policy).')
+            }
             showToast(`Batch "${batchToDelete.name}" deleted successfully`, 'success')
             setBatchToDelete(null)
             fetchData()
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error deleting batch:', error)
-            showToast('Failed to delete batch', 'error')
+            showToast(error?.message || 'Failed to delete batch', 'error')
         } finally {
             setIsDeleting(false)
         }
@@ -162,7 +167,7 @@ export default function ClassManager() {
         <div className="max-w-5xl mx-auto pb-20">
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <Link to="/admin/courses" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
+                    <Link to={isAdminSubdomain() ? '/courses' : '/admin/courses'} className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
                         <ArrowLeft size={16} />
                         Back to Courses
                     </Link>
@@ -186,7 +191,7 @@ export default function ClassManager() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {classes.map((cls) => {
                     const isFull = cls.enrolled_count >= cls.capacity
-                    const percentage = Math.round((cls.enrolled_count / cls.capacity) * 100)
+                    const percentage = cls.capacity > 0 ? Math.min(100, Math.round((cls.enrolled_count / cls.capacity) * 100)) : 0
 
                     return (
                         <div key={cls.id} className="bg-[#FFFFFF] rounded-2xl border border-slate-200/90 shadow-sm p-6 hover:shadow-md hover:border-[#2572AB]/50 transition-[border-color,box-shadow] duration-200">
@@ -250,12 +255,12 @@ export default function ClassManager() {
                                 type="number"
                                 min="1"
                                 value={capacity}
-                                onChange={(e) => setCapacity(parseInt(e.target.value))}
+                                onChange={(e) => setCapacity(Math.max(1, parseInt(e.target.value, 10) || 1))}
                                 className="w-full px-4 py-2 border border-slate-200/90 bg-[#FFFFFF] text-[#0F172A] rounded-xl focus:border-[#2572AB] focus:ring-2 focus:ring-[#2572AB]/20 outline-none"
                             />
                             <p className="text-xs text-[#475569] mt-2">
                                 New Batch Name: <span className="font-mono font-semibold text-[#2572AB]">
-                                    {course.short_code || course.course_name.substring(0, 3).toUpperCase()} Batch {(classes.length > 0 ? classes[classes.length - 1].batch_number + 1 : 1)}
+                                    {course.short_code || course.course_name} Batch {(classes.length > 0 ? Math.max(...classes.map(c => c.batch_number)) + 1 : 1)}
                                 </span>
                             </p>
                         </div>

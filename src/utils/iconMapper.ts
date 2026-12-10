@@ -1,9 +1,58 @@
-import { IconAtom as Atom, IconBox as Box, IconFileCode2 as FileCode2, IconWind as Wind, IconFileCode as FileCode, IconDatabase as Database, IconServer as Server, IconTriangle as Triangle, IconBook2 as BookOpen, IconLayoutDashboard as LayoutDashboard, IconCalendar as Calendar, IconBuildingCommunity as Building2, IconDeviceLaptop as Laptop, IconUsers as Users, IconTrendingUp as TrendingUp, IconCalendarCheck as CalendarCheck, IconShield as Shield, IconBook as Book, IconTrophy as Trophy, IconStar as Star, IconWorld as Globe, IconCalculator as Calculator, IconRouter as Router, IconAppWindow as AppWindow, IconAward as Award, IconCode as Code, IconBell as Bell, IconInfoCircle as Info, IconCircleCheck as CheckCircle, IconAlertTriangle as AlertTriangle, IconSpeakerphone as Megaphone, IconBolt as Zap } from '@tabler/icons-react'
+import {
+    IconAtom as Atom,
+    IconBox as Box,
+    IconFileCode2 as FileCode2,
+    IconWind as Wind,
+    IconFileCode as FileCode,
+    IconDatabase as Database,
+    IconServer as Server,
+    IconTriangle as Triangle,
+    IconBook2 as BookOpen,
+    IconLayoutDashboard as LayoutDashboard,
+    IconCalendar as Calendar,
+    IconBuildingCommunity as Building2,
+    IconDeviceLaptop as Laptop,
+    IconUsers as Users,
+    IconTrendingUp as TrendingUp,
+    IconCalendarCheck as CalendarCheck,
+    IconShield as Shield,
+    IconShieldCheck as ShieldCheck,
+    IconBook as Book,
+    IconTrophy as Trophy,
+    IconStar as Star,
+    IconWorld as Globe,
+    IconCalculator as Calculator,
+    IconRouter as Router,
+    IconAppWindow as AppWindow,
+    IconAward as Award,
+    IconCode as Code,
+    IconBell as Bell,
+    IconInfoCircle as Info,
+    IconCircleCheck as CheckCircle,
+    IconAlertTriangle as AlertTriangle,
+    IconSpeakerphone as Megaphone,
+    IconBolt as Zap,
+    IconPalette as Palette,
+    IconVideo as Video,
+    IconRobot as Bot,
+    IconCpu as Cpu,
+    IconDeviceMobile as Phone,
+    IconCloud as Cloud
+} from '@tabler/icons-react'
 
 export const getIcon = (iconName: string) => {
-    // Icon mapping for specific tech/course icons
     const iconMap: Record<string, any> = {
-        // Tech Icons
+        // Tech & Course Modal Icons (PascalCase & short keys)
+        Code,
+        Laptop,
+        Database,
+        Globe,
+        Palette,
+        Video,
+        Bot,
+        ShieldCheck,
+
+        // Tech Icons (Bootstrap-style keys)
         'bi-filetype-jsx': Atom,
         'bi-bootstrap-fill': Box,
         'bi-filetype-js': FileCode2,
@@ -12,6 +61,14 @@ export const getIcon = (iconName: string) => {
         'bi-database-fill': Database,
         'bi-server': Server,
         'bi-triangle-fill': Triangle,
+        'bi-palette': Palette,
+        'bi-camera-video': Video,
+        'bi-robot': Bot,
+        'bi-shield-lock': Shield,
+        'bi-graph-up': TrendingUp,
+        'bi-cpu': Cpu,
+        'bi-phone': Phone,
+        'bi-cloud': Cloud,
 
         // Common UI Icons
         'bi-grid-fill': LayoutDashboard,
@@ -42,8 +99,8 @@ export const getIcon = (iconName: string) => {
         'bi-check-circle-fill': CheckCircle,
         'bi-exclamation-triangle-fill': AlertTriangle,
         'bi-megaphone-fill': Megaphone,
-        'bi-lightning-fill': Zap,
+        'bi-lightning-fill': Zap
     }
 
-    return iconMap[iconName] || BookOpen // Default fallback
+    return iconMap[iconName] || BookOpen
 }

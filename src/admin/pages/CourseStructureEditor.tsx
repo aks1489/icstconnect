@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { IconBook as Book, IconPlus as Plus, IconGripVertical as GripVertical, IconPencil as Pencil, IconTrash as Trash2, IconX as X, IconArrowLeft as ArrowLeft } from '@tabler/icons-react'
 import { ThinkingOrb } from 'thinking-orbs'
 import { supabase } from '../../lib/supabase'
+import { isAdminSubdomain } from '../../utils/subdomain'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import type { DropResult } from '@hello-pangea/dnd'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
@@ -112,10 +113,15 @@ export default function CourseStructureEditor() {
         try {
             setIsSaving(true)
             if (editingModule) {
-                await supabase
+                const { data: updatedMod, error: modUpdateErr } = await supabase
                     .from('course_modules')
                     .update({ title, description })
                     .eq('id', editingModule.id)
+                    .select('id')
+                if (modUpdateErr) throw modUpdateErr
+                if (!updatedMod || updatedMod.length === 0) {
+                    throw new Error('Could not update module (check RLS policy)')
+                }
             } else {
                 // 1. Insert Module
                 const { data: newModuleData, error: moduleError } = await supabase
@@ -184,19 +190,33 @@ export default function CourseStructureEditor() {
         try {
             setIsDeleting(true)
             if (itemToDelete.type === 'module') {
-                const { error } = await supabase.from('course_modules').delete().eq('id', itemToDelete.id)
+                const { data: deletedRows, error } = await supabase
+                    .from('course_modules')
+                    .delete()
+                    .eq('id', itemToDelete.id)
+                    .select('id')
                 if (error) throw error
+                if (!deletedRows || deletedRows.length === 0) {
+                    throw new Error('Could not delete module (check RLS policy)')
+                }
                 showToast(`Module "${itemToDelete.name}" deleted successfully`, 'success')
             } else {
-                const { error } = await supabase.from('course_topics').delete().eq('id', itemToDelete.id)
+                const { data: deletedRows, error } = await supabase
+                    .from('course_topics')
+                    .delete()
+                    .eq('id', itemToDelete.id)
+                    .select('id')
                 if (error) throw error
+                if (!deletedRows || deletedRows.length === 0) {
+                    throw new Error('Could not delete topic (check RLS policy)')
+                }
                 showToast(`Topic "${itemToDelete.name}" deleted successfully`, 'success')
             }
             setItemToDelete(null)
             fetchStructure(true)
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error deleting item:', error)
-            showToast('Failed to delete item', 'error')
+            showToast(error?.message || 'Failed to delete item', 'error')
         } finally {
             setIsDeleting(false)
         }
@@ -218,12 +238,17 @@ export default function CourseStructureEditor() {
             const currentTopicsCount = currentModule?.topics.length || 0
 
             if (editingTopic) {
-                await supabase
+                const { data: updatedTopic, error: topicUpdateErr } = await supabase
                     .from('course_topics')
                     .update({ title, description })
                     .eq('id', editingTopic.id)
+                    .select('id')
+                if (topicUpdateErr) throw topicUpdateErr
+                if (!updatedTopic || updatedTopic.length === 0) {
+                    throw new Error('Could not update topic (check RLS policy)')
+                }
             } else {
-                await supabase
+                const { error: topicInsertErr } = await supabase
                     .from('course_topics')
                     .insert({
                         module_id: activeModuleId,
@@ -231,14 +256,15 @@ export default function CourseStructureEditor() {
                         description,
                         sort_order: currentTopicsCount
                     })
+                if (topicInsertErr) throw topicInsertErr
             }
             showToast('Topic saved successfully!', 'success')
             setIsTopicModalOpen(false)
             setEditingTopic(null)
             fetchStructure(true)
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error saving topic:', error)
-            showToast('Failed to save topic', 'error')
+            showToast(error?.message || 'Failed to save topic', 'error')
         } finally {
             setIsSaving(false)
         }
@@ -370,7 +396,7 @@ export default function CourseStructureEditor() {
         <div className="max-w-5xl mx-auto p-6 md:pb-20">
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <Link to="/admin/courses" className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
+                    <Link to={isAdminSubdomain() ? '/courses' : '/admin/courses'} className="text-[#475569] hover:text-[#0F172A] flex items-center gap-2 mb-2 transition-colors">
                         <ArrowLeft size={16} />
                         Back to Courses
                     </Link>
